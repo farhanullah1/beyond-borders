@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int             @id @default(autoincrement())
+  full_name     String          @db.VarChar(120)
+  email         String          @unique @db.VarChar(255)
+  password_hash String          @db.VarChar(255)
+  created_at    DateTime        @default(now())
+  profile       StudentProfile?
+
+  @@map("users")
+}
+
+model StudentProfile {
+  id                     Int      @id @default(autoincrement())
+  user_id                Int      @unique
+  user                   User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  nationality            String   @default("Pakistan") @db.VarChar(100)
+  current_country        String?  @db.VarChar(100)
+  current_degree         String?  @db.VarChar(100)
+  previous_qualification String?  @db.VarChar(150)
+  score_type             String   @default("cgpa") @db.VarChar(30)
+  score_scale            Float    @default(4.0)
+  score_value            Float?
+  field_of_study         String?  @db.VarChar(150)
+  graduation_year        Int?
+  english_test           String   @default("None") @db.VarChar(50)
+  english_score          Float?
+  preferred_destination  String?  @db.VarChar(100)
+  budget_amount          Float?
+  budget_currency        String   @default("USD") @db.VarChar(10)
+  updated_at             DateTime @updatedAt
+
+  @@map("student_profiles")
+}
+
+model Session {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
+  @@map("session")
+}
