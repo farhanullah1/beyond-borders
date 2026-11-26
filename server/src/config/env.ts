@@ -12,4 +12,14 @@ export const env = {
   databaseUrl: process.env.DATABASE_URL || "",
   secretKey,
   clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+  // Python AI service (Module 9). Leave empty to run without AI: features fall back gracefully.
+  aiServiceUrl: process.env.AI_SERVICE_URL?.trim() || "",
+  aiServiceToken: process.env.AI_SERVICE_TOKEN?.trim() || "",
+  // Community moderators, by email, until roles (RBAC) are added. Comma-separated.
+  moderatorEmails: new Set(
+    (process.env.MODERATOR_EMAILS || "")
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean)
+  ),
 };

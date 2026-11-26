@@ -6,6 +6,24 @@ import { RegisterPage } from "./pages/RegisterPage";
 import { LoginPage } from "./pages/LoginPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { ProfilePage } from "./pages/ProfilePage";
+import { CountriesPage } from "./pages/CountriesPage";
+import { CountryDetailPage } from "./pages/CountryDetailPage";
+import { UniversitiesPage } from "./pages/UniversitiesPage";
+import { UniversityDetailPage } from "./pages/UniversityDetailPage";
+import { ScholarshipsPage } from "./pages/ScholarshipsPage";
+import { ScholarshipDetailPage } from "./pages/ScholarshipDetailPage";
+import { ProfessorsPage } from "./pages/ProfessorsPage";
+import { ProfessorDetailPage } from "./pages/ProfessorDetailPage";
+import { GuidesPage } from "./pages/GuidesPage";
+import { GuideDetailPage } from "./pages/GuideDetailPage";
+import { TrackerPage } from "./pages/TrackerPage";
+import { VisaPage } from "./pages/VisaPage";
+import { CommunityPage } from "./pages/CommunityPage";
+import { CommunityPostPage } from "./pages/CommunityPostPage";
+import { NewPostPage } from "./pages/NewPostPage";
+import { ModerationPage } from "./pages/ModerationPage";
+import { DocumentsPage } from "./pages/DocumentsPage";
+import { AssistantPage } from "./pages/AssistantPage";
 
 export function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -93,6 +111,36 @@ export function App() {
               )
             }
           />
+          {/* Module 2: public, no login needed */}
+          <Route path="/countries" element={<CountriesPage />} />
+          <Route path="/countries/:slug" element={<CountryDetailPage />} />
+          {/* Module 3: public */}
+          <Route path="/universities" element={<UniversitiesPage />} />
+          <Route path="/universities/:id" element={<UniversityDetailPage />} />
+          {/* Module 4: browsing is public; matching and saving need login */}
+          <Route path="/scholarships" element={<ScholarshipsPage user={user} />} />
+          <Route path="/scholarships/:id" element={<ScholarshipDetailPage user={user} />} />
+          {/* Module 5: public; drafts use the profile when logged in */}
+          <Route path="/professors" element={<ProfessorsPage />} />
+          <Route path="/professors/:id" element={<ProfessorDetailPage user={user} />} />
+          {/* Module 6: public; ticking steps needs login */}
+          <Route path="/guides" element={<GuidesPage user={user} />} />
+          <Route path="/guides/:slug" element={<GuideDetailPage user={user} />} />
+          {/* Module 8: personal, login required */}
+          {/* Module 10: public; ticking items needs login */}
+          <Route path="/visa" element={<VisaPage user={user} />} />
+          <Route path="/visa/:country" element={<VisaPage user={user} />} />
+          {/* Module 11: reading is public; posting needs login; moderation is checked on the server */}
+          <Route path="/community" element={<CommunityPage user={user} />} />
+          <Route path="/community/new" element={user ? <NewPostPage /> : <Navigate to="/login" replace />} />
+          <Route path="/community/moderation" element={user ? <ModerationPage /> : <Navigate to="/login" replace />} />
+          <Route path="/community/:id" element={<CommunityPostPage user={user} />} />
+          {/* Module 7: guidance public; progress and drafts need login */}
+          <Route path="/documents" element={<DocumentsPage user={user} />} />
+          <Route path="/documents/:docType" element={<DocumentsPage user={user} />} />
+          {/* Module 9: AI assistant (needs login; the page explains this to visitors) */}
+          <Route path="/assistant" element={<AssistantPage user={user} />} />
+          <Route path="/tracker" element={user ? <TrackerPage /> : <Navigate to="/login" replace />} />
           <Route
             path="*"
             element={<Navigate to={user ? "/dashboard" : "/login"} replace />}

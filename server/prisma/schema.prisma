@@ -14,6 +14,18 @@ model User {
   password_hash String          @db.VarChar(255)
   created_at    DateTime        @default(now())
   profile       StudentProfile?
+  saved_scholarships SavedScholarship[]
+  guide_progress     GuideProgress[]
+  applications       StudentApplication[]
+  visa_progress      VisaChecklistProgress[]
+  community_posts    CommunityPost[]    @relation("PostAuthor")
+  reviewed_posts     CommunityPost[]    @relation("PostReviewer")
+  community_replies  CommunityReply[]   @relation("ReplyAuthor")
+  reviewed_replies   CommunityReply[]   @relation("ReplyReviewer")
+  community_reports  CommunityReport[]
+  helpful_votes      PostHelpful[]
+  documents          StudentDocument[]
+  document_drafts    DocumentDraft[]
 
   @@map("users")
 }
@@ -48,4 +60,473 @@ model Session {
 
   @@index([expire], map: "IDX_session_expire")
   @@map("session")
+}
+
+// ---------------------------------------------------------------- Module 2: Country Explorer
+// `name` matches universities.country so later modules can join by name.
+
+model Country {
+  id                          Int       @id @default(autoincrement())
+  name                        String    @unique @db.VarChar(100)
+  slug                        String    @unique @db.VarChar(100)
+  code                        String    @db.VarChar(10)
+  flag_emoji                  String?   @db.VarChar(10)
+  tagline                     String?   @db.VarChar(255)
+  overview                    String?   @db.Text
+  education_system            String?   @db.Text
+  degree_programs             Json?
+  tuition_summary             String?   @db.VarChar(255)
+  tuition_min_usd             Int?
+  tuition_max_usd             Int?
+  tuition_notes               String?   @db.Text
+  living_cost_summary         String?   @db.VarChar(255)
+  living_cost_monthly_min_usd Int?
+  living_cost_monthly_max_usd Int?
+  language_requirements       String?   @db.Text
+  english_requirements        String?   @db.Text
+  part_time_work              String?   @db.Text
+  post_study_work             String?   @db.Text
+  visa_summary                String?   @db.Text
+  scholarship_summary         String?   @db.Text
+  scholarship_highlights      Json?
+  official_source_url         String?   @db.VarChar(255)
+  visa_portal_url             String?   @db.VarChar(255)
+  last_verified_at            DateTime? @db.Date
+  next_review_date            DateTime? @db.Date
+  verification_status         String    @default("Needs rechecking") @db.VarChar(60)
+  is_active                   Boolean   @default(true)
+  display_order               Int       @default(0)
+  intakes                     CountryIntake[]
+  guides                      ApplicationGuide[]
+
+  @@map("countries")
+}
+
+model CountryIntake {
+  id                 Int     @id @default(autoincrement())
+  country_id         Int
+  country            Country @relation(fields: [country_id], references: [id], onDelete: Cascade)
+  name               String  @db.VarChar(100)
+  study_start        String? @db.VarChar(100)
+  application_window String? @db.VarChar(200)
+  applies_to         String? @db.VarChar(100)
+  notes              String? @db.Text
+  display_order      Int     @default(0)
+
+  @@index([country_id])
+  @@map("country_intakes")
+}
+
+// ---------------------------------------------------------------- Module 3: University Explorer
+// `country` holds the country name and matches countries.name (same contract as the old app).
+
+model University {
+  id               Int     @id @default(autoincrement())
+  name             String  @db.VarChar(255)
+  country          String  @db.VarChar(100)
+  city             String? @db.VarChar(100)
+  official_website String? @db.VarChar(255)
+  logo_url         String? @db.VarChar(255)
+  professors       Professor[]
+  applications     StudentApplication[]
+  community_posts  CommunityPost[]
+
+  @@unique([name, country])
+  @@index([name])
+  @@index([country])
+  @@map("universities")
+}
+
+// ---------------------------------------------------------------- Module 4: Scholarship Finder
+
+model Scholarship {
+  id                         Int       @id @default(autoincrement())
+  name                       String    @db.VarChar(255)
+  country                    String    @db.VarChar(100)
+  university_name            String?   @db.VarChar(255)
+  funding_organization       String    @db.VarChar(255)
+  degree_level               String    @db.VarChar(50)   // "Bachelor" | "Master" | "PhD" | "Master/PhD"
+  scholarship_category       String    @db.VarChar(50)
+  financial_coverage_summary String    @db.Text
+  monthly_stipend            String?   @db.VarChar(120)
+  tuition_fee_coverage       String?   @db.VarChar(120)
+  accommodation_support      String?   @db.VarChar(120)
+  travel_allowance           String?   @db.VarChar(120)
+  opening_date               DateTime  @db.Date
+  closing_date               DateTime  @db.Date
+  required_documents         Json      @default("[]")
+  application_procedure      String    @db.Text
+  official_application_url   String    @db.Text
+  verification_status        String    @default("Needs rechecking") @db.VarChar(60)
+  last_verified_at           DateTime? @db.Date
+  next_review_date           DateTime? @db.Date
+  is_sponsored               Boolean   @default(false)
+  created_at                 DateTime  @default(now())
+  eligibility                ScholarshipEligibility?
+  saved_by                   SavedScholarship[]
+
+  @@unique([name, country])
+  @@index([country])
+  @@index([closing_date])
+  @@map("scholarships")
+}
+
+model ScholarshipEligibility {
+  id                            Int         @id @default(autoincrement())
+  scholarship_id                Int         @unique
+  scholarship                   Scholarship @relation(fields: [scholarship_id], references: [id], onDelete: Cascade)
+  eligible_nationalities        Json        @default("[]")
+  min_cgpa                      Float?      // on a 4.0 scale
+  cgpa_note                     String?     @db.VarChar(255)
+  eligible_fields               Json        @default("[]")
+  english_requirement_type      String?     @db.VarChar(100)
+  min_ielts_score               Float?
+  min_toefl_score               Int?
+  requires_professor_acceptance Boolean     @default(false)
+  additional_notes              String?     @db.Text
+
+  @@map("scholarship_eligibility")
+}
+
+model SavedScholarship {
+  id             Int         @id @default(autoincrement())
+  user_id        Int
+  user           User        @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  scholarship_id Int
+  scholarship    Scholarship @relation(fields: [scholarship_id], references: [id], onDelete: Cascade)
+  saved_at       DateTime    @default(now())
+
+  @@unique([user_id, scholarship_id])
+  @@index([user_id])
+  @@map("saved_scholarships")
+}
+
+// ---------------------------------------------------------------- Module 5: Professor Finder
+// Professors are real people, so every record carries its source and verification state.
+// Demo records (is_demo = true) are fictional, for development only, and are hidden in production.
+
+model Professor {
+  id                      Int        @id @default(autoincrement())
+  university_id           Int
+  university              University @relation(fields: [university_id], references: [id], onDelete: Cascade)
+  name                    String     @db.VarChar(150)
+  designation             String     @db.VarChar(150)
+  department              String     @db.VarChar(150)
+  public_email            String?    @db.VarChar(150)
+  faculty_profile_url     String?    @db.VarChar(255)  // the official source for this record
+  lab_name                String?    @db.VarChar(200)
+  lab_website             String?    @db.VarChar(255)
+  bio                     String?    @db.Text
+  supervision_status      String     @default("Unknown: check the faculty page") @db.VarChar(100)
+  verification_status     String     @default("Needs rechecking") @db.VarChar(60)
+  last_verified_at        DateTime?  @db.Date
+  next_review_date        DateTime?  @db.Date
+  is_demo                 Boolean    @default(false)
+  created_at              DateTime   @default(now())
+  research_areas          ResearchArea[]
+  publications            ProfessorPublication[]
+
+  @@unique([name, university_id])
+  @@index([university_id])
+  @@index([name])
+  @@map("professors")
+}
+
+model ResearchArea {
+  id           Int       @id @default(autoincrement())
+  professor_id Int
+  professor    Professor @relation(fields: [professor_id], references: [id], onDelete: Cascade)
+  field_name   String    @db.VarChar(150)
+  keywords     String?   @db.VarChar(255)
+
+  @@index([professor_id])
+  @@index([field_name])
+  @@map("research_areas")
+}
+
+model ProfessorPublication {
+  id           Int       @id @default(autoincrement())
+  professor_id Int
+  professor    Professor @relation(fields: [professor_id], references: [id], onDelete: Cascade)
+  title        String    @db.VarChar(300)
+  year         Int
+  venue        String?   @db.VarChar(200)
+  link         String?   @db.VarChar(255)
+
+  @@index([professor_id])
+  @@map("professor_publications")
+}
+
+// ---------------------------------------------------------------- Module 6: Application Guide
+// One general guide (country_id = null) plus one per country, each with 14 steps.
+
+model ApplicationGuide {
+  id                  Int       @id @default(autoincrement())
+  slug                String    @unique @db.VarChar(100)
+  title               String    @db.VarChar(200)
+  country_id          Int?
+  country             Country?  @relation(fields: [country_id], references: [id], onDelete: SetNull)
+  summary             String?   @db.Text
+  estimated_timeline  String?   @db.VarChar(200)
+  official_source_url String?   @db.VarChar(255)
+  verification_status String    @default("Needs rechecking") @db.VarChar(60)
+  last_verified_at    DateTime? @db.Date
+  next_review_date    DateTime? @db.Date
+  is_active           Boolean   @default(true)
+  display_order       Int       @default(0)
+  steps               GuideStep[]
+
+  @@index([country_id])
+  @@map("application_guides")
+}
+
+model GuideStep {
+  id             Int              @id @default(autoincrement())
+  guide_id       Int
+  guide          ApplicationGuide @relation(fields: [guide_id], references: [id], onDelete: Cascade)
+  step_number    Int
+  title          String           @db.VarChar(200)
+  summary        String           @db.Text
+  details        String?          @db.Text
+  estimated_time String?          @db.VarChar(100)
+  is_optional    Boolean          @default(false)
+  official_links Json?
+  linked_path    String?          @db.VarChar(100)
+  linked_label   String?          @db.VarChar(100)
+  documents      RequiredDocument[]
+  progress       GuideProgress[]
+
+  @@unique([guide_id, step_number])
+  @@map("guide_steps")
+}
+
+model RequiredDocument {
+  id            Int       @id @default(autoincrement())
+  step_id       Int
+  step          GuideStep @relation(fields: [step_id], references: [id], onDelete: Cascade)
+  name          String    @db.VarChar(200)
+  description   String?   @db.Text
+  is_mandatory  Boolean   @default(true)
+  display_order Int       @default(0)
+
+  @@index([step_id])
+  @@map("required_documents")
+}
+
+model GuideProgress {
+  id           Int       @id @default(autoincrement())
+  user_id      Int
+  user         User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  step_id      Int
+  step         GuideStep @relation(fields: [step_id], references: [id], onDelete: Cascade)
+  completed_at DateTime  @default(now())
+
+  @@unique([user_id, step_id])
+  @@map("guide_progress")
+}
+
+// ---------------------------------------------------------------- Module 8: Application Tracker
+// Always scoped to the logged-in user (the old app used a hard-coded user id of 1).
+
+model StudentApplication {
+  id                     Int         @id @default(autoincrement())
+  user_id                Int
+  user                   User        @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  university_id          Int?
+  university             University? @relation(fields: [university_id], references: [id], onDelete: SetNull)
+  custom_university_name String?     @db.VarChar(255)  // when the university isn't in the catalogue
+  program_name           String      @db.VarChar(255)
+  degree_level           String      @default("Master's") @db.VarChar(50)
+  application_deadline   DateTime?   @db.Date
+  scholarship_deadline   DateTime?   @db.Date
+  submission_date        DateTime?   @db.Date
+  status                 String      @default("Planning") @db.VarChar(50)
+  interview_status       String      @default("Not scheduled") @db.VarChar(50)
+  admission_decision     String      @default("Pending") @db.VarChar(50)
+  portal_url             String?     @db.VarChar(500)
+  application_fee_paid   Boolean     @default(false)
+  notes                  String?     @db.Text
+  checklist              Json        @default("[]")    // [{ "name": "SOP", "done": false }]
+  created_at             DateTime    @default(now())
+  updated_at             DateTime    @updatedAt
+
+  @@index([user_id])
+  @@index([user_id, status])
+  @@map("student_applications")
+}
+
+// ---------------------------------------------------------------- Module 10: Visa & Pre-Departure
+// Each student's ticked items are saved to their account (the old app kept them only in one browser).
+
+model VisaGuide {
+  id                         Int       @id @default(autoincrement())
+  country                    String    @unique @db.VarChar(100)
+  country_code               String    @db.VarChar(10)
+  flag_emoji                 String?   @db.VarChar(10)
+  visa_title                 String    @db.VarChar(200)
+  financial_type             String    @db.VarChar(150)
+  financial_amount_formatted String    @db.VarChar(100)
+  financial_amount_num       Float     // monthly amount used by the calculator
+  currency                   String    @default("EUR") @db.VarChar(10)
+  financial_details          String    @db.Text
+  approved_providers         String?   @db.VarChar(255)
+  processing_time            String    @db.VarChar(100)
+  embassy_name               String    @db.VarChar(200)
+  embassy_portal_url         String    @db.VarChar(255)
+  appointment_system         String?   @db.VarChar(255)
+  part_time_work             String    @db.VarChar(255)
+  post_study_work            String    @db.VarChar(255)
+  health_insurance           String    @db.Text
+  arrival_procedures         String    @db.Text
+  official_source_url        String    @db.VarChar(255)
+  verification_status        String    @default("Needs rechecking") @db.VarChar(60)
+  last_verified_at           DateTime? @db.Date
+  next_review_date           DateTime? @db.Date
+  checklist_items            VisaChecklistItem[]
+
+  @@map("visa_guides")
+}
+
+model VisaChecklistItem {
+  id                Int       @id @default(autoincrement())
+  visa_guide_id     Int
+  visa_guide        VisaGuide @relation(fields: [visa_guide_id], references: [id], onDelete: Cascade)
+  stage             String    @db.VarChar(50)
+  title             String    @db.VarChar(200)
+  description       String    @db.Text
+  is_mandatory      Boolean   @default(true)
+  official_form_url String?   @db.VarChar(255)
+  display_order     Int       @default(0)
+  progress          VisaChecklistProgress[]
+
+  @@unique([visa_guide_id, title])
+  @@index([visa_guide_id])
+  @@map("visa_checklist_items")
+}
+
+model VisaChecklistProgress {
+  id           Int               @id @default(autoincrement())
+  user_id      Int
+  user         User              @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  item_id      Int
+  item         VisaChecklistItem @relation(fields: [item_id], references: [id], onDelete: Cascade)
+  completed_at DateTime          @default(now())
+
+  @@unique([user_id, item_id])
+  @@map("visa_checklist_progress")
+}
+
+// ---------------------------------------------------------------- Module 11: Peer Community
+// Only "approved" content is public. Status: approved | pending_review | flagged | removed.
+
+model CommunityPost {
+  id              Int         @id @default(autoincrement())
+  user_id         Int
+  author          User        @relation("PostAuthor", fields: [user_id], references: [id], onDelete: Cascade)
+  title           String      @db.VarChar(200)
+  body            String      @db.Text
+  category        String      @db.VarChar(60)
+  country         String?     @db.VarChar(100)
+  university_id   Int?
+  university      University? @relation(fields: [university_id], references: [id], onDelete: SetNull)
+  status          String      @default("approved") @db.VarChar(20)
+  moderation_note String?     @db.Text
+  risk_flags      Json?       // internal only, never shown publicly
+  reviewed_by_id  Int?
+  reviewed_by     User?       @relation("PostReviewer", fields: [reviewed_by_id], references: [id], onDelete: SetNull)
+  reviewed_at     DateTime?
+  helpful_count   Int         @default(0)
+  created_at      DateTime    @default(now())
+  updated_at      DateTime    @updatedAt
+  replies         CommunityReply[]
+  helpful_votes   PostHelpful[]
+
+  @@index([status, created_at])
+  @@index([category])
+  @@index([country])
+  @@index([user_id])
+  @@map("community_posts")
+}
+
+model CommunityReply {
+  id              Int           @id @default(autoincrement())
+  post_id         Int
+  post            CommunityPost @relation(fields: [post_id], references: [id], onDelete: Cascade)
+  user_id         Int
+  author          User          @relation("ReplyAuthor", fields: [user_id], references: [id], onDelete: Cascade)
+  body            String        @db.Text
+  status          String        @default("approved") @db.VarChar(20)
+  moderation_note String?       @db.Text
+  risk_flags      Json?
+  reviewed_by_id  Int?
+  reviewed_by     User?         @relation("ReplyReviewer", fields: [reviewed_by_id], references: [id], onDelete: SetNull)
+  reviewed_at     DateTime?
+  created_at      DateTime      @default(now())
+
+  @@index([post_id])
+  @@index([status])
+  @@index([user_id])
+  @@map("community_replies")
+}
+
+model CommunityReport {
+  id          Int       @id @default(autoincrement())
+  reporter_id Int
+  reporter    User      @relation(fields: [reporter_id], references: [id], onDelete: Cascade)
+  target_type String    @db.VarChar(10)  // "post" | "reply"
+  target_id   Int
+  reason      String    @db.VarChar(30)
+  details     String?   @db.Text
+  status      String    @default("open") @db.VarChar(15)  // open | resolved | dismissed
+  created_at  DateTime  @default(now())
+  resolved_at DateTime?
+
+  @@unique([reporter_id, target_type, target_id])
+  @@index([target_type, target_id, status])
+  @@map("community_reports")
+}
+
+model PostHelpful {
+  id         Int           @id @default(autoincrement())
+  post_id    Int
+  post       CommunityPost @relation(fields: [post_id], references: [id], onDelete: Cascade)
+  user_id    Int
+  user       User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  created_at DateTime      @default(now())
+
+  @@unique([post_id, user_id])
+  @@map("community_post_helpful")
+}
+
+// ---------------------------------------------------------------- Module 7: Document Assistant
+
+model StudentDocument {
+  id                Int      @id @default(autoincrement())
+  user_id           Int
+  user              User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  doc_type          String   @db.VarChar(50)
+  status            String   @default("Not started") @db.VarChar(30)  // Not started | In progress | Ready
+  checklist_done    Json     @default("[]")                           // indexes of ticked checklist items
+  notes             String?  @db.Text
+  updated_at        DateTime @updatedAt
+
+  @@unique([user_id, doc_type])
+  @@map("student_documents")
+}
+
+model DocumentDraft {
+  id                  Int      @id @default(autoincrement())
+  user_id             Int
+  user                User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  doc_type            String   @db.VarChar(50)
+  action              String   @db.VarChar(20)   // draft | improve
+  target_university   String?  @db.VarChar(255)
+  target_program      String?  @db.VarChar(255)
+  user_facts          String   @db.Text          // exactly what the student typed
+  content             String   @db.Text
+  source              String   @db.VarChar(20)   // "ai" | "outline"
+  created_at          DateTime @default(now())
+
+  @@index([user_id, doc_type, created_at])
+  @@map("document_drafts")
 }

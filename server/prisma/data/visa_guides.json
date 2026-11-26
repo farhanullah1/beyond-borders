@@ -1,0 +1,339 @@
+[
+  {
+    "country": "Germany",
+    "country_code": "DE",
+    "flag_emoji": "🇩🇪",
+    "visa_title": "National Visa Category D (Study)",
+    "financial_type": "Sperrkonto (Blocked Account)",
+    "financial_amount_formatted": "€11,904 / year (€992 / month)",
+    "financial_amount_num": 992.0,
+    "currency": "EUR",
+    "financial_details": "Applicants must demonstrate living expenses for their first year by depositing €11,904 into an approved German blocked account. Funds are released monthly (€992/month) upon arrival in Germany.",
+    "approved_providers": "Expatrio, Fintiba, Coracle",
+    "processing_time": "6 to 12 weeks",
+    "embassy_name": "German Embassy Islamabad / Consulate General Karachi",
+    "embassy_portal_url": "https://pakistan.diplo.de/pk-en/service/05-VisaEinreise/-/2585250",
+    "appointment_system": "Electronic Waitlist System via RK-Termin (category: Master/PhD with Admission)",
+    "part_time_work": "140 full days or 280 half days per calendar year (recently increased from 120/240)",
+    "post_study_work": "18-month Job Seeker Residence Permit (§ 20 AufenthG) with unrestricted work rights",
+    "health_insurance": "Mandatory public statutory health insurance (Gesetzliche Krankenversicherung e.g., Techniker Krankenkasse, Barmer, DAK) for students under 30 (~€125/month). Travel health insurance required for the initial entry visa.",
+    "arrival_procedures": "1. City Registration (Anmeldung) at the local Bürgeramt within 14 days of moving into accommodation.\n2. Activate German blocked account and statutory health insurance.\n3. Complete university matriculation.\n4. Apply for Electronic Residence Permit (eAT) at the local Ausländerbehörde before visa expiry.",
+    "official_source_url": "https://pakistan.diplo.de",
+    "checklist": [
+      {
+        "stage": "Pre-Application",
+        "title": "APS Certificate (Academic Evaluation Centre)",
+        "description": "Mandatory verification certificate for Pakistani applicants issued by the German Embassy's APS office verifying academic authenticity.",
+        "is_mandatory": true,
+        "display_order": 1
+      },
+      {
+        "stage": "Pre-Application",
+        "title": "University Admission Letter (Zulassungsbescheid)",
+        "description": "Unconditional or conditional admission letter from a recognized German higher education institution.",
+        "is_mandatory": true,
+        "display_order": 2
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "Blocked Account Confirmation (Sperrbestätigung)",
+        "description": "Official opening and funding confirmation letter showing €11,904 deposited (Expatrio, Fintiba, or Coracle).",
+        "is_mandatory": true,
+        "display_order": 3
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "Letter of Motivation & Curriculum Vitae (CV)",
+        "description": "A tailored, academic Statement of Purpose stating your study plans, career objectives, and reasons for selecting Germany.",
+        "is_mandatory": true,
+        "display_order": 4
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "English Proficiency Certificate",
+        "description": "IELTS Academic or TOEFL certificate as demanded by the study program (usually min. 6.5 band).",
+        "is_mandatory": true,
+        "display_order": 5
+      },
+      {
+        "stage": "Embassy Appointment",
+        "title": "Completed VIDEX National Visa Application Form",
+        "description": "Two completed and signed national visa application forms generated online via the VIDEX portal.",
+        "is_mandatory": true,
+        "official_form_url": "https://videx-national.diplo.de",
+        "display_order": 6
+      },
+      {
+        "stage": "Arrival & Registration",
+        "title": "City Registration (Wohnungsgeberbestätigung & Anmeldung)",
+        "description": "Landlord confirmation and registration certificate from the local town hall / Bürgeramt.",
+        "is_mandatory": true,
+        "display_order": 7
+      }
+    ]
+  },
+  {
+    "country": "Italy",
+    "country_code": "IT",
+    "flag_emoji": "🇮🇹",
+    "visa_title": "National Visa Type D (Studio / Immatricolazione Università)",
+    "financial_type": "Bank Statement / Regional DSU Scholarship",
+    "financial_amount_formatted": "€6,000 – €8,000 / year (~€500 / month)",
+    "financial_amount_num": 500.0,
+    "currency": "EUR",
+    "financial_details": "Demonstration of financial means via personal or parent's bank statement for the last 6 months (approx. €6,000 to €8,000 minimum) accompanied by an affidavit of sponsorship, or an official regional scholarship award letter (DSU / ER.GO / ALiSEO).",
+    "approved_providers": "Recognized Commercial Banks (6-month active turnover)",
+    "processing_time": "4 to 8 weeks",
+    "embassy_name": "Embassy of Italy in Islamabad / Consulate General in Karachi",
+    "embassy_portal_url": "https://ambislamabad.esteri.it/en/servizi-consolari-e-visti/visti/",
+    "appointment_system": "Prenot@Mi portal online booking for student visa appointments",
+    "part_time_work": "Up to 20 hours per week (maximum 1,040 hours per year)",
+    "post_study_work": "12-month post-study residence permit for job search or entrepreneurship (Permesso di Soggiorno per Ricerca Lavoro)",
+    "health_insurance": "Mandatory registration with the Italian National Health Service (SSN - Servizio Sanitario Nazionale) upon arrival for ~€700/year, or private student insurance for visa application.",
+    "arrival_procedures": "1. Request Italian Tax Code (Codice Fiscale) at the local Agenzia delle Entrate.\n2. Submit the Residence Permit Kit (Permesso di Soggiorno) at a qualified Post Office (Sportello Amico) within 8 working days of arrival.\n3. Attend Questura (Police Headquarters) biometric fingerprint appointment.\n4. Complete official enrollment at the university registrar.",
+    "official_source_url": "https://vistoperitalia.esteri.it",
+    "checklist": [
+      {
+        "stage": "Pre-Application",
+        "title": "Universitaly Pre-Enrollment Summary (Summary Sheet)",
+        "description": "Validated pre-enrollment application summary from the official Italian Universitaly portal endorsed by your university.",
+        "is_mandatory": true,
+        "official_form_url": "https://www.universitaly.it",
+        "display_order": 1
+      },
+      {
+        "stage": "Pre-Application",
+        "title": "CIMEA Statement of Comparability / Declaration of Value (DOV)",
+        "description": "Academic qualification equivalence evaluation certificate (CIMEA digital verification or DOV from the Italian Embassy).",
+        "is_mandatory": true,
+        "display_order": 2
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "Bank Account Statements (6 Months Active)",
+        "description": "Bank maintenance certificate and signed statements showing regular transactions, account balance, and affidavit of financial support.",
+        "is_mandatory": true,
+        "display_order": 3
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "Accommodation Proof (Alloggio)",
+        "description": "Proof of housing for at least the initial 30 days in Italy (university residence booking, rental lease, or declaration of hospitality).",
+        "is_mandatory": true,
+        "display_order": 4
+      },
+      {
+        "stage": "Embassy Appointment",
+        "title": "Long-Stay Visa Application Form (Type D)",
+        "description": "Completed National Visa Application Form with two recent passport photos on white background.",
+        "is_mandatory": true,
+        "display_order": 5
+      },
+      {
+        "stage": "Arrival & Registration",
+        "title": "Permesso di Soggiorno Postal Kit Submission",
+        "description": "Must be filed at the Post Office within 8 working days of stepping foot in Italy to receive the provisional receipt.",
+        "is_mandatory": true,
+        "display_order": 6
+      }
+    ]
+  },
+  {
+    "country": "Hungary",
+    "country_code": "HU",
+    "flag_emoji": "🇭🇺",
+    "visa_title": "D-Type Residence Permit for Study Purposes",
+    "financial_type": "Stipendium Hungaricum Award Letter / Bank Statement",
+    "financial_amount_formatted": "Fully Covered via Scholarship OR €5,000 / year",
+    "financial_amount_num": 420.0,
+    "currency": "EUR",
+    "financial_details": "Stipendium Hungaricum scholarship holders simply provide their Tempus Public Foundation Letter of Award (LOA) covering tuition, monthly stipend (~HUF 43,700 for Master's, HUF 140,000+ for PhD), and accommodation. Self-funded students demonstrate ~€5,000 in personal/parental bank statements.",
+    "approved_providers": "Tempus Public Foundation (Scholarship) / Commercial Banks",
+    "processing_time": "4 to 6 weeks",
+    "embassy_name": "Embassy of Hungary in Islamabad",
+    "embassy_portal_url": "https://iszlamabad.mfa.gov.hu/eng",
+    "appointment_system": "Online appointment system via Hungarian Consular Portal",
+    "part_time_work": "Up to 30 hours per week during academic semesters, and up to 90 days/year outside term-time",
+    "post_study_work": "9-month Study-to-Work Residence Permit allowing graduates to seek employment or start a business",
+    "health_insurance": "Full Hungarian Social Health Insurance (TAJ card) provided free to Stipendium Hungaricum holders. Private insurance required for self-funded applicants.",
+    "arrival_procedures": "1. Enter Hungary with D-Visa (valid for 30 days).\n2. Visit the National Directorate-General for Aliens Policing (OIF / Immigration Office) within 30 days to collect the plastic Residence Permit card.\n3. University matriculation and Student ID card (Diákigazolvány) processing.",
+    "official_source_url": "https://stipendiumhungaricum.hu",
+    "checklist": [
+      {
+        "stage": "Pre-Application",
+        "title": "Letter of Award (Tempus Public Foundation)",
+        "description": "Official scholarship confirmation letter verifying funding, tuition exemption, and accommodation grant.",
+        "is_mandatory": true,
+        "display_order": 1
+      },
+      {
+        "stage": "Pre-Application",
+        "title": "University Letter of Acceptance",
+        "description": "Official acceptance letter from your host Hungarian institution (e.g. ELTE, BME, University of Debrecen).",
+        "is_mandatory": true,
+        "display_order": 2
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "Accommodation Certificate (Dormitory/Lease)",
+        "description": "Confirmation of dormitory placement or residential lease contract in Hungary.",
+        "is_mandatory": true,
+        "display_order": 3
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "Medical Health Certificate",
+        "description": "Standard medical examination and lab test report verifying freedom from infectious diseases.",
+        "is_mandatory": true,
+        "display_order": 4
+      },
+      {
+        "stage": "Embassy Appointment",
+        "title": "Residence Permit Application Form (Study Purpose)",
+        "description": "Official OIF visa application form along with appendix 14 for student applicants.",
+        "is_mandatory": true,
+        "display_order": 5
+      },
+      {
+        "stage": "Arrival & Registration",
+        "title": "OIF Biometric Card Collection",
+        "description": "Collection of the physical biometric residence permit card at the Immigration Office in Budapest or regional seat.",
+        "is_mandatory": true,
+        "display_order": 6
+      }
+    ]
+  },
+  {
+    "country": "China",
+    "country_code": "CN",
+    "flag_emoji": "🇨🇳",
+    "visa_title": "X1 Long-Term Student Visa (Studies > 180 Days)",
+    "financial_type": "CSC Scholarship / Bank Guarantee ($3,500 – $5,000 USD)",
+    "financial_amount_formatted": "Fully Funded (CSC) OR ~$4,000 USD Bank Deposit",
+    "financial_amount_num": 350.0,
+    "currency": "USD",
+    "financial_details": "Chinese Government Scholarship (CSC) and Belt & Road scholarship holders provide their official award certificate. Self-funded students present a bank deposit certificate showing minimum $3,500 to $5,000 USD equivalent.",
+    "approved_providers": "China Scholarship Council (CSC) / Scheduled Banks",
+    "processing_time": "2 to 4 weeks",
+    "embassy_name": "Chinese Embassy Islamabad / Chinese Visa Application Service Center (CVASC)",
+    "embassy_portal_url": "http://pk.china-embassy.gov.cn/eng/lsfw/va/",
+    "appointment_system": "Online appointment and biometric scheduling through CVASC / Gerry's",
+    "part_time_work": "Allowed on-campus (teaching/research assistantships). Off-campus internships permitted with university & local Public Security Bureau (PSB) approval.",
+    "post_study_work": "Graduates with Master's/PhD from high-ranking Chinese institutions can apply for 1 to 2 year entrepreneurship/internship residence permits, leading to Work Visa (Z-Visa).",
+    "health_insurance": "Comprehensive Medical Insurance for International Students (~800 RMB / $115 USD per year) arranged through Ping An or university.",
+    "arrival_procedures": "1. Enter China on single-entry X1 Visa.\n2. Foreigner Physical Examination verification at local International Travel Healthcare Center.\n3. University registration.\n4. Convert X1 Visa to Foreigner Residence Permit at the Exit-Entry Bureau of the Public Security Bureau (PSB) within 30 days.",
+    "official_source_url": "http://www.campuschina.org",
+    "checklist": [
+      {
+        "stage": "Pre-Application",
+        "title": "JW201 or JW202 / DQ Visa Application Form",
+        "description": "Original signed and stamped Visa Application for Study in China issued by the Ministry of Education of PRC.",
+        "is_mandatory": true,
+        "display_order": 1
+      },
+      {
+        "stage": "Pre-Application",
+        "title": "Official Admission Notice (Original + Copy)",
+        "description": "Original Admission Notice issued by the Chinese university with official seal.",
+        "is_mandatory": true,
+        "display_order": 2
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "Foreigner Physical Examination Form",
+        "description": "Physical examination completed by a recognized government hospital with blood test reports, chest X-ray, and ECG stamped by doctor.",
+        "is_mandatory": true,
+        "display_order": 3
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "Police Clearance Certificate (Non-Criminal Record)",
+        "description": "Notarized and Ministry of Foreign Affairs (MOFA Pakistan) attested Character Certificate.",
+        "is_mandatory": true,
+        "display_order": 4
+      },
+      {
+        "stage": "Embassy Appointment",
+        "title": "COVA Online Visa Application Form",
+        "description": "Completed online visa application form generated through the China Online Visa Application portal.",
+        "is_mandatory": true,
+        "official_form_url": "https://cova.mfa.gov.cn",
+        "display_order": 5
+      },
+      {
+        "stage": "Arrival & Registration",
+        "title": "PSB Residence Permit Conversion",
+        "description": "Mandatory conversion of the X1 visa to a multi-entry Residence Permit at the municipal Public Security Bureau within 30 days.",
+        "is_mandatory": true,
+        "display_order": 6
+      }
+    ]
+  },
+  {
+    "country": "United States",
+    "country_code": "US",
+    "flag_emoji": "🇺🇸",
+    "visa_title": "F-1 Academic Student Visa",
+    "financial_type": "Form I-20 Proof of Funds / Bank Affidavit",
+    "financial_amount_formatted": "$35,000 – $65,000 USD (Exact 1st-Year I-20 Cost)",
+    "financial_amount_num": 3200.0,
+    "currency": "USD",
+    "financial_details": "Applicants must demonstrate liquid funds covering the full estimated cost of tuition, fees, and living expenses for their first academic year as specified on Box 7 of Form I-20. Supported by bank statements, liquid assets, or graduate assistantship award letters.",
+    "approved_providers": "Commercial Banks (Liquid Funds), Graduate Assistantships / Fellowships",
+    "processing_time": "3 to 8 weeks",
+    "embassy_name": "U.S. Embassy Islamabad / U.S. Consulate General Karachi",
+    "embassy_portal_url": "https://pk.usembassy.gov/visas/nonimmigrant-visas/",
+    "appointment_system": "USTravelDocs portal for DS-160 fee payment and interview scheduling",
+    "part_time_work": "Up to 20 hours per week on-campus during academic terms; 40 hours/week during recognized breaks and holidays.",
+    "post_study_work": "Optional Practical Training (OPT): 12 months for standard degrees + 24-month STEM OPT Extension (total 36 months of employment authorization).",
+    "health_insurance": "Mandatory comprehensive university student health insurance plan (SHIP) typically billed on student account (~$2,000 to $4,000/year).",
+    "arrival_procedures": "1. Enter the U.S. up to 30 days prior to the program start date on Form I-20.\n2. Present passport, F-1 visa, and signed I-20 at CBP Port of Entry to receive electronic I-94.\n3. Complete mandatory international student check-in with the Designated School Official (DSO) to activate SEVIS status.",
+    "official_source_url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+    "checklist": [
+      {
+        "stage": "Pre-Application",
+        "title": "Form I-20 (Certificate of Eligibility)",
+        "description": "Original signed Form I-20 issued by the SEVP-certified American university stating SEVIS ID, degree, and program dates.",
+        "is_mandatory": true,
+        "display_order": 1
+      },
+      {
+        "stage": "Pre-Application",
+        "title": "SEVIS I-901 Fee Payment Receipt ($350)",
+        "description": "Mandatory Student and Exchange Visitor Information System fee payment receipt generated from fmjfee.com.",
+        "is_mandatory": true,
+        "official_form_url": "https://www.fmjfee.com",
+        "display_order": 2
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "Financial Documentation Matching Form I-20",
+        "description": "Bank statements, salary slips, property affidavits, and tax returns proving capacity to fund the first academic year.",
+        "is_mandatory": true,
+        "display_order": 3
+      },
+      {
+        "stage": "Document Preparation",
+        "title": "Academic Transcripts & Standardized Test Scores",
+        "description": "Original undergraduate transcripts, degree certificate, and official GRE/TOEFL/IELTS score reports.",
+        "is_mandatory": true,
+        "display_order": 4
+      },
+      {
+        "stage": "Embassy Appointment",
+        "title": "DS-160 Confirmation Page & Appointment Confirmation",
+        "description": "Online Nonimmigrant Visa Application confirmation barcode page and scheduled interview appointment slip.",
+        "is_mandatory": true,
+        "official_form_url": "https://ceac.state.gov/genniv/",
+        "display_order": 5
+      },
+      {
+        "stage": "Arrival & Registration",
+        "title": "SEVIS DSO Reporting & I-94 Verification",
+        "description": "Mandatory check-in with university international office within 30 days of program start date to maintain lawful status.",
+        "is_mandatory": true,
+        "display_order": 6
+      }
+    ]
+  }
+]

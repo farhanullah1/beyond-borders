@@ -8,6 +8,16 @@ import pg from "pg";
 import { env } from "./config/env.js";
 import { authRouter } from "./routes/auth.js";
 import { profileRouter } from "./routes/profile.js";
+import { countriesRouter } from "./routes/countries.js";
+import { universitiesRouter } from "./routes/universities.js";
+import { scholarshipsRouter } from "./routes/scholarships.js";
+import { professorsRouter } from "./routes/professors.js";
+import { guidesRouter } from "./routes/guides.js";
+import { trackerRouter } from "./routes/tracker.js";
+import { visaRouter } from "./routes/visa.js";
+import { communityRouter } from "./routes/community.js";
+import { documentsRouter } from "./routes/documents.js";
+import { assistantRouter } from "./routes/assistant.js";
 
 export interface AppOptions {
   sessionStore?: session.Store;
@@ -59,6 +69,16 @@ export function createApp(options: AppOptions = {}): Express {
 
   app.use("/api", authRouter);
   app.use("/api", profileRouter);
+  app.use("/api", countriesRouter);
+  app.use("/api", universitiesRouter);
+  app.use("/api", scholarshipsRouter);
+  app.use("/api", professorsRouter);
+  app.use("/api", guidesRouter);
+  app.use("/api", trackerRouter);
+  app.use("/api", visaRouter);
+  app.use("/api", communityRouter);
+  app.use("/api", documentsRouter);
+  app.use("/api", assistantRouter);
 
   // Central error handler: async route errors land here instead of hanging the request.
   // eslint-disable-next-line @typescript-eslint/no-unused-vars

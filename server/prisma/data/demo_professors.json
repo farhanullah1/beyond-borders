@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Dr. Demo Amira Hassan",
+    "university": "Technical University of Munich (TUM)",
+    "designation": "Professor (demo profile)",
+    "department": "Department of Computer Science",
+    "public_email": "amira.hassan@example.com",
+    "lab_name": "Demo Lab for Vision and Learning",
+    "bio": "Fictional demo profile for testing Beyond Borders. This person does not exist.",
+    "supervision_status": "Open for MS thesis (demo)",
+    "research_areas": [
+      { "field_name": "Computer Vision", "keywords": "3D reconstruction, image segmentation" },
+      { "field_name": "Machine Learning", "keywords": "self-supervised learning" }
+    ],
+    "publications": [
+      { "title": "Demo Paper: Learning Depth from Single Images", "year": 2025, "venue": "Demo Conference" },
+      { "title": "Demo Paper: Efficient Segmentation for Mobile Devices", "year": 2024, "venue": "Demo Journal" }
+    ]
+  },
+  {
+    "name": "Dr. Demo Luca Bianchi",
+    "university": "Politecnico di Milano",
+    "designation": "Associate Professor (demo profile)",
+    "department": "Department of Electronics, Information and Bioengineering",
+    "public_email": "luca.bianchi@example.com",
+    "lab_name": "Demo Data Systems Group",
+    "bio": "Fictional demo profile for testing Beyond Borders. This person does not exist.",
+    "supervision_status": "Unknown: check the faculty page",
+    "research_areas": [
+      { "field_name": "Data Science", "keywords": "big data, databases" },
+      { "field_name": "Natural Language Processing", "keywords": "text mining" }
+    ],
+    "publications": [
+      { "title": "Demo Paper: Fast Queries over Streaming Data", "year": 2025, "venue": "Demo Workshop" }
+    ]
+  },
+  {
+    "name": "Dr. Demo Sarah Okafor",
+    "university": "Carnegie Mellon University",
+    "designation": "Assistant Professor (demo profile)",
+    "department": "Robotics Institute",
+    "public_email": "sarah.okafor@example.com",
+    "lab_name": "Demo Robot Learning Lab",
+    "bio": "Fictional demo profile for testing Beyond Borders. This person does not exist.",
+    "supervision_status": "Actively recruiting PhD students (demo)",
+    "research_areas": [
+      { "field_name": "Robotics", "keywords": "manipulation, reinforcement learning" },
+      { "field_name": "Machine Learning", "keywords": "reinforcement learning" }
+    ],
+    "publications": [
+      { "title": "Demo Paper: Teaching Robots to Grasp New Objects", "year": 2026, "venue": "Demo Conference" }
+    ]
+  }
+]

@@ -35,6 +35,409 @@ export interface ProfileResponse {
   completion_percent: number;
 }
 
+export interface CountryIntake {
+  id: number;
+  name: string;
+  study_start: string | null;
+  application_window: string | null;
+  applies_to: string | null;
+  notes: string | null;
+}
+
+export interface ScholarshipHighlight {
+  name: string;
+  summary: string;
+  url: string;
+}
+
+export interface Country {
+  id: number;
+  name: string;
+  slug: string;
+  code: string;
+  flag_emoji: string | null;
+  tagline: string | null;
+  overview: string | null;
+  education_system: string | null;
+  degree_programs: string[] | null;
+  tuition_summary: string | null;
+  tuition_min_usd: number | null;
+  tuition_max_usd: number | null;
+  tuition_notes: string | null;
+  living_cost_summary: string | null;
+  living_cost_monthly_min_usd: number | null;
+  living_cost_monthly_max_usd: number | null;
+  language_requirements: string | null;
+  english_requirements: string | null;
+  part_time_work: string | null;
+  post_study_work: string | null;
+  visa_summary: string | null;
+  scholarship_summary: string | null;
+  scholarship_highlights: ScholarshipHighlight[] | null;
+  official_source_url: string | null;
+  visa_portal_url: string | null;
+  last_verified_at: string | null;
+  next_review_date: string | null;
+  verification_status: string;
+  needs_review: boolean;
+  intakes: CountryIntake[];
+  links: Record<string, string>;
+  universities_count: number;
+}
+
+export interface University {
+  id: number;
+  name: string;
+  country: string;
+  city: string | null;
+  official_website: string | null;
+  logo_url: string | null;
+  initials: string;
+  links: Record<string, string>;
+  country_info?: {
+    name: string;
+    slug: string;
+    flag_emoji: string | null;
+    tuition_summary: string | null;
+    living_cost_summary: string | null;
+  } | null;
+}
+
+export interface CountryQuery {
+  q?: string;
+  max_tuition?: string;
+  max_living?: string;
+  sort?: string;
+}
+
+export interface ScholarshipEligibility {
+  eligible_nationalities: string[];
+  min_cgpa: number | null;
+  cgpa_note: string | null;
+  eligible_fields: string[];
+  english_requirement_type: string | null;
+  min_ielts_score: number | null;
+  min_toefl_score: number | null;
+  requires_professor_acceptance: boolean;
+  additional_notes: string | null;
+}
+
+export interface Scholarship {
+  id: number;
+  name: string;
+  country: string;
+  university_name: string | null;
+  funding_organization: string;
+  degree_level: string;
+  scholarship_category: string;
+  financial_coverage_summary: string;
+  monthly_stipend: string | null;
+  tuition_fee_coverage: string | null;
+  accommodation_support: string | null;
+  travel_allowance: string | null;
+  opening_date: string;
+  closing_date: string;
+  required_documents: string[];
+  application_procedure: string;
+  official_application_url: string;
+  verification_status: string;
+  last_verified_at: string | null;
+  needs_review: boolean;
+  timeline_status: "Upcoming" | "Open" | "Closed";
+  days_until_close: number | null;
+  eligibility: ScholarshipEligibility | null;
+}
+
+export interface ScholarshipMatch {
+  label: string;
+  score: number;
+  met: string[];
+  not_met: string[];
+  needs_confirmation: string[];
+  disclaimer: string;
+}
+
+export interface ScholarshipQuery {
+  q?: string;
+  country?: string;
+  degree?: string;
+  category?: string;
+  include_closed?: string;
+}
+
+const toQuery = (query: object) => {
+  const params = new URLSearchParams(
+    Object.entries(query).filter(([, v]) => v !== undefined && v !== "") as [string, string][]
+  );
+  const qs = params.toString();
+  return qs ? `?${qs}` : "";
+};
+
+export interface Professor {
+  id: number;
+  name: string;
+  designation: string;
+  department: string;
+  public_email: string | null;
+  faculty_profile_url: string | null;
+  lab_name: string | null;
+  lab_website: string | null;
+  bio: string | null;
+  supervision_status: string;
+  verification_status: string;
+  last_verified_at: string | null;
+  needs_review: boolean;
+  is_demo: boolean;
+  university: { id: number; name: string; country: string; city: string | null } | null;
+  research_areas: { id: number; field_name: string; keywords: string | null }[];
+  publications?: { id: number; title: string; year: number; venue: string | null; link: string | null }[];
+}
+
+export interface EmailDraft {
+  subject: string;
+  body: string;
+  tips: string[];
+  disclaimer: string;
+  to: string | null;
+  is_demo: boolean;
+}
+
+export interface GuideProgress {
+  completed: number;
+  total: number;
+  percent: number;
+  next_step_number: number | null;
+}
+
+export interface GuideSummary {
+  id: number;
+  slug: string;
+  title: string;
+  summary: string | null;
+  estimated_timeline: string | null;
+  country: { name: string; slug: string; flag_emoji: string | null } | null;
+  step_count: number;
+  progress: GuideProgress | null;
+  verification_status: string;
+  needs_review: boolean;
+  last_verified_at: string | null;
+}
+
+export interface GuideStep {
+  id: number;
+  step_number: number;
+  title: string;
+  summary: string;
+  details: string | null;
+  estimated_time: string | null;
+  is_optional: boolean;
+  official_links: { label: string; url: string }[] | null;
+  linked_label: string | null;
+  action_path: string | null;
+  completed: boolean | null;
+  documents: { id: number; name: string; description: string | null; is_mandatory: boolean }[];
+}
+
+export interface GuideDetail extends Omit<GuideSummary, "step_count"> {
+  official_source_url: string | null;
+  steps: GuideStep[];
+}
+
+export interface ChecklistItem {
+  name: string;
+  done: boolean;
+}
+
+export interface Application {
+  id: number;
+  university_id: number | null;
+  custom_university_name: string | null;
+  university_name: string;
+  country: string | null;
+  program_name: string;
+  degree_level: string;
+  application_deadline: string | null;
+  scholarship_deadline: string | null;
+  submission_date: string | null;
+  status: string;
+  interview_status: string;
+  admission_decision: string;
+  portal_url: string | null;
+  application_fee_paid: boolean;
+  notes: string | null;
+  checklist: ChecklistItem[];
+  checklist_done: number;
+  days_left: number | null;
+  urgency: "none" | "passed" | "urgent" | "soon" | "later" | "done";
+}
+
+export interface TrackerMetrics {
+  total: number;
+  in_progress: number;
+  submitted: number;
+  accepted: number;
+  urgent_deadlines: number;
+  missed_deadlines: number;
+}
+
+export interface TrackerOptions {
+  statuses: string[];
+  degree_levels: string[];
+  interview_statuses: string[];
+  decisions: string[];
+  default_checklist: ChecklistItem[];
+}
+
+export type ApplicationInput = Partial<
+  Pick<
+    Application,
+    | "university_id"
+    | "custom_university_name"
+    | "program_name"
+    | "degree_level"
+    | "application_deadline"
+    | "scholarship_deadline"
+    | "submission_date"
+    | "status"
+    | "interview_status"
+    | "admission_decision"
+    | "portal_url"
+    | "application_fee_paid"
+    | "notes"
+    | "checklist"
+  >
+>;
+
+/** Error carrying the server's per-field messages, so forms can show them next to each field. */
+export class ApiError extends Error {
+  constructor(message: string, public fields: Record<string, string[]> = {}) {
+    super(message);
+  }
+}
+
+export interface VisaSummary {
+  country: string;
+  country_code: string;
+  flag_emoji: string | null;
+  visa_title: string;
+  financial_amount_formatted: string;
+  processing_time: string;
+  needs_review: boolean;
+}
+
+export interface VisaItem {
+  id: number;
+  stage: string;
+  title: string;
+  description: string;
+  is_mandatory: boolean;
+  official_form_url: string | null;
+  completed: boolean | null;
+}
+
+export interface VisaGuide extends VisaSummary {
+  financial_type: string;
+  financial_amount_num: number;
+  currency: string;
+  financial_details: string;
+  approved_providers: string[];
+  embassy_name: string;
+  embassy_portal_url: string;
+  appointment_system: string | null;
+  part_time_work: string;
+  post_study_work: string;
+  health_insurance: string;
+  arrival_procedures: string;
+  official_source_url: string;
+  verification_status: string;
+  last_verified_at: string | null;
+  stages: { stage: string; items: VisaItem[] }[];
+  progress: { completed: number; total: number } | null;
+}
+
+export interface CommunityPostSummary {
+  id: number;
+  title: string;
+  excerpt: string;
+  category: string;
+  country: string | null;
+  university: { id: number; name: string } | null;
+  author_name: string;
+  is_team: boolean;
+  is_own: boolean;
+  helpful_count: number;
+  reply_count: number;
+  created_at: string;
+}
+
+export interface CommunityReply {
+  id: number;
+  body: string;
+  status: string;
+  status_note: string | null;
+  author_name: string;
+  is_team: boolean;
+  is_own: boolean;
+  created_at: string;
+  risk_flags?: string[] | null;
+}
+
+export interface CommunityPost extends Omit<CommunityPostSummary, "excerpt" | "reply_count"> {
+  body: string;
+  status: string;
+  status_note: string | null;
+  replies: CommunityReply[];
+  marked_helpful: boolean;
+  is_moderator: boolean;
+  risk_flags?: string[] | null;
+  moderation_note?: string | null;
+}
+
+export interface CommunityFilters {
+  categories: string[];
+  countries: string[];
+  universities: { id: number; name: string; country: string }[];
+  sorts: string[];
+  report_reasons: { value: string; label: string }[];
+}
+
+export interface DocumentGuide {
+  doc_type: string;
+  title: string;
+  category: string;
+  ai_supported: boolean;
+  summary: string;
+  structure: string[];
+  checklist: string[];
+  mistakes_to_avoid: string[];
+  progress: { status: string; checklist_done: number[]; notes: string } | null;
+}
+
+export interface DocumentDraft {
+  id: number;
+  doc_type: string;
+  action: string;
+  target_university: string | null;
+  target_program: string | null;
+  user_facts: string;
+  content: string;
+  source: "ai" | "outline";
+  created_at: string;
+}
+
+export interface AssistantSource {
+  title: string;
+  link: string;
+  source_url: string | null;
+  verified: boolean;
+}
+
+export interface AssistantReply {
+  answer: string;
+  sources: AssistantSource[];
+  used_ai: boolean;
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const res = await fetch(path, {
     ...options,
@@ -45,9 +448,13 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     },
   });
 
-  const data = await res.json().catch(() => ({}));
+  // A reply that isn't JSON (for example an error page from a proxy) must not crash the page.
+  const data = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new Error(data.error || "Request failed");
+    throw new ApiError(data?.error || `Request failed (${res.status})`, data?.details ?? {});
+  }
+  if (data === null || typeof data !== "object") {
+    throw new Error("The server sent an unexpected reply. Please try again.");
   }
   return data as T;
 }
@@ -72,4 +479,100 @@ export const api = {
       method: "PUT",
       body: JSON.stringify(body),
     }),
+  listCountries: (query: CountryQuery = {}) => {
+    const params = new URLSearchParams(
+      Object.entries(query).filter(([, v]) => v !== undefined && v !== "") as [string, string][]
+    );
+    const qs = params.toString();
+    return request<{ count: number; data: Country[] }>(`/api/countries${qs ? `?${qs}` : ""}`);
+  },
+  listUniversities: (query: { q?: string; country?: string } = {}) => {
+    const params = new URLSearchParams(
+      Object.entries(query).filter(([, v]) => v !== undefined && v !== "") as [string, string][]
+    );
+    const qs = params.toString();
+    return request<{ count: number; data: University[] }>(`/api/universities${qs ? `?${qs}` : ""}`);
+  },
+  getUniversityFilters: () => request<{ countries: string[] }>("/api/universities/filters"),
+  getUniversity: (id: string) =>
+    request<{ data: University }>(`/api/universities/${encodeURIComponent(id)}`),
+  listScholarships: (query: ScholarshipQuery = {}) =>
+    request<{ count: number; data: Scholarship[] }>(`/api/scholarships${toQuery(query)}`),
+  getScholarshipFilters: () =>
+    request<{ countries: string[]; degree_levels: string[]; categories: string[] }>("/api/scholarships/filters"),
+  getScholarship: (id: string) =>
+    request<{ data: Scholarship; match: ScholarshipMatch | null; saved: boolean }>(
+      `/api/scholarships/${encodeURIComponent(id)}`
+    ),
+  getScholarshipMatches: () =>
+    request<{ count: number; data: Array<Scholarship & { match: ScholarshipMatch }> }>("/api/scholarships/matches"),
+  getSavedScholarships: () =>
+    request<{ count: number; data: Scholarship[] }>("/api/scholarships/saved"),
+  saveScholarship: (id: number) =>
+    request<{ saved: boolean }>(`/api/scholarships/${id}/save`, { method: "POST" }),
+  unsaveScholarship: (id: number) =>
+    request<{ saved: boolean }>(`/api/scholarships/${id}/save`, { method: "DELETE" }),
+  listProfessors: (query: { q?: string; country?: string; area?: string; open_only?: string } = {}) =>
+    request<{ count: number; data: Professor[] }>(`/api/professors${toQuery(query)}`),
+  getProfessorFilters: () =>
+    request<{ research_areas: string[]; countries: string[]; universities: { id: number; name: string }[] }>(
+      "/api/professors/filters"
+    ),
+  getProfessor: (id: string) => request<{ data: Professor }>(`/api/professors/${encodeURIComponent(id)}`),
+  draftProfessorEmail: (id: number, body: { purpose: string; intake: string; paper_title: string; background: string }) =>
+    request<EmailDraft>(`/api/professors/${id}/email-draft`, { method: "POST", body: JSON.stringify(body) }),
+  listGuides: (query: { q?: string; country?: string } = {}) =>
+    request<{ count: number; data: GuideSummary[] }>(`/api/guides${toQuery(query)}`),
+  getGuide: (key: string) => request<{ data: GuideDetail }>(`/api/guides/${encodeURIComponent(key)}`),
+  setGuideStep: (guideId: number, stepId: number, completed: boolean) =>
+    request<{ step_id: number; completed: boolean; progress: GuideProgress }>(
+      `/api/guides/${guideId}/steps/${stepId}/progress`,
+      { method: "POST", body: JSON.stringify({ completed }) }
+    ),
+  resetGuide: (guideId: number) => request<{ reset: boolean }>(`/api/guides/${guideId}/progress`, { method: "DELETE" }),
+  getTracker: () => request<{ count: number; metrics: TrackerMetrics; data: Application[] }>("/api/tracker"),
+  getTrackerOptions: () => request<TrackerOptions>("/api/tracker/options"),
+  createApplication: (body: ApplicationInput) =>
+    request<{ data: Application }>("/api/tracker", { method: "POST", body: JSON.stringify(body) }),
+  updateApplication: (id: number, body: ApplicationInput) =>
+    request<{ data: Application }>(`/api/tracker/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+  moveApplication: (id: number, status: string) =>
+    request<{ data: Application }>(`/api/tracker/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) }),
+  deleteApplication: (id: number) => request<{ deleted: boolean }>(`/api/tracker/${id}`, { method: "DELETE" }),
+  listVisaGuides: () => request<{ count: number; data: VisaSummary[] }>("/api/visa"),
+  getVisaGuide: (country: string) => request<{ data: VisaGuide }>(`/api/visa/${encodeURIComponent(country)}`),
+  setVisaItem: (itemId: number, completed: boolean) =>
+    request<{ progress: { completed: number; total: number } }>(`/api/visa/items/${itemId}/progress`, {
+      method: "POST",
+      body: JSON.stringify({ completed }),
+    }),
+  listPosts: (query: { q?: string; category?: string; country?: string; sort?: string; page?: string } = {}) =>
+    request<{ total: number; page: number; pages: number; data: CommunityPostSummary[] }>(`/api/community/posts${toQuery(query)}`),
+  getCommunityFilters: () => request<CommunityFilters>("/api/community/filters"),
+  getPost: (id: string) => request<{ data: CommunityPost }>(`/api/community/posts/${encodeURIComponent(id)}`),
+  createPost: (body: { title: string; body: string; category: string; country?: string | null; university_id?: number | null }) =>
+    request<{ id: number; held: boolean; message: string }>("/api/community/posts", { method: "POST", body: JSON.stringify(body) }),
+  replyToPost: (id: number, body: string) =>
+    request<{ id: number; held: boolean; message: string }>(`/api/community/posts/${id}/replies`, { method: "POST", body: JSON.stringify({ body }) }),
+  toggleHelpful: (id: number) =>
+    request<{ helpful: boolean; helpful_count: number }>(`/api/community/posts/${id}/helpful`, { method: "POST" }),
+  reportContent: (body: { target_type: "post" | "reply"; target_id: number; reason: string; details?: string }) =>
+    request<{ reported: boolean; auto_hidden: boolean }>("/api/community/reports", { method: "POST", body: JSON.stringify(body) }),
+  getModerationQueue: () =>
+    request<{ posts: (CommunityPost & { title: string })[]; replies: (CommunityReply & { post: { id: number; title: string } })[]; reports: { id: number; target_type: string; target_id: number; reason: string; details: string | null }[] }>(
+      "/api/community/moderation"
+    ),
+  moderate: (kind: "post" | "reply", id: number, action: "approve" | "remove", note?: string) =>
+    request<{ status: string }>(`/api/community/moderation/${kind}/${id}`, { method: "POST", body: JSON.stringify({ action, note }) }),
+  listDocuments: () => request<{ statuses: string[]; data: DocumentGuide[] }>("/api/documents"),
+  saveDocument: (docType: string, body: { status?: string; checklist_done?: number[]; notes?: string }) =>
+    request<{ data: unknown }>(`/api/documents/${encodeURIComponent(docType)}`, { method: "PUT", body: JSON.stringify(body) }),
+  listDrafts: (docType: string) => request<{ data: DocumentDraft[] }>(`/api/documents/${encodeURIComponent(docType)}/drafts`),
+  createDraft: (body: { doc_type: string; action: string; user_input: string; target_university: string; target_program: string }) =>
+    request<{ data: DocumentDraft; disclaimer: string; ai_available: boolean }>("/api/documents/drafts", { method: "POST", body: JSON.stringify(body) }),
+  getAssistantInfo: () => request<{ available: boolean; suggestions: string[] }>("/api/assistant/info"),
+  askAssistant: (message: string, history: { role: "user" | "assistant"; content: string }[]) =>
+    request<AssistantReply>("/api/assistant/chat", { method: "POST", body: JSON.stringify({ message, history }) }),
+  getCountry: (slug: string) =>
+    request<{ data: Country }>(`/api/countries/${encodeURIComponent(slug)}`),
 };

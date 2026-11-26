@@ -26,7 +26,7 @@ authRouter.post("/auth/register", authRateLimiter, async (req: Request, res: Res
   const parsed = registerSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({
-      error: "Validation failed",
+      error: parsed.error.errors[0]?.message ?? "Please check your details.",
       details: parsed.error.flatten().fieldErrors,
     });
     return;
@@ -81,7 +81,7 @@ authRouter.post("/auth/login", authRateLimiter, async (req: Request, res: Respon
   const parsed = loginSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({
-      error: "Validation failed",
+      error: parsed.error.errors[0]?.message ?? "Please check your details.",
       details: parsed.error.flatten().fieldErrors,
     });
     return;

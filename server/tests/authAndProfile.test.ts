@@ -235,4 +235,14 @@ describe("Module 1: Auth & Student Profile API", () => {
     const res = await agent.put("/api/profile").send({ user_id: 999 });
     expect(res.status).toBe(400);
   });
+
+  it("tells the student exactly why registration was rejected", async () => {
+    const res = await request(makeApp()).post("/api/auth/register").send({
+      full_name: "Shayan",
+      email: "shayan@example.com",
+      password: "abcdefgh",
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("Password must contain at least one number.");
+  });
 });

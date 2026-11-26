@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "Technical University of Munich (TUM)",
+    "country": "Germany",
+    "city": "Munich",
+    "official_website": "https://www.tum.de/en/",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Logo_of_the_Technical_University_of_Munich.svg"
+  },
+  {
+    "id": 2,
+    "name": "Heidelberg University",
+    "country": "Germany",
+    "city": "Heidelberg",
+    "official_website": "https://www.uni-heidelberg.de/en",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Universit%C3%A4t_Heidelberg_Logo.svg"
+  },
+  {
+    "id": 3,
+    "name": "Politecnico di Milano",
+    "country": "Italy",
+    "city": "Milan",
+    "official_website": "https://www.polimi.it/en",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/en/9/90/Politecnico_di_Milano_logo.svg"
+  },
+  {
+    "id": 4,
+    "name": "University of Bologna",
+    "country": "Italy",
+    "city": "Bologna",
+    "official_website": "https://www.unibo.it/en",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Logo_Universit%C3%A0_di_Bologna.svg"
+  },
+  {
+    "id": 5,
+    "name": "Eötvös Loránd University (ELTE)",
+    "country": "Hungary",
+    "city": "Budapest",
+    "official_website": "https://www.elte.hu/en/",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/ELTE_c%C3%ADmere.svg"
+  },
+  {
+    "id": 6,
+    "name": "Tsinghua University",
+    "country": "China",
+    "city": "Beijing",
+    "official_website": "https://www.tsinghua.edu.cn/en/",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Tsinghua_University_Logo.svg"
+  },
+  {
+    "id": 7,
+    "name": "Stanford University",
+    "country": "United States",
+    "city": "Stanford, CA",
+    "official_website": "https://www.stanford.edu",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Stanford_Cardinal_logo.svg"
+  },
+  {
+    "id": 8,
+    "name": "Carnegie Mellon University",
+    "country": "United States",
+    "city": "Pittsburgh, PA",
+    "official_website": "https://www.cmu.edu",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/en/b/bb/Carnegie_Mellon_University_seal.svg"
+  }
+]

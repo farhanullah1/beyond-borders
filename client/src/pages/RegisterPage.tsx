@@ -85,8 +85,12 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="At least 8 characters (letters & numbers)"
+            aria-describedby="password-hint"
             className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
+          <p id="password-hint" className="mt-1 text-xs text-slate-500">
+            At least 8 characters, with at least one letter and one number.
+          </p>
         </div>
 
         <button

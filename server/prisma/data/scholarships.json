@@ -1,0 +1,264 @@
+[
+  {
+    "name": "DAAD Study Scholarships - Master Studies for All Academic Disciplines",
+    "country": "Germany",
+    "university_name": null,
+    "funding_organization": "German Academic Exchange Service (DAAD)",
+    "degree_level": "Master",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Full living stipend, health insurance, travel subsidy, and study allowance for Master programs at German public universities such as TU Munich and Heidelberg University.",
+    "monthly_stipend": "€992 / month",
+    "tuition_fee_coverage": "100% Tuition-Free (Public Universities)",
+    "accommodation_support": "Included within monthly stipend",
+    "travel_allowance": "Lump-sum travel allowance Pakistan-Germany",
+    "opening_date": "2026-08-15",
+    "closing_date": "2027-01-15",
+    "required_documents": [
+      "DAAD Application Form",
+      "Curriculum Vitae (Europass)",
+      "Motivation Letter (1-3 pages)",
+      "University Admission Letter or Proof of Application",
+      "Bachelor Degree & Transcripts",
+      "IELTS/TOEFL Certificate",
+      "1 Academic Letter of Recommendation"
+    ],
+    "application_procedure": "1. Apply to up to 3 German Master programs (e.g., TUM M.Sc. Informatics). 2. Register on the DAAD Portal. 3. Submit before the Islamabad Embassy deadline.",
+    "official_application_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani",
+        "Developing Countries"
+      ],
+      "min_cgpa": 3.0,
+      "cgpa_note": "Strong academic record (typically ≥ 3.0/4.0 CGPA)",
+      "eligible_fields": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "Informatics",
+        "Data Science",
+        "All Fields"
+      ],
+      "english_requirement_type": "IELTS 6.5 or TOEFL iBT 88",
+      "min_ielts_score": 6.5,
+      "min_toefl_score": 88,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Last academic degree must generally not be older than 6 years at application deadline."
+    }
+  },
+  {
+    "name": "TUM Tuition Fee Waiver for International Master Students",
+    "country": "Germany",
+    "university_name": "Technical University of Munich (TUM)",
+    "funding_organization": "Technical University of Munich (TUM)",
+    "degree_level": "Master",
+    "scholarship_category": "University-funded",
+    "financial_coverage_summary": "Full waiver of international student tuition fees at TU Munich based on academic excellence or financial need.",
+    "monthly_stipend": "Not applicable",
+    "tuition_fee_coverage": "100% Tuition Fee Waiver (€4,000–€6,000/semester waived)",
+    "accommodation_support": "Not included",
+    "travel_allowance": "Not included",
+    "opening_date": "2026-10-01",
+    "closing_date": "2027-05-31",
+    "required_documents": [
+      "TUMonline Application Number",
+      "Academic Transcripts with Grading Scale",
+      "Statement of Financial Need or Merit Proof",
+      "CV"
+    ],
+    "application_procedure": "1. Submit degree application via TUMonline. 2. Submit separate waiver application in the TUM portal.",
+    "official_application_url": "https://www.tum.de/en/studies/fees-and-financial-aid/scholarships",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani",
+        "Non-EU/EEA International"
+      ],
+      "min_cgpa": 3.2,
+      "cgpa_note": "Evaluated via TUM aptitude assessment and academic performance",
+      "eligible_fields": [
+        "Computer Science",
+        "Informatics",
+        "Artificial Intelligence",
+        "Data Engineering"
+      ],
+      "english_requirement_type": "IELTS 6.5 or TOEFL iBT 88",
+      "min_ielts_score": 6.5,
+      "min_toefl_score": 88,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Must hold admission or active application to a TUM degree program."
+    }
+  },
+  {
+    "name": "Stipendium Hungaricum Scholarship Programme",
+    "country": "Hungary",
+    "university_name": "Eötvös Loránd University (ELTE)",
+    "funding_organization": "Tempus Public Foundation & HEC Pakistan",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Government-funded",
+    "financial_coverage_summary": "Bilateral government scholarship covering full tuition, monthly stipend, dormitory place/housing contribution, and medical insurance at Hungarian universities like ELTE.",
+    "monthly_stipend": "HUF 43,700 / month (Master) | HUF 140,000–180,000 / month (PhD)",
+    "tuition_fee_coverage": "100% Tuition-Free",
+    "accommodation_support": "Free dormitory place or HUF 40,000/month contribution",
+    "travel_allowance": "Covered via HEC / bilateral arrangement where applicable",
+    "opening_date": "2026-11-01",
+    "closing_date": "2027-01-15",
+    "required_documents": [
+      "Online Tempus Application",
+      "HEC Pakistan Portal Application",
+      "Motivation Letter",
+      "Proof of English Proficiency",
+      "Transcripts & Degree Certificates",
+      "Medical Certificate",
+      "Copy of Passport"
+    ],
+    "application_procedure": "1. Apply on Tempus Public Foundation portal (e.g., ELTE M.Sc. Autonomous Systems). 2. Simultaneously apply on HEC Pakistan e-portal.",
+    "official_application_url": "https://stipendiumhungaricum.hu/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani",
+        "Partner Countries"
+      ],
+      "min_cgpa": 3.0,
+      "cgpa_note": "Minimum 3.0/4.0 CGPA or 70% marks required by HEC Pakistan",
+      "eligible_fields": [
+        "Computer Science",
+        "Autonomous Systems",
+        "Artificial Intelligence",
+        "All Fields"
+      ],
+      "english_requirement_type": "IELTS 6.0 / TOEFL 72 or University English Proficiency Certificate",
+      "min_ielts_score": 6.0,
+      "min_toefl_score": 72,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Pakistani applicants must apply on BOTH the Hungarian Tempus portal and HEC Pakistan portal."
+    }
+  },
+  {
+    "name": "Chinese Government Scholarship (CSC) - Bilateral & University Program",
+    "country": "China",
+    "university_name": "Tsinghua University",
+    "funding_organization": "China Scholarship Council (CSC) & HEC Pakistan",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Comprehensive funding for Master and PhD studies at Tsinghua University, covering tuition, on-campus housing, medical insurance, and monthly living stipend.",
+    "monthly_stipend": "CNY 3,000 / month (Master) | CNY 3,500 / month (PhD)",
+    "tuition_fee_coverage": "100% Tuition Covered",
+    "accommodation_support": "Free university dormitory or accommodation subsidy",
+    "travel_allowance": "One-time round-trip airfare (via HEC Bilateral Type-A)",
+    "opening_date": "2026-10-15",
+    "closing_date": "2027-02-15",
+    "required_documents": [
+      "CSC Online Application Form",
+      "HEC Portal Form (for Type A)",
+      "Notarized Diploma & Transcripts",
+      "Study Plan / Research Proposal (min 800 words)",
+      "Two Recommendation Letters",
+      "Foreigner Physical Examination Form",
+      "Supervisor Acceptance Letter"
+    ],
+    "application_procedure": "1. Contact Tsinghua faculty (e.g., THUNLP) for acceptance letter. 2. Apply via CSC portal (Type A via HEC Pakistan or Type B directly to Tsinghua).",
+    "official_application_url": "https://www.campuschina.org/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani",
+        "All International"
+      ],
+      "min_cgpa": 3.0,
+      "cgpa_note": "Minimum 3.0/4.0 CGPA recommended for Tsinghua University",
+      "eligible_fields": [
+        "Computer Science",
+        "Natural Language Processing",
+        "Artificial Intelligence",
+        "All Fields"
+      ],
+      "english_requirement_type": "IELTS 6.5 or TOEFL 85",
+      "min_ielts_score": 6.5,
+      "min_toefl_score": 85,
+      "requires_professor_acceptance": true,
+      "additional_notes": "Pre-admission / supervisor acceptance letter from a Tsinghua professor significantly strengthens selection."
+    }
+  },
+  {
+    "name": "Italian Government (MAECI) Scholarship for Foreign Students",
+    "country": "Italy",
+    "university_name": "Politecnico di Milano",
+    "funding_organization": "Ministry of Foreign Affairs and International Cooperation (MAECI)",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Government-funded",
+    "financial_coverage_summary": "Covers tuition exemptions, health insurance, and €1,000 monthly allowance for Master and PhD programs at Italian public institutions.",
+    "monthly_stipend": "€1,000 / month (paid quarterly)",
+    "tuition_fee_coverage": "Exemption from university enrollment and tuition fees",
+    "accommodation_support": "Included in monthly allowance",
+    "travel_allowance": "Not included",
+    "opening_date": "2027-04-15",
+    "closing_date": "2027-06-14",
+    "required_documents": [
+      "Valid Passport",
+      "Bachelor Degree & Transcripts",
+      "English Language Certificate (B2)",
+      "CV & Motivation Letter"
+    ],
+    "application_procedure": "1. Apply for admission at Politecnico di Milano or University of Bologna. 2. Register on Study in Italy portal in spring.",
+    "official_application_url": "https://studyinitaly.esteri.it/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani",
+        "Eligible Foreign Countries"
+      ],
+      "min_cgpa": 2.8,
+      "cgpa_note": "Good academic standing",
+      "eligible_fields": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "All Fields"
+      ],
+      "english_requirement_type": "B2 English Certificate (IELTS 5.5+ or TOEFL 72+)",
+      "min_ielts_score": 5.5,
+      "min_toefl_score": 72,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Age limit generally applies (under 28 for Master’s, under 30 for PhD)."
+    }
+  },
+  {
+    "name": "Fulbright Foreign Student Program (Pakistan - USEFP)",
+    "country": "United States",
+    "university_name": "Stanford University",
+    "funding_organization": "United States Educational Foundation in Pakistan (USEFP)",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Covers tuition, required textbooks, airfare, living stipend, and health insurance for graduate study at US universities.",
+    "monthly_stipend": "Full US city-adjusted living stipend",
+    "tuition_fee_coverage": "100% Tuition & University Fees",
+    "accommodation_support": "Covered via monthly living stipend",
+    "travel_allowance": "Round-trip international airfare covered",
+    "opening_date": "2026-02-01",
+    "closing_date": "2026-05-15",
+    "required_documents": [
+      "USEFP Online Application",
+      "Statement of Purpose",
+      "Research Objective Essay",
+      "3 Letters of Reference",
+      "GRE Score Report",
+      "HEC-Attested Transcripts"
+    ],
+    "application_procedure": "Applications for the 2027 cycle have closed. Next cycle opens February 2027 via USEFP.",
+    "official_application_url": "https://www.usefp.org/scholarships/fulbright-degree.cfm",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani"
+      ],
+      "min_cgpa": 3.0,
+      "cgpa_note": "Minimum 16 years of education for Master’s",
+      "eligible_fields": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "Machine Learning",
+        "All Fields"
+      ],
+      "english_requirement_type": "GRE General mandatory; TOEFL/Duolingo required for finalists",
+      "min_ielts_score": 6.5,
+      "min_toefl_score": 90,
+      "requires_professor_acceptance": false,
+      "additional_notes": "2-year home residency requirement in Pakistan after degree completion."
+    }
+  }
+]

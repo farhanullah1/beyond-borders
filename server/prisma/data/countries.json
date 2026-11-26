@@ -1,0 +1,292 @@
+[
+  {
+    "name": "Germany",
+    "slug": "germany",
+    "code": "DE",
+    "flag_emoji": "🇩🇪",
+    "display_order": 1,
+    "tagline": "Low-cost, research-strong education with a long post-study job-search window.",
+    "overview": "Germany combines internationally respected research universities with very low or no tuition at most public institutions. English-taught Master's programmes are common, while undergraduate study is mostly in German.",
+    "education_system": "Public universities (Universitäten) focus on research; universities of applied sciences (Hochschulen / Fachhochschulen) are more practice-oriented. Degrees follow the Bologna structure with ECTS credits: Bachelor's of 6-8 semesters, Master's of 2-4 semesters (typically 120 ECTS), and doctorates through structured programmes or individual supervision by a professor.",
+    "degree_programs": [
+      "Bachelor's",
+      "Master's (consecutive & research-based)",
+      "PhD / Doctorate",
+      "Studienkolleg (foundation year)"
+    ],
+    "tuition_summary": "Free at most public universities (semester fee applies)",
+    "tuition_min_usd": 0,
+    "tuition_max_usd": 13000,
+    "tuition_notes": "Public universities in most states charge no tuition, but every student pays a semester contribution (typically a few hundred euros). Exceptions exist: Baden-Württemberg charges non-EU students EUR 1,500 per semester at state universities (this includes Heidelberg), and the Technical University of Munich charges non-EU students per-semester tuition that has been announced to rise from winter 2027/28. Private universities set their own fees. USD ranges are approximate conversions.",
+    "living_cost_summary": "About EUR 900-1,300 / month",
+    "living_cost_monthly_min_usd": 1000,
+    "living_cost_monthly_max_usd": 1500,
+    "language_requirements": "Many Master's programmes are taught in English; most Bachelor's programmes are in German and need proof of German (e.g. TestDaF, DSH or Goethe C1). Basic German helps with daily life even in English-taught programmes.",
+    "english_requirements": "English-taught programmes typically ask for IELTS 6.0-6.5 or TOEFL iBT 80-90. Requirements differ by programme.",
+    "part_time_work": "Non-EU students may work 140 full days or 280 half days per calendar year without a separate permit; student-assistant (HiWi) jobs at the university have separate rules.",
+    "post_study_work": "Graduates can apply for an 18-month residence permit to look for qualified work, with unrestricted work rights during that period.",
+    "visa_summary": "Non-EU students apply for a national study visa (Type D). Typical requirements: admission letter, proof of funds (blocked account, currently EUR 11,904 per year), health insurance and, for Pakistani applicants, the APS certificate.",
+    "scholarship_summary": "Most funding for international students comes from the DAAD, foundations and university schemes. Eligibility, deadlines and amounts vary by programme.",
+    "scholarship_highlights": [
+      {
+        "name": "DAAD Scholarships",
+        "summary": "The German Academic Exchange Service funds Master's and PhD study across many programmes.",
+        "url": "https://www.daad.de/en/"
+      },
+      {
+        "name": "Deutschlandstipendium",
+        "summary": "Merit-based support awarded by individual universities; apply through your university.",
+        "url": "https://www.deutschlandstipendium.de/"
+      }
+    ],
+    "official_source_url": "https://www.study-in-germany.de/en/",
+    "visa_portal_url": "https://pakistan.diplo.de",
+    "intakes": [
+      {
+        "name": "Winter semester",
+        "study_start": "October",
+        "application_window": "Roughly May-July (many deadlines mid-July; some competitive Master's close earlier)",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "The main intake with the widest choice of programmes."
+      },
+      {
+        "name": "Summer semester",
+        "study_start": "April",
+        "application_window": "Roughly November-January",
+        "applies_to": "Selected programmes",
+        "notes": "Fewer programmes admit in summer."
+      }
+    ]
+  },
+  {
+    "name": "Italy",
+    "slug": "italy",
+    "code": "IT",
+    "flag_emoji": "🇮🇹",
+    "display_order": 2,
+    "tagline": "Income-based public tuition, strong engineering and design, and regional scholarships.",
+    "overview": "Italy offers a mix of historic universities and leading technical institutes. Public tuition depends on family income, and regional bodies award need-based scholarships to eligible students.",
+    "education_system": "Degrees follow the Bologna structure: Laurea (3 years, 180 ECTS), Laurea Magistrale (2 years, 120 ECTS), single-cycle degrees for subjects such as medicine and law (5-6 years), and doctoral programmes (Dottorato). Academic recognition of foreign qualifications is handled through bodies such as CIMEA.",
+    "degree_programs": [
+      "Laurea (Bachelor's)",
+      "Laurea Magistrale (Master's)",
+      "Single-cycle degrees",
+      "PhD (Dottorato)"
+    ],
+    "tuition_summary": "Income-based; roughly EUR 200-4,500 / year at public universities",
+    "tuition_min_usd": 200,
+    "tuition_max_usd": 5000,
+    "tuition_notes": "Public university fees are set by each university using an income-based scale. International students from outside the EU are often assessed on documented family income, and some technical universities set higher fixed fees for non-EU students. Regional DSU bodies can waive fees and award grants. USD ranges are approximate.",
+    "living_cost_summary": "About EUR 700-1,100 / month (higher in Milan)",
+    "living_cost_monthly_min_usd": 750,
+    "living_cost_monthly_max_usd": 1300,
+    "language_requirements": "A growing number of Master's programmes are in English; many Bachelor's programmes are in Italian and ask for Italian certification (e.g. CILS, CELI, PLIDA).",
+    "english_requirements": "English-taught programmes commonly ask for IELTS 5.5-6.5 or an equivalent test; requirements vary by university.",
+    "part_time_work": "Students on a study permit may work up to 20 hours per week (maximum 1,040 hours per year).",
+    "post_study_work": "Graduates can apply for a 12-month permit to look for work or start a business.",
+    "visa_summary": "Non-EU students pre-enrol through Universitaly and apply for a Type D study visa. Typical requirements: pre-enrolment confirmation, proof of funds and accommodation, health insurance and academic-qualification recognition (CIMEA / Dichiarazione di Valore where required).",
+    "scholarship_summary": "Funding comes from regional right-to-study (DSU) bodies, the Italian government, and university merit awards. Application windows are short and often fall before the main admission deadlines.",
+    "scholarship_highlights": [
+      {
+        "name": "Italian Government (MAECI) scholarships",
+        "summary": "Awarded by the Ministry of Foreign Affairs for eligible nationalities; check the official call each year.",
+        "url": "https://studyinitaly.esteri.it/"
+      },
+      {
+        "name": "Regional DSU scholarships",
+        "summary": "Need-based grants and fee waivers administered by regional bodies; income documentation required.",
+        "url": "https://www.universitaly.it/"
+      }
+    ],
+    "official_source_url": "https://www.universitaly.it/",
+    "visa_portal_url": "https://ambislamabad.esteri.it/en/",
+    "intakes": [
+      {
+        "name": "Autumn intake",
+        "study_start": "September-October",
+        "application_window": "Roughly January-June via Universitaly pre-enrolment; university deadlines vary",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "Some universities run several rounds; scholarship calls may close earlier."
+      },
+      {
+        "name": "Spring intake",
+        "study_start": "February-March",
+        "application_window": "Roughly September-November",
+        "applies_to": "Limited programmes",
+        "notes": "Only a minority of programmes admit mid-year."
+      }
+    ]
+  },
+  {
+    "name": "Hungary",
+    "slug": "hungary",
+    "code": "HU",
+    "flag_emoji": "🇭🇺",
+    "display_order": 3,
+    "tagline": "Affordable English-taught programmes and the Stipendium Hungaricum scholarship.",
+    "overview": "Hungary has a large range of English-taught programmes at moderate cost and a well-known government scholarship for students from partner countries.",
+    "education_system": "Hungarian higher education follows the Bologna structure: Bachelor's (6-8 semesters), Master's (2-4 semesters) and doctoral programmes, offered by universities and universities of applied sciences. Medicine and some other subjects use long single-cycle programmes.",
+    "degree_programs": [
+      "Bachelor's",
+      "Master's",
+      "Doctoral (PhD)",
+      "Single-cycle (e.g. medicine)"
+    ],
+    "tuition_summary": "About EUR 2,000-8,000 / year (self-financed); free with scholarship",
+    "tuition_min_usd": 2000,
+    "tuition_max_usd": 9000,
+    "tuition_notes": "Self-financed tuition varies widely by university and subject; medicine and some other programmes cost considerably more. Stipendium Hungaricum covers tuition and provides a stipend for selected students. USD ranges are approximate and exclude medicine.",
+    "living_cost_summary": "About EUR 450-800 / month",
+    "living_cost_monthly_min_usd": 500,
+    "living_cost_monthly_max_usd": 900,
+    "language_requirements": "English-taught programmes are widely available. Hungarian is needed only for Hungarian-taught programmes, though a language course helps with daily life.",
+    "english_requirements": "Typically IELTS 5.5-6.5 or an equivalent test, depending on the programme and university.",
+    "part_time_work": "Students with a study residence permit can work up to 30 hours per week during term and for a limited number of full-time days outside term, according to current rules.",
+    "post_study_work": "Graduates can apply for a 9-month residence permit to look for work or start a business.",
+    "visa_summary": "Students apply for a D-type study visa and then a residence permit after arrival. Typical requirements: admission letter, proof of funds or scholarship, accommodation proof and health insurance.",
+    "scholarship_summary": "The main route for international students is Stipendium Hungaricum, a government scholarship for students from partner countries. Nomination and deadlines are managed through national authorities and the Tempus Public Foundation.",
+    "scholarship_highlights": [
+      {
+        "name": "Stipendium Hungaricum",
+        "summary": "Covers tuition and provides a monthly stipend, accommodation contribution and health insurance for selected students.",
+        "url": "https://stipendiumhungaricum.hu/"
+      }
+    ],
+    "official_source_url": "https://studyinhungary.hu/",
+    "visa_portal_url": "https://konzuliszolgalat.kormany.hu/",
+    "intakes": [
+      {
+        "name": "Autumn semester",
+        "study_start": "September",
+        "application_window": "Stipendium Hungaricum typically opens in winter (around January); self-financed applications run into spring/summer",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "Scholarship deadlines are much earlier than self-financed deadlines."
+      },
+      {
+        "name": "Spring semester",
+        "study_start": "February",
+        "application_window": "Roughly autumn",
+        "applies_to": "Limited programmes",
+        "notes": "Not every university admits mid-year."
+      }
+    ]
+  },
+  {
+    "name": "China",
+    "slug": "china",
+    "code": "CN",
+    "flag_emoji": "🇨🇳",
+    "display_order": 4,
+    "tagline": "Large scholarship programmes and fast-growing technical universities at low living cost.",
+    "overview": "China hosts many globally ranked universities and offers several scholarship routes. English-taught programmes are expanding, particularly at Master's and PhD level.",
+    "education_system": "Bachelor's degrees usually take 4 years, Master's 2-3 years and doctorates 3-4 years or more. Leading universities belong to national excellence programmes. Programmes are taught in Chinese or English.",
+    "degree_programs": [
+      "Bachelor's",
+      "Master's",
+      "PhD",
+      "Chinese-language foundation programmes"
+    ],
+    "tuition_summary": "About CNY 20,000-40,000 / year typical; higher at top universities",
+    "tuition_min_usd": 2500,
+    "tuition_max_usd": 9000,
+    "tuition_notes": "Fees vary by university, city and subject; medicine, business and some top-tier programmes cost more. Scholarship holders usually have tuition covered. USD ranges are approximate.",
+    "living_cost_summary": "About CNY 2,500-5,000+ / month (higher in Beijing and Shanghai)",
+    "living_cost_monthly_min_usd": 400,
+    "living_cost_monthly_max_usd": 900,
+    "language_requirements": "Chinese-taught programmes usually require HSK (often level 4-5). English-taught programmes do not require Chinese but learning Mandarin is strongly advised.",
+    "english_requirements": "English-taught programmes typically ask for IELTS 6.0 / TOEFL iBT 80 or proof of previous English-medium study; requirements vary.",
+    "part_time_work": "On-campus assistantships are common. Off-campus work is generally restricted and needs approval from the university and local immigration authorities.",
+    "post_study_work": "There is no general job-seeker permit. Graduates normally need an employer-sponsored work permit; limited internship or entrepreneurship permits exist in some cities. Confirm current rules locally.",
+    "visa_summary": "Students normally enter on an X1 visa using the admission notice and a JW201 or JW202 form, with a physical examination record, then convert to a residence permit within 30 days of arrival.",
+    "scholarship_summary": "The Chinese Government Scholarship (CSC) is the largest scheme; many universities, provinces and cities also run their own awards. CSC and university deadlines usually fall in the first half of the year.",
+    "scholarship_highlights": [
+      {
+        "name": "Chinese Government Scholarship (CSC)",
+        "summary": "Typically covers tuition, accommodation and a monthly stipend; applications go through the CSC or Campus China portals.",
+        "url": "https://www.campuschina.org/"
+      },
+      {
+        "name": "China Scholarship Council",
+        "summary": "Official source for CSC programme categories and announcements.",
+        "url": "https://www.csc.edu.cn/"
+      }
+    ],
+    "official_source_url": "https://www.campuschina.org/",
+    "visa_portal_url": "https://www.visaforchina.cn/",
+    "intakes": [
+      {
+        "name": "Autumn intake",
+        "study_start": "September",
+        "application_window": "Roughly December-April; CSC rounds usually close in the first months of the year",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "Main intake for scholarship holders."
+      },
+      {
+        "name": "Spring intake",
+        "study_start": "February-March",
+        "application_window": "Roughly September-December",
+        "applies_to": "Limited programmes",
+        "notes": "Fewer programmes and scholarships."
+      }
+    ]
+  },
+  {
+    "name": "United States",
+    "slug": "united-states",
+    "code": "US",
+    "flag_emoji": "🇺🇸",
+    "display_order": 5,
+    "tagline": "The widest choice of programmes, with funding mainly through assistantships and merit aid.",
+    "overview": "The United States offers the broadest range of institutions and programmes, and strong research funding. Costs are the highest of the five destinations, but graduate assistantships and merit awards can offset them.",
+    "education_system": "Bachelor's degrees usually take 4 years, Master's 1-2 years and PhDs 4-6 years. Admissions combine GPA, essays, recommendations and, for some programmes, standardised tests such as the GRE or SAT (many programmes are test-optional). Students choose between public, private and liberal-arts institutions.",
+    "degree_programs": [
+      "Bachelor's",
+      "Master's (coursework & thesis)",
+      "PhD",
+      "Associate degree / community college"
+    ],
+    "tuition_summary": "About USD 20,000-70,000 / year depending on institution",
+    "tuition_min_usd": 20000,
+    "tuition_max_usd": 70000,
+    "tuition_notes": "Public universities charge higher out-of-state/international rates; private universities are typically the most expensive. PhD students are often funded through assistantships. Figures exclude health insurance and fees.",
+    "living_cost_summary": "About USD 1,200-2,800 / month (varies by city)",
+    "living_cost_monthly_min_usd": 1200,
+    "living_cost_monthly_max_usd": 2800,
+    "language_requirements": "All programmes are taught in English.",
+    "english_requirements": "Typically TOEFL iBT 80-100+ or IELTS 6.5-7.5; top programmes ask for more. Many universities also accept the Duolingo English Test.",
+    "part_time_work": "F-1 students can generally work on campus up to 20 hours per week during term (full-time during breaks). Off-campus work requires specific authorisation such as CPT.",
+    "post_study_work": "Optional Practical Training (OPT) allows 12 months of work after graduation, with a 24-month extension for eligible STEM degrees. US immigration policy changes often, so check the official sources.",
+    "visa_summary": "Students need Form I-20 from a SEVP-certified school, SEVIS I-901 fee payment, the DS-160 application and a consular interview for an F-1 visa, with proof of funds.",
+    "scholarship_summary": "Funding is mostly through university merit aid, teaching/research assistantships for graduate students, and external awards such as Fulbright. Need-based aid for international undergraduates is limited.",
+    "scholarship_highlights": [
+      {
+        "name": "Fulbright Foreign Student Program",
+        "summary": "Government-sponsored scholarships for graduate study; applications are made in your home country.",
+        "url": "https://foreign.fulbrightonline.org/"
+      },
+      {
+        "name": "EducationUSA",
+        "summary": "Official US government advising network with guidance on funding and applications.",
+        "url": "https://educationusa.state.gov/"
+      }
+    ],
+    "official_source_url": "https://educationusa.state.gov/",
+    "visa_portal_url": "https://travel.state.gov/",
+    "intakes": [
+      {
+        "name": "Fall intake",
+        "study_start": "August-September",
+        "application_window": "Roughly November-February (Master's/PhD often December-January); funding deadlines can be earlier",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "The main intake with the most funding."
+      },
+      {
+        "name": "Spring intake",
+        "study_start": "January",
+        "application_window": "Roughly August-October",
+        "applies_to": "Selected Master's programmes",
+        "notes": "Limited availability and funding."
+      }
+    ]
+  }
+]

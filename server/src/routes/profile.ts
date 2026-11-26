@@ -24,7 +24,7 @@ profileRouter.put("/profile", requireAuth, async (req: Request, res: Response) =
   const parsed = profileUpdateSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({
-      error: "Validation failed",
+      error: parsed.error.errors[0]?.message ?? "Please check your details.",
       details: parsed.error.flatten().fieldErrors,
     });
     return;
