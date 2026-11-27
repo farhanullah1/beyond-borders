@@ -24,6 +24,12 @@ import { NewPostPage } from "./pages/NewPostPage";
 import { ModerationPage } from "./pages/ModerationPage";
 import { DocumentsPage } from "./pages/DocumentsPage";
 import { AssistantPage } from "./pages/AssistantPage";
+import { AdminOverviewPage } from "./pages/admin/AdminOverviewPage";
+import { AdminContentPage } from "./pages/admin/AdminContentPage";
+import { AdminRecordPage } from "./pages/admin/AdminRecordPage";
+import { AdminUsersPage } from "./pages/admin/AdminUsersPage";
+import { AdminAuditPage } from "./pages/admin/AdminAuditPage";
+import { NoAccess, canSee } from "./pages/admin/AdminShell";
 
 export function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -133,6 +139,13 @@ export function App() {
           {/* Module 11: reading is public; posting needs login; moderation is checked on the server */}
           <Route path="/community" element={<CommunityPage user={user} />} />
           <Route path="/community/new" element={user ? <NewPostPage /> : <Navigate to="/login" replace />} />
+          {/* Admin console. The server checks the role on every request; this only hides the pages. */}
+          <Route path="/admin" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "moderator") ? <AdminOverviewPage user={user} /> : <NoAccess />} />
+          <Route path="/admin/content" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminContentPage user={user} /> : <NoAccess />} />
+          <Route path="/admin/content/:type" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminContentPage user={user} /> : <NoAccess />} />
+          <Route path="/admin/content/:type/:id" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminRecordPage user={user} /> : <NoAccess />} />
+          <Route path="/admin/users" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminUsersPage user={user} /> : <NoAccess />} />
+          <Route path="/admin/audit" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminAuditPage user={user} /> : <NoAccess />} />
           <Route path="/community/moderation" element={user ? <ModerationPage /> : <Navigate to="/login" replace />} />
           <Route path="/community/:id" element={<CommunityPostPage user={user} />} />
           {/* Module 7: guidance public; progress and drafts need login */}

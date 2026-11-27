@@ -12,7 +12,12 @@ model User {
   full_name     String          @db.VarChar(120)
   email         String          @unique @db.VarChar(255)
   password_hash String          @db.VarChar(255)
+  role          Role            @default(student)
+  is_suspended  Boolean         @default(false)
+  suspended_reason String?      @db.VarChar(255)
+  last_login_at DateTime?
   created_at    DateTime        @default(now())
+  audit_logs    AuditLog[]      @relation("AuditActor")
   profile       StudentProfile?
   saved_scholarships SavedScholarship[]
   guide_progress     GuideProgress[]
@@ -529,4 +534,32 @@ model DocumentDraft {
 
   @@index([user_id, doc_type, created_at])
   @@map("document_drafts")
+}
+
+enum Role {
+  student
+  moderator
+  admin
+
+  @@map("user_role")
+}
+
+// Security layer: every sensitive action (logins, role changes, content edits, moderation)
+// leaves a row here. Rows are only ever inserted, never edited.
+model AuditLog {
+  id          Int      @id @default(autoincrement())
+  actor_id    Int?
+  actor       User?    @relation("AuditActor", fields: [actor_id], references: [id], onDelete: SetNull)
+  actor_email String?  @db.VarChar(255)
+  action      String   @db.VarChar(80)
+  target_type String?  @db.VarChar(60)
+  target_id   String?  @db.VarChar(60)
+  details     Json?
+  ip          String?  @db.VarChar(64)
+  created_at  DateTime @default(now())
+
+  @@index([created_at])
+  @@index([action])
+  @@index([actor_id])
+  @@map("audit_logs")
 }

@@ -16,6 +16,7 @@ export const AVAILABLE_PATHS = new Set<string>([
   "/community",
   "/documents",
   "/assistant",
+  "/admin",
 ]);
 
 export function isAvailable(path: string | null | undefined): path is string {

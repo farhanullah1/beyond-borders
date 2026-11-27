@@ -1,3 +1,5 @@
+import path from "node:path";
+import { existsSync } from "node:fs";
 import "express-async-errors";
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
 import cors from "cors";
@@ -18,6 +20,7 @@ import { visaRouter } from "./routes/visa.js";
 import { communityRouter } from "./routes/community.js";
 import { documentsRouter } from "./routes/documents.js";
 import { assistantRouter } from "./routes/assistant.js";
+import { adminRouter } from "./routes/admin.js";
 
 export interface AppOptions {
   sessionStore?: session.Store;
@@ -79,6 +82,20 @@ export function createApp(options: AppOptions = {}): Express {
   app.use("/api", communityRouter);
   app.use("/api", documentsRouter);
   app.use("/api", assistantRouter);
+  app.use("/api", adminRouter);
+
+  // In production the server also serves the built website (client/dist), so the site and the
+  // API share one address and login cookies work without cross-site settings.
+  const webDist = process.env.WEB_DIST_DIR || path.resolve(process.cwd(), "../client/dist");
+  if (env.isProduction && existsSync(path.join(webDist, "index.html"))) {
+    app.use(express.static(webDist, { index: false, maxAge: "1h" }));
+    app.get(/^\/(?!api\/).*/, (_req, res) => {
+      res.sendFile(path.join(webDist, "index.html"));
+    });
+  }
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "Not found." });
+  });
 
   // Central error handler: async route errors land here instead of hanging the request.
   // eslint-disable-next-line @typescript-eslint/no-unused-vars

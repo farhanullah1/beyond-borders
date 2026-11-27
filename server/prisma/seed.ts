@@ -10,10 +10,35 @@ const prisma = new PrismaClient();
 
 async function main() {
   const demoPassword = process.env.DEMO_STUDENT_PASSWORD?.trim();
-  if (!demoPassword) {
+  let demoUserId: number | null = null;
+  if (demoPassword) {
+    demoUserId = (await seedDemoStudent(demoPassword)).id;
+  } else if (process.env.NODE_ENV === "production") {
+    console.log("No DEMO_STUDENT_PASSWORD set: skipping the demo student (normal for a live site).");
+  } else {
     throw new Error("DEMO_STUDENT_PASSWORD environment variable is required to run the seed script.");
   }
 
+  await seedCountries();
+  await seedUniversities();
+  await seedScholarships();
+  await seedDemoProfessors();
+  await seedGuides();
+  if (demoUserId) await seedDemoApplications(demoUserId);
+  await seedVisaGuides();
+  await seedCommunityStarters();
+}
+
+// Module 2: the five launch destinations. Safe to run repeatedly.
+// Every country is stored as "Needs rechecking" with no verified date: the figures must be
+// confirmed against the official sources before anyone marks them verified.
+interface CountrySeed {
+  name: string;
+  intakes: Array<Record<string, string>>;
+  [key: string]: unknown;
+}
+
+async function seedDemoStudent(demoPassword: string) {
   const email = "ali.khan@example.com";
   const passwordHash = await argon2.hash(demoPassword, { type: argon2.argon2id });
 
@@ -69,23 +94,7 @@ async function main() {
 
   console.log("Seeded demo student: ali.khan@example.com");
 
-  await seedCountries();
-  await seedUniversities();
-  await seedScholarships();
-  await seedDemoProfessors();
-  await seedGuides();
-  await seedDemoApplications(user.id);
-  await seedVisaGuides();
-  await seedCommunityStarters();
-}
-
-// Module 2: the five launch destinations. Safe to run repeatedly.
-// Every country is stored as "Needs rechecking" with no verified date: the figures must be
-// confirmed against the official sources before anyone marks them verified.
-interface CountrySeed {
-  name: string;
-  intakes: Array<Record<string, string>>;
-  [key: string]: unknown;
+  return user;
 }
 
 async function seedCountries() {

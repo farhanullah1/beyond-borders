@@ -3,7 +3,8 @@ import type { Prisma } from "@prisma/client";
 import type { ZodError } from "zod";
 import { prisma } from "../db/prisma.js";
 import { env } from "../config/env.js";
-import { requireAuth } from "../middleware/auth.js";
+import { hasRole, requireAuth } from "../middleware/auth.js";
+import { audit } from "../services/audit.js";
 import { hostOf, screenContent } from "../services/moderation.js";
 import {
   CATEGORIES,
@@ -29,10 +30,12 @@ function viewer(req: Request) {
   return typeof req.session?.userId === "number" ? req.session.userId : null;
 }
 
+// Moderators and admins (roles from the admin console), plus legacy MODERATOR_EMAILS.
 async function isModerator(userId: number | null): Promise<boolean> {
-  if (!userId || env.moderatorEmails.size === 0) return false;
-  const u = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
-  return Boolean(u && env.moderatorEmails.has(u.email.toLowerCase()));
+  if (!userId) return false;
+  const u = await prisma.user.findUnique({ where: { id: userId }, select: { email: true, role: true, is_suspended: true } });
+  if (!u || u.is_suspended) return false;
+  return hasRole(u.role, "moderator") || env.moderatorEmails.has(u.email.toLowerCase());
 }
 
 async function requireModerator(req: Request, res: Response, next: NextFunction) {
@@ -364,6 +367,13 @@ communityRouter.post("/community/moderation/:kind/:id", requireAuth, requireMode
   await prisma.communityReport.updateMany({
     where: { target_type: kind, target_id: id, status: "open" },
     data: { status: parsed.data.action === "approve" ? "dismissed" : "resolved", resolved_at: new Date() },
+  });
+  await audit(req, {
+    action: kind === "post" ? "community.post_moderated" : "community.reply_moderated",
+    actorId: req.session.userId!,
+    targetType: kind,
+    targetId: id,
+    details: { decision: data.status, note: parsed.data.note ?? null },
   });
   res.json({ id, kind, status: data.status });
 });

@@ -1,8 +1,69 @@
+export type Role = "student" | "moderator" | "admin";
+
 export interface User {
   id: number;
   full_name: string;
   email: string;
+  role?: Role;
   created_at: string;
+}
+
+// ---- Admin console --------------------------------------------------------------------
+export interface AdminField {
+  name: string;
+  kind: "string" | "text" | "url" | "int" | "float" | "bool" | "date" | "json" | "ref";
+  required: boolean;
+  max?: number;
+  ref?: string;
+  unique?: boolean;
+  options?: string[];
+}
+export interface AdminContentType {
+  key: string;
+  label: string;
+  singular: string;
+  group: string;
+  description: string;
+  title_field: string;
+  subtitle_field: string | null;
+  parent: { field: string; type: string } | null;
+  fields: AdminField[];
+  count: number;
+}
+export type AdminRecord = Record<string, unknown> & { id: number };
+export interface AdminUser {
+  id: number;
+  full_name: string;
+  email: string;
+  role: Role;
+  is_suspended: boolean;
+  suspended_reason: string | null;
+  last_login_at: string | null;
+  created_at: string;
+}
+export interface AuditEntry {
+  id: number;
+  actor_id: number | null;
+  actor_email: string | null;
+  action: string;
+  target_type: string | null;
+  target_id: string | null;
+  details: Record<string, unknown> | null;
+  ip: string | null;
+  created_at: string;
+}
+export interface Paged<T> {
+  items: T[];
+  total: number;
+  page: number;
+  page_size: number;
+}
+export interface AdminOverview {
+  viewer: { id: number; email: string; full_name: string; role: Role };
+  users: { total: number; suspended: number; by_role: Record<Role, number> };
+  moderation: { pending_posts: number; pending_replies: number; open_reports: number };
+  content: Record<string, { label: string; total: number; needs_review: number }>;
+  recent_activity: AuditEntry[];
 }
 
 export interface StudentProfile {
@@ -459,6 +520,13 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   return data as T;
 }
 
+function qs(params: Record<string, string | number | undefined | null>) {
+  const u = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null && v !== "") u.set(k, String(v));
+  const s = u.toString();
+  return s ? `?${s}` : "";
+}
+
 export const api = {
   register: (body: { full_name: string; email: string; password: string }) =>
     request<AuthResponse>("/api/auth/register", {
@@ -575,4 +643,29 @@ export const api = {
     request<AssistantReply>("/api/assistant/chat", { method: "POST", body: JSON.stringify({ message, history }) }),
   getCountry: (slug: string) =>
     request<{ data: Country }>(`/api/countries/${encodeURIComponent(slug)}`),
+
+  // ---- admin console
+  adminOverview: () => request<AdminOverview>("/api/admin/overview"),
+  adminUsers: (p: { q?: string; role?: string; status?: string; page?: number }) =>
+    request<Paged<AdminUser>>(`/api/admin/users${qs(p)}`),
+  adminSetRole: (id: number, role: Role) =>
+    request<{ user: AdminUser }>(`/api/admin/users/${id}/role`, { method: "PATCH", body: JSON.stringify({ role }) }),
+  adminSuspend: (id: number, reason: string) =>
+    request<{ user: AdminUser }>(`/api/admin/users/${id}/suspend`, { method: "POST", body: JSON.stringify({ reason }) }),
+  adminRestore: (id: number) => request<{ user: AdminUser }>(`/api/admin/users/${id}/restore`, { method: "POST" }),
+  adminAudit: (p: { group?: string; action?: string; actor?: string; page?: number }) =>
+    request<Paged<AuditEntry> & { actions: string[] }>(`/api/admin/audit${qs(p)}`),
+  adminContentTypes: () => request<{ types: AdminContentType[] }>("/api/admin/content"),
+  adminList: (type: string, p: { q?: string; parent?: number | null; review?: boolean; page?: number }) =>
+    request<Paged<AdminRecord>>(`/api/admin/content/${type}${qs({ ...p, review: p.review ? 1 : undefined })}`),
+  adminOptions: (type: string) => request<{ options: { id: number; label: string }[] }>(`/api/admin/content/${type}/options`),
+  adminGet: (type: string, id: number) => request<{ item: AdminRecord }>(`/api/admin/content/${type}/${id}`),
+  adminCreate: (type: string, data: Record<string, unknown>) =>
+    request<{ item: AdminRecord }>(`/api/admin/content/${type}`, { method: "POST", body: JSON.stringify(data) }),
+  adminUpdate: (type: string, id: number, data: Record<string, unknown>) =>
+    request<{ item: AdminRecord }>(`/api/admin/content/${type}/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
+  adminVerify: (type: string, id: number) =>
+    request<{ item: AdminRecord }>(`/api/admin/content/${type}/${id}/verify`, { method: "POST" }),
+  adminDelete: (type: string, id: number) =>
+    request<{ deleted: boolean }>(`/api/admin/content/${type}/${id}`, { method: "DELETE" }),
 };

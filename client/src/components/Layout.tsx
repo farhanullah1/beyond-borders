@@ -137,6 +137,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
             {desktopLink("/visa", "Visa")}
             {desktopLink("/community", "Community")}
             {user && desktopLink("/tracker", "Tracker")}
+            {user && (user.role === "admin" || user.role === "moderator") && desktopLink("/admin", "Admin")}
             {user ? (
               <>
                 <Link
@@ -192,7 +193,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
       </header>
 
       {/* Floating shortcut to the AI assistant (Module 9) */}
-      {!isActive("/assistant") && (
+      {!isActive("/assistant") && !location.pathname.startsWith("/admin") && (
         <Link
           to="/assistant"
           aria-label="Ask the AI assistant"
@@ -232,6 +233,15 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
                 </li>
               ))}
             </ul>
+            {user && (user.role === "admin" || user.role === "moderator") && (
+              <Link
+                to="/admin"
+                onClick={() => setMoreOpen(false)}
+                className="mt-2 flex min-h-[48px] items-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white"
+              >
+                Admin console
+              </Link>
+            )}
             <div className="mt-3 border-t border-slate-200 pt-3">
               {user ? (
                 <button

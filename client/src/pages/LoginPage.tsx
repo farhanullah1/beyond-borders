@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api, type User } from "../api/client";
+import { PasswordInput } from "../components/PasswordInput";
 
 interface LoginPageProps {
   onAuth: (user: User, completionPercent: number) => void;
@@ -36,7 +37,7 @@ export function LoginPage({ onAuth }: LoginPageProps) {
       </p>
 
       {error && (
-        <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+        <div role="alert" className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -61,10 +62,10 @@ export function LoginPage({ onAuth }: LoginPageProps) {
           <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1">
             Password
           </label>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
             required
+            autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"

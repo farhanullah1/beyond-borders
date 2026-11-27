@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api, type User } from "../api/client";
+import { PasswordInput } from "../components/PasswordInput";
+import { passwordStrength } from "../lib/passwordStrength";
 
 interface RegisterPageProps {
   onAuth: (user: User, completionPercent: number) => void;
@@ -13,10 +15,17 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const strength = passwordStrength(password, [fullName, email]);
+  const BAR = ["bg-red-500", "bg-red-500", "bg-amber-500", "bg-emerald-500", "bg-emerald-600"];
+  const TEXT = ["text-red-700", "text-red-700", "text-amber-700", "text-emerald-700", "text-emerald-700"];
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    if (!strength.meetsMinimum) {
+      setError("Password must be at least 8 characters, with at least one letter and one number.");
+      return;
+    }
     setLoading(true);
     try {
       const res = await api.register({ full_name: fullName, email, password });
@@ -77,20 +86,38 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
           <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1">
             Password
           </label>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
             required
             minLength={8}
+            maxLength={128}
+            autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="At least 8 characters (letters & numbers)"
-            aria-describedby="password-hint"
+            placeholder="Create a strong password"
+            aria-describedby="password-hint password-strength"
             className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
           <p id="password-hint" className="mt-1 text-xs text-slate-500">
             At least 8 characters, with at least one letter and one number.
           </p>
+          {password && (
+            <div id="password-strength" className="mt-2" aria-live="polite">
+              <div className="flex gap-1" aria-hidden="true">
+                {[1, 2, 3, 4].map((i) => (
+                  <span key={i} className={`h-1.5 flex-1 rounded-full ${strength.score >= i ? BAR[strength.score] : "bg-slate-200"}`} />
+                ))}
+              </div>
+              <p className={`mt-1 text-xs font-semibold ${TEXT[strength.score]}`}>Password strength: {strength.label}</p>
+              {strength.tips.length > 0 && (
+                <ul className="mt-1 space-y-0.5 text-xs text-slate-600">
+                  {strength.tips.map((t) => (
+                    <li key={t}>• {t}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
         </div>
 
         <button

@@ -65,12 +65,18 @@ Set-EnvValue $envFile "SEED_DEMO_DATA" "true"
 Set-EnvValue $envFile "AI_SERVICE_URL" ""
 Set-EnvValue $envFile "AI_SERVICE_TOKEN" ""
 
+# Admin console: the email typed here becomes the first admin when that account logs in.
+if (-not (Get-EnvValue $envFile "ADMIN_EMAILS")) {
+    $adminEmail = Read-Host "`nEmail for the first ADMIN account (the one you sign up with). Press Enter to skip"
+    Set-EnvValue $envFile "ADMIN_EMAILS" $adminEmail.Trim().ToLower()
+}
+
 # ---------------------------------------------------------------- server
 Set-Location $server
 Write-Host "`n== Installing server packages ==" -ForegroundColor Cyan
 npm install
 Write-Host "`n== Updating database tables ==" -ForegroundColor Cyan
-npx prisma migrate dev --name platform_update
+npx prisma migrate dev --name security_layer
 Write-Host "`n== Loading data (countries, universities, scholarships, guides, visas, community) ==" -ForegroundColor Cyan
 npm run seed
 Write-Host "`n== Running server tests ==" -ForegroundColor Cyan
@@ -85,9 +91,16 @@ npm install
 $startAi = $false
 $answer = Read-Host "`nSet up the AI assistant too? It needs Python 3.11 or newer. (y/N)"
 if ($answer -match "^[yY]") {
-    $python = Get-Command python -ErrorAction SilentlyContinue
-    if (-not $python) {
-        Write-Host "Python wasn't found. Install it from python.org (tick 'Add to PATH'), then run this script again." -ForegroundColor Yellow
+    # Windows has a fake "python" shortcut that only opens the Microsoft Store, so check that
+    # Python actually runs and reports a version, instead of just checking the name exists.
+    $pythonOk = $false
+    try {
+        $ver = (& python --version 2>&1) | Out-String
+        if ($LASTEXITCODE -eq 0 -and $ver -match "Python 3\.(\d+)" -and [int]$Matches[1] -ge 11) { $pythonOk = $true }
+    } catch { $pythonOk = $false }
+    if (-not $pythonOk) {
+        Write-Host "Python 3.11 or newer wasn't found, so the AI assistant is skipped for now." -ForegroundColor Yellow
+        Write-Host "To add it later: install Python from python.org (tick 'Add python.exe to PATH'), then run this script again." -ForegroundColor Yellow
     } else {
         Set-Location $ai
         if (-not (Test-Path ".venv")) { python -m venv .venv }
@@ -123,12 +136,9 @@ if ($answer -match "^[yY]") {
 }
 
 # ---------------------------------------------------------------- start everything
+# Stop anything from an earlier run first, so setup never leaves duplicate servers behind.
 Write-Host "`n== Starting the app ==" -ForegroundColor Cyan
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$server'; npm run dev"
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$client'; npm run dev"
-if ($startAi) {
-    Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$ai'; .\.venv\Scripts\python -m uvicorn app.main:app --port 8000"
-}
-Start-Sleep -Seconds 6
-Start-Process "http://localhost:5173"
-Write-Host "`nDone. The app should open at http://localhost:5173" -ForegroundColor Green
+& (Join-Path $PSScriptRoot "stop.ps1")
+& (Join-Path $PSScriptRoot "start.ps1")
+Write-Host "`nSetup finished. From now on, just double-click 'Start Beyond Borders' to run the app," -ForegroundColor Green
+Write-Host "and 'Stop Beyond Borders' when you're done. You only need setup again after an update." -ForegroundColor Green

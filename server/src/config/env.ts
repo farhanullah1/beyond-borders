@@ -15,7 +15,15 @@ export const env = {
   // Python AI service (Module 9). Leave empty to run without AI: features fall back gracefully.
   aiServiceUrl: process.env.AI_SERVICE_URL?.trim() || "",
   aiServiceToken: process.env.AI_SERVICE_TOKEN?.trim() || "",
-  // Community moderators, by email, until roles (RBAC) are added. Comma-separated.
+  // First admins, by email. Anyone listed becomes an admin when they log in; after that,
+  // admins manage roles from the admin console. Comma-separated.
+  adminEmails: new Set(
+    (process.env.ADMIN_EMAILS || "")
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean)
+  ),
+  // Legacy: emails listed here still count as moderators. Prefer setting roles in the admin console.
   moderatorEmails: new Set(
     (process.env.MODERATOR_EMAILS || "")
       .split(",")

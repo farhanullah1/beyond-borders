@@ -18,6 +18,12 @@ The script creates your settings, sets up the database, loads the data, runs eve
 at http://localhost:5173. Log in as `ali.khan@example.com` with the demo password you choose. Run it again
 after pulling updates: it keeps your settings and only adds new ones.
 
+### Every day after that
+
+Double-click **`Start Beyond Borders`**. It checks PostgreSQL, starts the server, the website and the
+AI assistant (if set up) in minimized windows, and opens the browser. Double-click **`Stop Beyond Borders`**
+when you're done. Starting twice is safe: it notices the app is already running and won't open duplicates.
+
 ## The 11 modules
 
 | # | Module | Pages | Login? |
@@ -55,7 +61,8 @@ beyond_borders_v2/
 | `DATABASE_URL` | Your PostgreSQL database |
 | `SECRET_KEY` | Signs login sessions. The server won't start without it |
 | `DEMO_STUDENT_PASSWORD` | Password for the demo student created by the seed |
-| `MODERATOR_EMAILS` | Comma-separated emails of community moderators (`/community/moderation`) |
+| `ADMIN_EMAILS` | Emails that become **admin** when they log in. Used once to create the first admin; after that, manage roles in `/admin/users` |
+| `MODERATOR_EMAILS` | Optional, older way to name moderators. Prefer giving the Moderator role in the admin console |
 | `SEED_DEMO_DATA` | `true` adds fictional demo professors and sample applications (never in production) |
 | `AI_SERVICE_URL` / `AI_SERVICE_TOKEN` | Where the Python AI service runs, and its shared password |
 
@@ -83,8 +90,37 @@ cd ai-assistant; .\.venv\Scripts\python -m pytest
 
 - Passwords hashed with argon2id; sessions stored in PostgreSQL in httpOnly cookies, renewed at login
 - The logged-in user always comes from the session, never from the browser
-- Every input checked on the server; login and sign-up rate-limited
+- Every input checked on the server; login and sign-up rate-limited per network, plus 5 wrong passwords per account → 15-minute pause (the login page shows the tries left)
+- Show/hide eye on password boxes; live password-strength meter with tips at sign-up
 - Community posts screened for scams; links and contact details held for a moderator
 - AI service reachable only by the server, with a shared token; AI answers cite real records only
 
-Planned next: roles (student / moderator / admin), an admin console, audit logs.
+- **Roles (RBAC):** student, moderator, admin. The role is read from the database on every request,
+  so a change applies immediately. Admins can't change their own role, and the last admin can't be removed
+- **Suspensions** log the user out everywhere at once and block future logins
+- **Audit log** records sign-ups, logins (including failed ones), role changes, suspensions, every content
+  edit (with before/after values), deletions (with a full copy of the record) and moderation decisions.
+  Passwords and secrets are never written to it
+- Admin area has its own rate limit; content input is validated strictly (unknown fields rejected,
+  only http/https links, real calendar dates)
+
+## Putting it online
+
+See **DEPLOY_RAILWAY.md** for step-by-step Railway instructions.
+
+## Admin console (`/admin`)
+
+| Section | Who | What it does |
+|---------|-----|--------------|
+| Overview | Moderator, admin | Users, moderation queue, records that need rechecking, recent activity |
+| Content | Admin | Add, edit, verify and delete **every** public record: countries, intakes, universities, scholarships and eligibility rules, professors, research areas, publications, guides, steps, step documents, visa guides and checklist items |
+| Users & roles | Admin | Search users, change roles, suspend or restore accounts |
+| Moderation | Moderator, admin | Approve or remove community posts and replies |
+| Audit log | Admin | Filter the full history by type of activity or by person |
+
+**Getting your first admin:** put your email in `ADMIN_EMAILS` in `server/.env` (setup asks for it),
+restart the server, and log in. You'll see **Admin** in the menu.
+
+The content screens are built from the database schema (`server/scripts/gen-content-registry.mjs`),
+so when a column is added to a content table, run `node scripts/gen-content-registry.mjs` in `server`
+and it appears in the console automatically.
