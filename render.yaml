@@ -1,0 +1,24 @@
+# Render Blueprint: creates the Beyond Borders website + API as one free web service.
+# The database is on Neon (free, doesn't expire). See DEPLOY_RENDER.md.
+services:
+  - type: web
+    name: beyond-borders
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: SEED_DEMO_DATA
+        value: "false"

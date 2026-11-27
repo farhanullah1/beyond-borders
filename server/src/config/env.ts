@@ -11,7 +11,7 @@ export const env = {
   port: Number(process.env.PORT || 4000),
   databaseUrl: process.env.DATABASE_URL || "",
   secretKey,
-  clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+  clientOrigin: process.env.CLIENT_ORIGIN || process.env.RENDER_EXTERNAL_URL || "http://localhost:5173",
   // Python AI service (Module 9). Leave empty to run without AI: features fall back gracefully.
   aiServiceUrl: process.env.AI_SERVICE_URL?.trim() || "",
   aiServiceToken: process.env.AI_SERVICE_TOKEN?.trim() || "",

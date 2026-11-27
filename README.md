@@ -106,7 +106,7 @@ cd ai-assistant; .\.venv\Scripts\python -m pytest
 
 ## Putting it online
 
-See **DEPLOY_RAILWAY.md** for step-by-step Railway instructions.
+Free: **DEPLOY_RENDER.md** (Render + Neon). Paid option: **DEPLOY_RAILWAY.md**.
 
 ## Admin console (`/admin`)
 
