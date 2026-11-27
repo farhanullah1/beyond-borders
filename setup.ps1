@@ -76,7 +76,14 @@ Set-Location $server
 Write-Host "`n== Installing server packages ==" -ForegroundColor Cyan
 npm install
 Write-Host "`n== Updating database tables ==" -ForegroundColor Cyan
-npx prisma migrate dev --name security_layer
+# "db push" adds new tables and columns and keeps existing data. It never resets the database;
+# if a change would lose data it stops and says so instead.
+npx prisma db push
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Database update stopped. Nothing was deleted. Send a screenshot of the message above." -ForegroundColor Red
+    Read-Host "Press Enter to close"
+    exit 1
+}
 Write-Host "`n== Loading data (countries, universities, scholarships, guides, visas, community) ==" -ForegroundColor Cyan
 npm run seed
 Write-Host "`n== Running server tests ==" -ForegroundColor Cyan
