@@ -107,7 +107,9 @@ googleAuthRouter.get("/auth/google/callback", authRateLimiter, async (req: Reque
   const fullName = (profile.name || [profile.given_name, profile.family_name].filter(Boolean).join(" ") || email.split("@")[0]).trim().slice(0, 120);
 
   // Match by Google account first, then by verified email (links an existing password account).
-  let user = await prisma.user.findFirst({ where: { OR: [{ google_id: profile.sub }, { email }] } });
+  let user =
+    (await prisma.user.findFirst({ where: { google_id: profile.sub } })) ??
+    (await prisma.user.findFirst({ where: { email } }));
   let created = false;
   if (user) {
     if (user.is_suspended) {

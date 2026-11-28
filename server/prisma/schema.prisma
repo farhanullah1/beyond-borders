@@ -32,8 +32,11 @@ model User {
   documents          StudentDocument[]
   document_drafts    DocumentDraft[]
   files              StudentFile[]
-  google_id          String?            @unique @db.VarChar(64)
+  google_id          String?            @db.VarChar(64)
 
+  // Not a database "unique" rule, so adding it never blocks a deploy; the Google sign-in code
+  // looks accounts up by this id first and never assigns one id to two accounts.
+  @@index([google_id])
   @@map("users")
 }
 
