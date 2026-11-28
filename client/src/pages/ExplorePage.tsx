@@ -102,7 +102,7 @@ export function ExplorePage() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search e.g. Germany, engineering, AI research"
+              placeholder={typeof window !== "undefined" && window.innerWidth < 640 ? "Search Germany, AI, TUM…" : "Search countries, universities, professors…"}
               className="h-14 w-full rounded-full border border-slate-200 bg-white pl-12 pr-12 text-base text-slate-900 shadow-lg shadow-slate-900/5 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-200"
             />
             {search && (
