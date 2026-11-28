@@ -160,3 +160,7 @@ html.dark textarea::placeholder { color: #6b778d !important; }
 html.dark .shadow-sm, html.dark .shadow-md, html.dark .shadow-lg { --tw-shadow-color: rgba(0, 0, 0, 0.4); }
 html.dark .bb-skeleton { background-color: #1a2440 !important; }
 html.dark .bb-skeleton::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent); }
+
+/* Map labels: dark text with a light halo, flipped in dark mode. */
+.bb-map-label { fill: #1e293b; stroke: rgba(255, 255, 255, 0.92); }
+html.dark .bb-map-label { fill: #f1f5f9; stroke: rgba(11, 16, 32, 0.92); }

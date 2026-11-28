@@ -135,7 +135,7 @@ export function WorldMap({ countries }: { countries: Country[] }) {
             {(m.lx !== 0 || m.ly !== -14) && (
               <motion.line x1={0} y1={0} x2={m.lx} y2={m.ly + 4} stroke="#7c3aed" strokeWidth={1.2} strokeDasharray="3 3" initial={{ opacity: 0 }} animate={{ opacity: 0.7 }} transition={{ delay: 0.8 + i * 0.12, duration: 0.5 }} />
             )}
-            <motion.text x={m.lx} y={m.ly} textAnchor={m.lx < 0 ? "end" : m.lx > 0 ? "start" : "middle"} className="pointer-events-none select-none fill-slate-800 text-[13px] font-bold dark:fill-slate-100" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 + i * 0.12 }} style={{ paintOrder: "stroke", stroke: "rgba(255,255,255,0.9)", strokeWidth: 3.5 }}>
+            <motion.text x={m.lx} y={m.ly} textAnchor={m.lx < 0 ? "end" : m.lx > 0 ? "start" : "middle"} className="bb-map-label pointer-events-none select-none text-[13px] font-bold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 + i * 0.12 }} style={{ paintOrder: "stroke", strokeWidth: 3.5 }}>
               {m.c.flag_emoji} {m.c.name}
             </motion.text>
           </g>
