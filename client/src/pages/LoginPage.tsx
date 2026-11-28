@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { AuthShell, GOOGLE_ERRORS } from "../components/AuthShell";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, type User } from "../api/client";
 import { PasswordInput } from "../components/PasswordInput";
 
@@ -11,7 +12,9 @@ export function LoginPage({ onAuth }: LoginPageProps) {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [params] = useSearchParams();
+  const ge = params.get("google_error");
+  const [error, setError] = useState<string | null>(ge ? GOOGLE_ERRORS[ge] ?? GOOGLE_ERRORS.failed : null);
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: FormEvent) {
@@ -30,12 +33,7 @@ export function LoginPage({ onAuth }: LoginPageProps) {
   }
 
   return (
-    <div className="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-      <h1 className="text-2xl font-bold text-slate-900 mb-1">Welcome Back</h1>
-      <p className="text-sm text-slate-500 mb-6">
-        Log in to view your dashboard and student profile.
-      </p>
-
+    <AuthShell title="Welcome back" subtitle="Log in to see your dashboard, applications and documents.">
       {error && (
         <div role="alert" className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
           {error}
@@ -76,7 +74,7 @@ export function LoginPage({ onAuth }: LoginPageProps) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-base hover:bg-indigo-700 disabled:opacity-50"
+          className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white font-semibold text-base shadow-lg shadow-indigo-500/25 transition hover:brightness-110 disabled:opacity-50"
         >
           {loading ? "Logging in..." : "Log In"}
         </button>
@@ -88,6 +86,6 @@ export function LoginPage({ onAuth }: LoginPageProps) {
           Create an account
         </Link>
       </p>
-    </div>
+    </AuthShell>
   );
 }

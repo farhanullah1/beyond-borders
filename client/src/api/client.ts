@@ -1,5 +1,19 @@
 export type Role = "student" | "moderator" | "admin";
 
+export interface StudentFile {
+  id: number;
+  category: string;
+  original_name: string;
+  mime_type: string;
+  size_bytes: number;
+  created_at: string;
+}
+export interface FilesResponse {
+  data: StudentFile[];
+  categories: string[];
+  limits: { max_file_bytes: number; max_files: number; used_files: number; used_bytes: number };
+}
+
 export interface User {
   id: number;
   full_name: string;
@@ -668,4 +682,25 @@ export const api = {
     request<{ item: AdminRecord }>(`/api/admin/content/${type}/${id}/verify`, { method: "POST" }),
   adminDelete: (type: string, id: number) =>
     request<{ deleted: boolean }>(`/api/admin/content/${type}/${id}`, { method: "DELETE" }),
+
+  // ---- student documents (uploads)
+  listFiles: () => request<FilesResponse>("/api/files"),
+  uploadFile: async (file: File, category: string) => {
+    const res = await fetch("/api/files", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": file.type || "application/octet-stream",
+        "X-File-Name": encodeURIComponent(file.name),
+        "X-File-Category": category,
+      },
+      body: file,
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new ApiError(data?.error || `Upload failed (${res.status})`, {});
+    return data as { data: StudentFile };
+  },
+  deleteFile: (id: number) => request<{ deleted: boolean }>(`/api/files/${id}`, { method: "DELETE" }),
+  fileUrl: (id: number, view = false) => `/api/files/${id}/download${view ? "?view=1" : ""}`,
+  authProviders: () => request<{ google: boolean }>("/api/auth/providers"),
 };

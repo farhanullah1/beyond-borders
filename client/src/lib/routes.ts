@@ -17,6 +17,8 @@ export const AVAILABLE_PATHS = new Set<string>([
   "/documents",
   "/assistant",
   "/admin",
+  "/explore",
+  "/compare",
 ]);
 
 export function isAvailable(path: string | null | undefined): path is string {

@@ -21,6 +21,8 @@ import { communityRouter } from "./routes/community.js";
 import { documentsRouter } from "./routes/documents.js";
 import { assistantRouter } from "./routes/assistant.js";
 import { adminRouter } from "./routes/admin.js";
+import { filesRouter } from "./routes/files.js";
+import { googleAuthRouter } from "./routes/googleAuth.js";
 
 export interface AppOptions {
   sessionStore?: session.Store;
@@ -83,13 +85,26 @@ export function createApp(options: AppOptions = {}): Express {
   app.use("/api", documentsRouter);
   app.use("/api", assistantRouter);
   app.use("/api", adminRouter);
+  app.use("/api", filesRouter);
+  app.use("/api", googleAuthRouter);
 
   // In production the server also serves the built website (client/dist), so the site and the
   // API share one address and login cookies work without cross-site settings.
   const webDist = process.env.WEB_DIST_DIR || path.resolve(process.cwd(), "../client/dist");
   if (env.isProduction && existsSync(path.join(webDist, "index.html"))) {
-    app.use(express.static(webDist, { index: false, maxAge: "1h" }));
+    app.use(
+      express.static(webDist, {
+        index: false,
+        // Hashed build files never change, so they can be cached for a long time. The service
+        // worker, manifest and HTML must always be re-checked, or phones would keep old versions.
+        setHeaders: (res, filePath) => {
+          if (/[\\/]assets[\\/]/.test(filePath)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+          else res.setHeader("Cache-Control", "no-cache");
+        },
+      })
+    );
     app.get(/^\/(?!api\/).*/, (_req, res) => {
+      res.setHeader("Cache-Control", "no-cache");
       res.sendFile(path.join(webDist, "index.html"));
     });
   }
@@ -100,6 +115,15 @@ export function createApp(options: AppOptions = {}): Express {
   // Central error handler: async route errors land here instead of hanging the request.
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    const type = (err as { type?: string })?.type;
+    if (type === "entity.too.large") {
+      res.status(413).json({ error: "That file is too big. The limit is 5 MB." });
+      return;
+    }
+    if (type === "entity.parse.failed") {
+      res.status(400).json({ error: "The request could not be read." });
+      return;
+    }
     console.error(err);
     res.status(500).json({ error: "Something went wrong. Please try again." });
   });

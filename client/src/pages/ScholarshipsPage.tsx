@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type Scholarship, type ScholarshipMatch, type User } from "../api/client";
 import { DeadlineBadge, MatchLabel } from "../components/ScholarshipBits";
+import { ProgressRing } from "../components/ui/Motion";
 import { VerificationBadge } from "../components/VerificationBadge";
 
 type Row = Scholarship & { match?: ScholarshipMatch };
@@ -13,11 +14,14 @@ function ScholarshipCard({ s }: { s: Row }) {
   return (
     <Link
       to={`/scholarships/${s.id}`}
-      className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
+      className="bb-lift flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300"
     >
-      <div className="flex flex-wrap items-center gap-2">
-        <DeadlineBadge s={s} />
-        {s.match && <MatchLabel match={s.match} />}
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <DeadlineBadge s={s} />
+          {s.match && <MatchLabel match={s.match} />}
+        </div>
+        {s.match && s.timeline_status !== "Closed" && <ProgressRing value={s.match.score} size={54} stroke={6} sublabel="match" />}
       </div>
       <h2 className="mt-3 font-bold leading-snug text-slate-900">{s.name}</h2>
       <p className="mt-1 text-sm text-slate-600">

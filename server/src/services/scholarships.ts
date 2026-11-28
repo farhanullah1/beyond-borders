@@ -241,15 +241,20 @@ export function evaluateMatch(
   if (status === "Closed" || expired) {
     label = "Closed";
     score = 0;
-  } else if (notMet.length > 0) {
-    label = "Requirements not met";
-    score = 25;
-  } else if (confirm.length === 0) {
-    label = "Strong potential match";
-    score = 100;
   } else {
-    label = "Possibly eligible: confirm details";
-    score = 75;
+    // Share of checks passed; "needs confirmation" counts half. Used for the match ring.
+    const checks = met.length + notMet.length + confirm.length;
+    const ratio = checks === 0 ? 0.5 : (met.length + 0.5 * confirm.length) / checks;
+    if (notMet.length > 0) {
+      label = "Requirements not met";
+      score = Math.min(40, Math.round(ratio * 100));
+    } else if (confirm.length === 0) {
+      label = "Strong potential match";
+      score = 100;
+    } else {
+      label = "Possibly eligible: confirm details";
+      score = Math.max(50, Math.min(95, Math.round(ratio * 100)));
+    }
   }
 
   return { label, score, met, not_met: notMet, needs_confirmation: confirm, disclaimer: MATCH_DISCLAIMER };

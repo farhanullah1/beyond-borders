@@ -15,6 +15,11 @@ export const env = {
   // Python AI service (Module 9). Leave empty to run without AI: features fall back gracefully.
   aiServiceUrl: process.env.AI_SERVICE_URL?.trim() || "",
   aiServiceToken: process.env.AI_SERVICE_TOKEN?.trim() || "",
+  // "Continue with Google" (sign-up page). Both must be set to show the button.
+  googleClientId: process.env.GOOGLE_CLIENT_ID?.trim() || "",
+  googleClientSecret: process.env.GOOGLE_CLIENT_SECRET?.trim() || "",
+  // The site's public address, used to build the Google redirect URL.
+  publicUrl: (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || process.env.CLIENT_ORIGIN || "http://localhost:5173").replace(/\/+$/, ""),
   // First admins, by email. Anyone listed becomes an admin when they log in; after that,
   // admins manage roles from the admin console. Comma-separated.
   adminEmails: new Set(

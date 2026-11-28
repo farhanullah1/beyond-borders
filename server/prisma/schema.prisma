@@ -31,6 +31,8 @@ model User {
   helpful_votes      PostHelpful[]
   documents          StudentDocument[]
   document_drafts    DocumentDraft[]
+  files              StudentFile[]
+  google_id          String?            @unique @db.VarChar(64)
 
   @@map("users")
 }
@@ -562,4 +564,22 @@ model AuditLog {
   @@index([action])
   @@index([actor_id])
   @@map("audit_logs")
+}
+
+// Files a student uploads (transcripts, passport scan, IELTS result, CV...). Stored in the
+// database so they survive restarts on hosts without a permanent disk. Size and type are
+// checked on upload; only the owner can list, download or delete them.
+model StudentFile {
+  id            Int      @id @default(autoincrement())
+  user_id       Int
+  user          User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  category      String   @db.VarChar(40)
+  original_name String   @db.VarChar(200)
+  mime_type     String   @db.VarChar(60)
+  size_bytes    Int
+  data          Bytes
+  created_at    DateTime @default(now())
+
+  @@index([user_id])
+  @@map("student_files")
 }

@@ -1,3 +1,4 @@
+import { celebrate } from "../lib/celebrate";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ApiError,
@@ -79,6 +80,7 @@ export function ApplicationEditor({ options, universities, existing, onClose, on
     };
     try {
       const r = existing ? await api.updateApplication(existing.id, body) : await api.createApplication(body);
+      if ((r.data.status === "Submitted" || r.data.status === "Accepted") && existing?.status !== r.data.status) celebrate();
       onSaved(r.data);
     } catch (err) {
       setError((err as Error).message);

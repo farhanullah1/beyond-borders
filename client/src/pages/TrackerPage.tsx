@@ -1,3 +1,4 @@
+import { celebrate } from "../lib/celebrate";
 import { useCallback, useEffect, useState, type DragEvent } from "react";
 import {
   api,
@@ -123,6 +124,7 @@ export function TrackerPage() {
     setApps(apps.map((a) => (a.id === id ? { ...a, status } : a))); // instant on screen
     try {
       await api.moveApplication(id, status);
+      if (status === "Submitted" || status === "Accepted") celebrate();
       await reload(); // refresh dates, urgency and totals
     } catch (e) {
       setApps(before);

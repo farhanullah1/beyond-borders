@@ -12,7 +12,7 @@ import { audit } from "../services/audit.js";
 export const authRouter = Router();
 
 // Issue a fresh session ID on login/register to prevent session fixation.
-function startSession(req: Request, userId: number): Promise<void> {
+export function startSession(req: Request, userId: number): Promise<void> {
   return new Promise((resolve, reject) => {
     req.session.regenerate((err) => {
       if (err) return reject(err);
@@ -34,7 +34,7 @@ function publicUser(user: { id: number; full_name: string; email: string; create
 
 // Emails in ADMIN_EMAILS are promoted to admin the first time they sign in. This is how the very
 // first admin gets created; after that, admins hand out roles from the console.
-async function bootstrapAdmin<T extends { id: number; email: string; role?: unknown }>(req: Request, user: T): Promise<T> {
+export async function bootstrapAdmin<T extends { id: number; email: string; role?: unknown }>(req: Request, user: T): Promise<T> {
   if (asRole(user.role) === "admin" || !env.adminEmails.has(user.email.toLowerCase())) return user;
   await prisma.user.update({ where: { id: user.id }, data: { role: "admin" } });
   await audit(req, {

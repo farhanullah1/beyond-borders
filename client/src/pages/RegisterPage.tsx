@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { AuthShell, GOOGLE_ERRORS, GoogleButton } from "../components/AuthShell";
 import { api, type User } from "../api/client";
 import { PasswordInput } from "../components/PasswordInput";
 import { passwordStrength } from "../lib/passwordStrength";
@@ -15,6 +16,14 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [params] = useSearchParams();
+  const [google, setGoogle] = useState(false);
+  useEffect(() => {
+    api.authProviders().then((r) => setGoogle(r.google)).catch(() => setGoogle(false));
+    const ge = params.get("google_error");
+    if (ge) setError(GOOGLE_ERRORS[ge] ?? GOOGLE_ERRORS.failed);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const strength = passwordStrength(password, [fullName, email]);
   const BAR = ["bg-red-500", "bg-red-500", "bg-amber-500", "bg-emerald-500", "bg-emerald-600"];
   const TEXT = ["text-red-700", "text-red-700", "text-amber-700", "text-emerald-700", "text-emerald-700"];
@@ -39,12 +48,15 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
   }
 
   return (
-    <div className="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-      <h1 className="text-2xl font-bold text-slate-900 mb-1">Create Account</h1>
-      <p className="text-sm text-slate-500 mb-6">
-        Start your study-abroad journey with Beyond Borders.
-      </p>
-
+    <AuthShell title="Create your account" subtitle="Start your study-abroad journey with Beyond Borders.">
+      {google && (
+        <>
+          <GoogleButton href="/api/auth/google" />
+          <div className="my-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="h-px flex-1 bg-slate-200" /> or sign up with email <span className="h-px flex-1 bg-slate-200" />
+          </div>
+        </>
+      )}
       {error && (
         <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
           {error}
@@ -123,7 +135,7 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-base hover:bg-indigo-700 disabled:opacity-50"
+          className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white font-semibold text-base shadow-lg shadow-indigo-500/25 transition hover:brightness-110 disabled:opacity-50"
         >
           {loading ? "Creating account..." : "Sign Up"}
         </button>
@@ -135,6 +147,6 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
           Log in
         </Link>
       </p>
-    </div>
+    </AuthShell>
   );
 }

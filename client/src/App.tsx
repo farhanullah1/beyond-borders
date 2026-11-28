@@ -6,7 +6,6 @@ import { RegisterPage } from "./pages/RegisterPage";
 import { LoginPage } from "./pages/LoginPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { ProfilePage } from "./pages/ProfilePage";
-import { CountriesPage } from "./pages/CountriesPage";
 import { CountryDetailPage } from "./pages/CountryDetailPage";
 import { UniversitiesPage } from "./pages/UniversitiesPage";
 import { UniversityDetailPage } from "./pages/UniversityDetailPage";
@@ -24,6 +23,8 @@ import { NewPostPage } from "./pages/NewPostPage";
 import { ModerationPage } from "./pages/ModerationPage";
 import { DocumentsPage } from "./pages/DocumentsPage";
 import { AssistantPage } from "./pages/AssistantPage";
+import { ExplorePage } from "./pages/ExplorePage";
+import { ComparePage } from "./pages/ComparePage";
 import { AdminOverviewPage } from "./pages/admin/AdminOverviewPage";
 import { AdminContentPage } from "./pages/admin/AdminContentPage";
 import { AdminRecordPage } from "./pages/admin/AdminRecordPage";
@@ -51,8 +52,14 @@ export function App() {
 
   if (checkingSession) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-slate-500">
-        Loading...
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4" role="status" aria-label="Loading">
+        <div className="bb-float flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 shadow-2xl shadow-indigo-500/40">
+          <svg viewBox="0 0 24 24" className="h-8 w-8 animate-spin text-white" style={{ animationDuration: "3s" }} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9Z" />
+          </svg>
+        </div>
+        <p className="text-sm font-semibold tracking-wide text-slate-500">Beyond Borders</p>
       </div>
     );
   }
@@ -111,14 +118,24 @@ export function App() {
             path="/profile"
             element={
               user ? (
-                <ProfilePage onCompletionChange={setCompletionPercent} />
+                <ProfilePage
+                  user={user}
+                  onCompletionChange={setCompletionPercent}
+                  onLogout={() => {
+                    setUser(null);
+                    setCompletionPercent(0);
+                  }}
+                />
               ) : (
                 <Navigate to="/login" replace />
               )
             }
           />
+          {/* Explore: countries (with world map), universities and professors on one page */}
+          <Route path="/explore" element={<ExplorePage />} />
+          <Route path="/compare" element={<ComparePage />} />
           {/* Module 2: public, no login needed */}
-          <Route path="/countries" element={<CountriesPage />} />
+          <Route path="/countries" element={<Navigate to="/explore?tab=countries" replace />} />
           <Route path="/countries/:slug" element={<CountryDetailPage />} />
           {/* Module 3: public */}
           <Route path="/universities" element={<UniversitiesPage />} />
@@ -156,7 +173,7 @@ export function App() {
           <Route path="/tracker" element={user ? <TrackerPage /> : <Navigate to="/login" replace />} />
           <Route
             path="*"
-            element={<Navigate to={user ? "/dashboard" : "/login"} replace />}
+            element={<Navigate to={user ? "/dashboard" : "/explore"} replace />}
           />
         </Routes>
       </Layout>
