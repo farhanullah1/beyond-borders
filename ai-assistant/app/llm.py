@@ -180,6 +180,8 @@ class Assistant:
         self.last_error: str | None = None
         # True once the provider has accepted the key, False if it refused it, None if not checked yet.
         self.key_ok: bool | None = None
+        # Google's own words for the last refused call (shortened), shown on the admin page.
+        self.provider_error: str | None = None
         self.web_ok = True
         self.location_ok = True
         self._web_paused_until = 0.0
@@ -274,6 +276,9 @@ class Assistant:
         for _ in range(3):
             r = httpx.post(url, headers=self._gemini_headers(), json=self._gemini_body(messages, room, thinking), timeout=timeout)
             low = r.text.lower() if r.status_code >= 400 else ""
+            if r.status_code >= 400:
+                self.provider_error = google_error(r)
+                log.warning("Gemini %s with %s: %s", r.status_code, model, self.provider_error)
             if r.status_code == 400 and thinking and "thinking" in low:
                 thinking = None  # this model doesn't take that thinking setting: ask again without it
                 continue
@@ -283,6 +288,7 @@ class Assistant:
                 raise LookupError("model isn't open to this key (no free quota, or paid plan only)")
             r.raise_for_status()
             text, finish, _ = gemini_text(r.json())
+            self.provider_error = None
             if text or finish != "MAX_TOKENS" or room >= GEMINI_MAX_ROOM:
                 return text
             room = GEMINI_MAX_ROOM  # thinking used all the room: once more with plenty
@@ -417,6 +423,8 @@ class Assistant:
         r = httpx.post(f"{self._gemini_root()}/models/{model}:generateContent", timeout=timeout, json=body,
                        headers=self._gemini_headers())
         low = r.text.lower() if r.status_code >= 400 else ""
+        if r.status_code >= 400:
+            log.warning("Gemini search %s with %s: %s", r.status_code, model, google_error(r))
         if r.status_code == 404 or _not_open_to_key(r.status_code, low):
             raise LookupError("model not found")
         r.raise_for_status()
@@ -566,8 +574,21 @@ class Assistant:
             return
 
     def describe(self) -> dict[str, Any]:
-        return {"provider": self.label, "model": self.model, "last_error": self.last_error,
+        error = self.last_error
+        if error and self.provider_error:
+            error = f"{error} ({self.provider_error})"
+        return {"provider": self.label, "model": self.model, "last_error": error,
                 "web_search": self.supports_web(), "key_ok": self.key_ok}
+
+
+def google_error(r: Any) -> str:
+    """Google's error status and message, shortened, for the logs (the response never holds the key)."""
+    try:
+        err = (r.json() or {}).get("error") or {}
+        text = f"{err.get('status') or ''} {err.get('message') or ''}".strip()
+    except Exception:  # not JSON
+        text = str(getattr(r, "text", "") or "")
+    return " ".join(text.split())[:300]
 
 
 def _not_open_to_key(status: int, low_body: str) -> bool:

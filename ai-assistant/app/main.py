@@ -27,6 +27,14 @@ from .prompts import chat_messages, draft_messages, records_only_answer
 from .retrieval import Doc, detect_intents, focus_docs, retrieve
 
 log = logging.getLogger("beyond_borders.ai")
+# Our own messages (which model answers, why a call failed) go to the service log at INFO level;
+# other libraries keep their defaults.
+if not log.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
+    log.addHandler(_handler)
+    log.setLevel(logging.INFO)
+    log.propagate = False
 
 
 class Turn(BaseModel):
