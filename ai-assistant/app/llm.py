@@ -549,15 +549,19 @@ class Assistant:
         return out
 
     def warm_up(self) -> None:
-        """At start-up: pick a model and, for Gemini, check it really answers (some listed models
-        have no free quota), moving on to the next one if it doesn't. Runs in the background."""
+        """At start-up: pick a model and check it really answers (some listed models have no free
+        quota or were retired), moving on to the next one if it doesn't. Runs in the background."""
         self.resolve_model()
-        if self.provider != "gemini" or self.key_ok is False:
+        if self.key_ok is False:
             return
+        probe = [{"role": "user", "content": "Reply with one word: ready"}]
         for _ in range(8):
             model = self.model or ""
             try:
-                self._call_gemini(model, [{"role": "user", "content": "Reply with one word: ready"}], max_tokens=16, timeout=30)
+                if self.provider == "gemini":
+                    self._call_gemini(model, probe, max_tokens=16, timeout=30)
+                else:
+                    self._call(model, probe)
             except LookupError:
                 self._bad_models.add(model)
                 self.resolve_model(force=True)
@@ -566,11 +570,11 @@ class Assistant:
                 self.last_error = _describe(exc)
                 if _status(exc) in (400, 401, 403):
                     self.key_ok = False
-                log.warning("Gemini check with %s failed: %s", model, self.last_error)
+                log.warning("%s check with %s failed: %s", self.label, model, self.last_error)
                 return
             self.key_ok = True
             self.last_error = None
-            log.info("Gemini answered with %s", model)
+            log.info("%s answered with %s", self.label, model)
             return
 
     def describe(self) -> dict[str, Any]:

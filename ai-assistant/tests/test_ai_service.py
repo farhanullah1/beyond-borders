@@ -732,3 +732,31 @@ def test_gemini_project_without_free_tier_is_reported_as_a_key_problem_not_tried
     assert len(tried) == 1 and a.key_ok is False
     info = a.describe()
     assert "free tier isn't available" in info["last_error"] and "set up billing" in info["last_error"]
+
+
+def test_groq_check_at_start_moves_past_a_retired_model(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    listed = {"data": [{"id": "llama-3.3-70b-versatile"}, {"id": "openai/gpt-oss-120b"}, {"id": "whisper-large-v3"}]}
+    seen = {}
+
+    def fake_get(url, headers=None, params=None, timeout=None):
+        seen.update(url=url, headers=headers)
+        return FakeResponse(listed)
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+    tried = []
+
+    def fake_call(self, model, messages):
+        tried.append(model)
+        if model == "llama-3.3-70b-versatile":
+            raise LookupError("model not found")
+        return "ready"
+
+    monkeypatch.setattr(Assistant, "_call", fake_call)
+    a = Assistant("groq", "gsk_test", "", PROVIDERS["groq"]["base_url"])
+    a.warm_up()
+    assert tried == ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"] and a.model == "openai/gpt-oss-120b" and a.key_ok is True
+    assert seen["url"] == "https://api.groq.com/openai/v1/models" and seen["headers"]["Authorization"] == "Bearer gsk_test"
