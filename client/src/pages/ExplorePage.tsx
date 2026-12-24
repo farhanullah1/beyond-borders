@@ -125,6 +125,7 @@ export function ExplorePage({ user }: { user?: User | null }) {
         next={open[0] ?? null}
         counts={scholarships && allCountries.length ? { scholarships: scholarships.length, universities: totalUnis, countries: allCountries.length } : null}
         filterCountries={filterCountries}
+        countries={allCountries}
       />
 
       <Deadlines items={scholarships === null ? null : [...scholarships].sort(byClosing)} total={scholarships?.length ?? 0} />
@@ -133,7 +134,7 @@ export function ExplorePage({ user }: { user?: User | null }) {
 
       {/* Choose where to study: search countries, universities and professors. */}
       <section className="py-16 md:py-20" aria-labelledby="h-where" id="where">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_280px]">
+        <div>
           <div className="min-w-0 space-y-6">
             <SectionHeading
               id="h-where"
@@ -266,13 +267,6 @@ export function ExplorePage({ user }: { user?: User | null }) {
             </div>
           </div>
 
-          <div className="relative mx-auto hidden w-full max-w-[280px] lg:block">
-            <div className="bb-globe-glow pointer-events-none absolute -inset-[12%] rounded-full" aria-hidden="true" />
-            <Suspense fallback={<div className="aspect-square w-full rounded-full bg-avion-50" />}>
-              <Globe countries={allCountries} size={280} className="relative mx-auto" />
-            </Suspense>
-            <p className="relative mt-1 text-center text-xs text-slate-500">Drag the globe. Select a country to open its guide.</p>
-          </div>
         </div>
 
         <div className="mt-8 space-y-10">
@@ -389,7 +383,7 @@ export function ExplorePage({ user }: { user?: User | null }) {
 
 /* ---------------------------------------------------------------- hero */
 
-function Hero({ next, counts, filterCountries }: { next: Scholarship | null; counts: { scholarships: number; universities: number; countries: number } | null; filterCountries: string[] }) {
+function Hero({ next, counts, filterCountries, countries }: { next: Scholarship | null; counts: { scholarships: number; universities: number; countries: number } | null; filterCountries: string[]; countries: Country[] }) {
   const navigate = useNavigate();
   const [kw, setKw] = useState("");
   const [country, setCountry] = useState("");
@@ -414,9 +408,9 @@ function Hero({ next, counts, filterCountries }: { next: Scholarship | null; cou
   return (
     <section className="bb-bleed bb-hero-a -mt-6 md:-mt-10" aria-labelledby="h-hero">
       <div className="bb-wrap flex flex-col gap-8 pb-14 pt-12 md:pb-16 md:pt-16">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <div className="min-w-0 flex-[1_1_520px]">
-            <h1 id="h-hero" className="max-w-[780px] text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink-900 [text-wrap:balance] dark:text-white sm:text-5xl lg:text-[3.75rem]">
+        <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-10">
+          <div className="min-w-0">
+            <h1 id="h-hero" className="max-w-[720px] text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink-900 [text-wrap:balance] dark:text-white sm:text-5xl lg:text-[3.6rem]">
               Find scholarships you can actually apply for.
             </h1>
             <p className="mt-5 max-w-[600px] text-lg leading-relaxed text-ink-600 dark:text-[#C3D0E6] md:text-[19px]">
@@ -424,8 +418,16 @@ function Hero({ next, counts, filterCountries }: { next: Scholarship | null; cou
                 ? `${counts.scholarships} scholarships, ${counts.universities} universities and visa steps for ${counts.countries} countries, for students from Pakistan.`
                 : "Scholarships, universities and visa steps, for students from Pakistan."}
             </p>
+            {/* On phones the next deadline is the first thing in "What closes next", just below. */}
+            {next && <div className="mt-7 hidden lg:block"><NextCard s={next} /></div>}
           </div>
-          {next && <NextCard s={next} />}
+          <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[440px]">
+            <div className="bb-globe-glow pointer-events-none absolute -inset-[10%] rounded-full" aria-hidden="true" />
+            <Suspense fallback={<div className="aspect-square w-full rounded-full bg-avion-50 dark:bg-white/5" />}>
+              <Globe countries={countries} size={440} className="relative mx-auto" />
+            </Suspense>
+            <p className="relative mt-1 text-center text-xs text-slate-500 dark:text-[#9DB0D1]">Drag the globe. Tap a country to open its guide.</p>
+          </div>
         </div>
 
         <form role="search" aria-label="Search scholarships" onSubmit={find} className="bb-search flex flex-col gap-1 rounded-[20px] p-2 md:flex-row md:items-stretch">

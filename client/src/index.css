@@ -451,7 +451,8 @@ body {
 html.dark .bb-globe-glow, .bb-globe-glow.on-dark {
   background: radial-gradient(closest-side, rgba(95, 136, 240, 0.3), rgba(95, 136, 240, 0.08) 60%, transparent 100%);
 }
-.bb-globe { touch-action: none; user-select: none; }
+/* pan-y: on phones a vertical swipe over the globe still scrolls the page; sideways turns it. */
+.bb-globe { touch-action: pan-y; user-select: none; }
 .bb-globe .sea-a { stop-color: #ffffff; }
 .bb-globe .sea-b { stop-color: #e8effc; }
 .bb-globe .sea-c { stop-color: #cbdaf4; }
