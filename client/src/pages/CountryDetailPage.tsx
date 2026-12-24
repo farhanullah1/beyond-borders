@@ -6,11 +6,25 @@ import { CountryShape } from "../components/CountryShape";
 import { toneFor } from "../lib/countryMeta";
 import { VerificationBadge } from "../components/VerificationBadge";
 
+// Each part of a country guide has a header band in the colour of the matching section of the
+// site: costs and scholarships gold (Funding), work and visa coral (Visa), intakes teal (Guide).
+const SECTION_TONE: Record<string, string> = {
+  Overview: "navy",
+  "Education system": "sky",
+  Costs: "gold",
+  "Language requirements": "blue",
+  "Work and visa": "red",
+  Intakes: "green",
+  Scholarships: "gold",
+};
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 md:p-6">
-      <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700">{children}</div>
+    <section className="bb-panel">
+      <div className="bb-band" data-tone={SECTION_TONE[title] ?? "navy"}>
+        <h2>{title}</h2>
+      </div>
+      <div className="space-y-3 p-5 text-sm leading-relaxed text-slate-700 md:p-6">{children}</div>
     </section>
   );
 }
@@ -123,19 +137,19 @@ export function CountryDetailPage() {
 
         <Link
           to={`/universities?country=${encodeURIComponent(c.name)}`}
-          className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-ink-900 px-6 text-sm font-semibold text-white hover:bg-avion-700 dark:bg-avion-600 sm:w-auto"
+          className="bb-btn mt-6 w-full bg-sky-700 text-white hover:bg-sky-800 sm:w-auto"
         >
           See {c.universities_count} {c.universities_count === 1 ? "university" : "universities"} in {c.name}
         </Link>
         <Link
           to={`/guides/${c.slug}`}
-          className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-slate-300 px-6 text-sm font-semibold text-slate-800 hover:border-indigo-400 sm:ml-3 sm:w-auto"
+          className="bb-btn mt-3 w-full bg-pine-700 text-white hover:bg-pine-800 sm:ml-3 sm:w-auto"
         >
           Step-by-step guide for {c.name}
         </Link>
         <Link
           to={`/visa/${c.code.toLowerCase()}`}
-          className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-slate-300 px-6 text-sm font-semibold text-slate-800 hover:border-indigo-400 sm:ml-3 sm:w-auto"
+          className="bb-btn mt-3 w-full bg-stamp-600 text-white hover:bg-stamp-700 sm:ml-3 sm:w-auto"
         >
           Visa guide
         </Link>

@@ -134,6 +134,15 @@ function Sources({ sources }: { sources: AssistantSource[] }) {
   );
 }
 
+/** Each suggested question in the colour of the section it belongs to (funding gold, visa coral...). */
+function topicTone(q: string): { bg: string; icon: "wallet" | "shield" | "briefcase" | "chat" } {
+  const t = q.toLowerCase();
+  if (/scholarship|funded|funding/.test(t)) return { bg: "bg-gold-400 text-ink-950", icon: "wallet" };
+  if (/visa|bank|blocked account|money/.test(t)) return { bg: "bg-stamp-600 text-white", icon: "shield" };
+  if (/work|job|graduat/.test(t)) return { bg: "bg-pine-600 text-white", icon: "briefcase" };
+  return { bg: "bg-avion-600 text-white", icon: "chat" };
+}
+
 export function AssistantPage({ user }: { user: User | null }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -197,19 +206,19 @@ export function AssistantPage({ user }: { user: User | null }) {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-xl rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <h1 className="text-[1.75rem] font-bold text-slate-900">Ask about studying abroad</h1>
-        <p className="mt-2 text-sm text-slate-600">Ask about countries, scholarships, visas and applications. Answers come from Beyond Borders' own guides, with links to check.</p>
-        <Link to="/login" className="mt-5 inline-flex min-h-[48px] items-center rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700">Log in to ask a question</Link>
+      <div className="bb-page-hero mx-auto max-w-2xl text-center" data-tone="blue">
+        <h1 className="!max-w-none">Ask about studying abroad</h1>
+        <p className="mt-2">Ask about countries, scholarships, visas and applications. Answers come from Beyond Borders' own guides, with links to check.</p>
+        <Link to="/login" className="bb-hero-btn mt-5">Log in to ask a question</Link>
       </div>
     );
   }
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col">
-      <header className="mb-5">
-        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Ask about studying abroad</h1>
-        <p className="mt-2 text-[15px] text-slate-600">
+      <header className="bb-page-hero mb-5" data-tone="blue">
+        <h1>Ask about studying abroad</h1>
+        <p className="mt-2">
           {mode === "ai" && web
             ? "Answers start from your profile and the scholarships open on Beyond Borders. The AI also checks the web for newer dates and rules, and lists every page it used."
             : mode === "ai"
@@ -228,17 +237,28 @@ export function AssistantPage({ user }: { user: User | null }) {
 
       <section aria-label="Conversation" aria-live="polite" className="space-y-3 pb-4">
         {messages.length === 0 && available && (
-          <div className="rounded-xl border border-slate-200 bg-white">
-            <p className="border-b border-slate-100 px-5 py-3 text-sm font-semibold text-slate-900">Questions other students ask</p>
-            <ul className="divide-y divide-slate-100">
-              {suggestions.map((s) => (
-                <li key={s}>
-                  <button type="button" onClick={() => ask(s)} className="flex min-h-[48px] w-full items-center gap-3 px-5 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-indigo-50 hover:text-slate-900">
-                    <Icon name="chat" className="h-4 w-4 shrink-0 text-indigo-600" />
-                    {s}
-                  </button>
-                </li>
-              ))}
+          <div className="bb-panel">
+            <div className="bb-band" data-tone="navy">
+              <h2>Questions other students ask</h2>
+            </div>
+            <ul className="grid gap-2 p-3 sm:grid-cols-2 sm:p-4">
+              {suggestions.map((s) => {
+                const tone = topicTone(s);
+                return (
+                  <li key={s}>
+                    <button
+                      type="button"
+                      onClick={() => ask(s)}
+                      className="flex min-h-[56px] w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 transition-[border-color,transform] hover:-translate-y-px hover:border-avion-400"
+                    >
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tone.bg}`}>
+                        <Icon name={tone.icon} className="h-[18px] w-[18px]" />
+                      </span>
+                      {s}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}

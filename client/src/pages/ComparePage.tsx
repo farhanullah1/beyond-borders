@@ -53,10 +53,10 @@ export function ComparePage() {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero" data-tone="sky">
-        <Link to="/explore" className="text-sm font-semibold text-indigo-700">← Explore</Link>
-        <h1 className="mt-2 text-slate-900">Compare countries</h1>
-        <p className="mt-2 text-sm text-slate-600">Pick up to three. Costs are typical yearly estimates from our country guides; always check official sources.</p>
+      <header className="bb-page-hero" data-tone="navy">
+        <Link to="/explore" className="text-sm font-semibold">← Explore</Link>
+        <h1 className="mt-2">Compare countries</h1>
+        <p className="mt-2 text-sm">Pick up to three. Costs are typical yearly estimates from our country guides; always check official sources.</p>
       </header>
 
       {all === null ? (

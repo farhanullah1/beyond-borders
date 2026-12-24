@@ -28,13 +28,26 @@ const DESKTOP_EXTRA = [
   { path: "/community", label: "Community" },
 ];
 
-const MORE_LINKS: { path: string; label: string; hint: string; icon: IconName }[] = [
-  { path: "/guides", label: "Application guide", hint: "Step by step", icon: "book" },
-  { path: "/compare", label: "Compare countries", hint: "Costs side by side", icon: "scale" },
-  { path: "/visa", label: "Visa & departure", hint: "Checklists", icon: "plane" },
-  { path: "/community", label: "Community", hint: "Students helping students", icon: "users" },
-  { path: "/assistant", label: "Ask the assistant", hint: "Questions answered", icon: "chat" },
-  { path: "/universities", label: "Universities", hint: "Official sites", icon: "building" },
+// Each section's colour (see "Section colours" in index.css): a bright shade for the navy top
+// bar, and a deeper one for the white bar at the bottom of phones.
+const SECTION: Record<string, { line: string; text: string; bar: string }> = {
+  "/dashboard": { line: "#FFFFFF", text: "text-ink-900", bar: "bg-ink-900" },
+  "/explore": { line: "#59B6FB", text: "text-sky-700", bar: "bg-sky-600" },
+  "/tracker": { line: "#47BA96", text: "text-pine-700", bar: "bg-pine-600" },
+  "/scholarships": { line: "#EDB043", text: "text-gold-700", bar: "bg-gold-500" },
+  "/guides": { line: "#47BA96", text: "text-pine-700", bar: "bg-pine-600" },
+  "/visa": { line: "#EB7E6F", text: "text-stamp-700", bar: "bg-stamp-600" },
+  "/community": { line: "#93B0F8", text: "text-avion-700", bar: "bg-avion-600" },
+  "/admin": { line: "#FFFFFF", text: "text-ink-900", bar: "bg-ink-900" },
+};
+
+const MORE_LINKS: { path: string; label: string; hint: string; icon: IconName; tone: string }[] = [
+  { path: "/guides", label: "Application guide", hint: "Step by step", icon: "book", tone: "bg-pine-600" },
+  { path: "/compare", label: "Compare countries", hint: "Costs side by side", icon: "scale", tone: "bg-ink-900" },
+  { path: "/visa", label: "Visa & departure", hint: "Checklists", icon: "plane", tone: "bg-stamp-600" },
+  { path: "/community", label: "Community", hint: "Students helping students", icon: "users", tone: "bg-avion-600" },
+  { path: "/assistant", label: "Ask the assistant", hint: "Questions answered", icon: "chat", tone: "bg-avion-700" },
+  { path: "/universities", label: "Universities", hint: "Official sites", icon: "building", tone: "bg-sky-700" },
 ];
 
 /** The logo: a navy square with a globe and an airmail edge (same drawing as public/icon.svg). */
@@ -54,10 +67,10 @@ export function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
   );
 }
 
-const FOOTER: { title: string; links: [string, string][] }[] = [
-  { title: "Explore", links: [["Destinations", "/explore"], ["Compare countries", "/compare"], ["Universities", "/universities"]] },
-  { title: "Plan", links: [["Scholarships", "/scholarships"], ["Application guide", "/guides"], ["Visa and departure", "/visa"]] },
-  { title: "Get help", links: [["Ask a question", "/assistant"], ["Community", "/community"]] },
+const FOOTER: { title: string; color: string; links: [string, string][] }[] = [
+  { title: "Explore", color: "#59B6FB", links: [["Destinations", "/explore"], ["Compare countries", "/compare"], ["Universities", "/universities"]] },
+  { title: "Plan", color: "#EDB043", links: [["Scholarships", "/scholarships"], ["Application guide", "/guides"], ["Visa and departure", "/visa"]] },
+  { title: "Get help", color: "#93B0F8", links: [["Ask a question", "/assistant"], ["Community", "/community"]] },
 ];
 
 export function Layout({ user, onLogout, children }: LayoutProps) {
@@ -118,9 +131,9 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
       onClick={() => (user ? navigate("/profile") : needLogin())}
       aria-label={user ? `My profile (${user.full_name})` : "You are not logged in. Log in"}
       title={user ? user.full_name : "Log in"}
-      className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold text-white transition focus:outline-none focus-visible:ring-4 focus-visible:ring-avion-300 ${
-        user ? "bg-ink-900 hover:bg-avion-700 dark:bg-avion-600" : "bg-ink-400 hover:bg-ink-500"
-      } ${isActive("/profile") ? "ring-2 ring-avion-500 ring-offset-2 ring-offset-white dark:ring-offset-ink-950" : ""}`}
+      className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 ${
+        user ? "bg-gold-400 text-ink-950 hover:bg-gold-300" : "bg-white/15 text-white hover:bg-white/25"
+      } ${isActive("/profile") ? "ring-2 ring-white ring-offset-2 ring-offset-ink-900" : ""}`}
     >
       {user ? initials(user.full_name) : <Icon name="user" className="h-5 w-5" />}
     </button>
@@ -128,11 +141,11 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
 
   return (
     <div className="flex min-h-screen flex-col pb-16 lg:pb-0">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 dark:bg-[#0b1a2e]/95 dark:supports-[backdrop-filter]:bg-[#0b1a2e]/85">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-ink-900 text-white dark:bg-[#081626]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
           <Link to={user ? "/dashboard" : "/explore"} className="flex items-center gap-2.5" aria-label="Beyond Borders home">
             <BrandMark className="h-9 w-9" />
-            <span className="font-display whitespace-nowrap text-[20px] font-semibold tracking-tight text-slate-900">Beyond Borders</span>
+            <span className="font-display whitespace-nowrap text-[20px] font-semibold tracking-tight text-white">Beyond Borders</span>
           </Link>
 
           <nav className="hidden h-16 items-stretch lg:flex" aria-label="Main">
@@ -142,12 +155,13 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
                   key={t.path}
                   to={t.path}
                   aria-current={isActive(t.path, t.match) ? "page" : undefined}
-                  className={`relative flex h-16 items-center px-3 text-sm font-medium transition-colors ${
-                    isActive(t.path, t.match) ? "text-slate-900" : "text-slate-500 hover:text-slate-900"
+                  className={`relative flex h-16 items-center gap-2 px-3 text-sm font-semibold transition-colors ${
+                    isActive(t.path, t.match) ? "text-white" : "text-white/70 hover:text-white"
                   }`}
                 >
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: SECTION[t.path]?.line }} aria-hidden="true" />
                   {isActive(t.path, t.match) && (
-                    <motion.span layoutId="nav-line" className="absolute inset-x-3 bottom-0 h-[3px] rounded-t bg-indigo-600" transition={{ type: "spring", stiffness: 500, damping: 40 }} />
+                    <motion.span layoutId="nav-line" className="absolute inset-x-3 bottom-0 h-1 rounded-t" style={{ backgroundColor: SECTION[t.path]?.line }} transition={{ type: "spring", stiffness: 500, damping: 40 }} />
                   )}
                   {t.label}
                 </Link>
@@ -158,17 +172,18 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
                 key={t.path}
                 to={t.path}
                 aria-current={isActive(t.path) ? "page" : undefined}
-                className={`relative flex h-16 items-center whitespace-nowrap px-3 text-sm font-medium transition-colors ${isActive(t.path) ? "text-slate-900" : "text-slate-500 hover:text-slate-900"}`}
+                className={`relative flex h-16 items-center gap-2 whitespace-nowrap px-3 text-sm font-semibold transition-colors ${isActive(t.path) ? "text-white" : "text-white/70 hover:text-white"}`}
               >
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: SECTION[t.path]?.line }} aria-hidden="true" />
                 {isActive(t.path) && (
-                  <motion.span layoutId="nav-line" className="absolute inset-x-3 bottom-0 h-[3px] rounded-t bg-indigo-600" transition={{ type: "spring", stiffness: 500, damping: 40 }} />
+                  <motion.span layoutId="nav-line" className="absolute inset-x-3 bottom-0 h-1 rounded-t" style={{ backgroundColor: SECTION[t.path]?.line }} transition={{ type: "spring", stiffness: 500, damping: 40 }} />
                 )}
                 {t.label}
               </Link>
             ))}
             {isStaff && (
-              <Link to="/admin" className={`relative flex h-16 items-center px-3 text-sm font-medium ${isActive("/admin") ? "text-slate-900" : "text-slate-500 hover:text-slate-900"}`}>
-                {isActive("/admin") && <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t bg-indigo-600" />}
+              <Link to="/admin" className={`relative flex h-16 items-center px-3 text-sm font-semibold ${isActive("/admin") ? "text-white" : "text-white/70 hover:text-white"}`}>
+                {isActive("/admin") && <span className="absolute inset-x-3 bottom-0 h-1 rounded-t bg-white" />}
                 Admin
               </Link>
             )}
@@ -178,17 +193,17 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="hidden h-10 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-500 transition-colors hover:border-avion-300 hover:text-slate-700 md:flex"
+              className="hidden h-10 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 text-sm text-white/85 transition-colors hover:bg-white/20 md:flex"
               aria-label="Quick search"
             >
               <Icon name="search" className="h-4 w-4" />
               <span className="hidden xl:inline">Search</span>
-              <kbd className="whitespace-nowrap rounded border border-slate-200 bg-white px-1.5 text-[11px] font-medium text-slate-500">Ctrl K</kbd>
+              <kbd className="whitespace-nowrap rounded border border-white/25 px-1.5 text-[11px] font-medium text-white/75">Ctrl K</kbd>
             </button>
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-white/85 hover:bg-white/10 md:hidden"
               aria-label="Quick search"
             >
               <Icon name="search" />
@@ -196,7 +211,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/10"
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
               title={theme === "dark" ? "Light mode" : "Dark mode"}
             >
@@ -207,7 +222,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
               </AnimatePresence>
             </button>
             {!user && (
-              <Link to="/register" className="hidden h-10 items-center rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 sm:inline-flex">
+              <Link to="/register" className="bb-btn bb-btn-gold hidden !min-h-0 h-10 !px-4 sm:inline-flex">
                 Sign up
               </Link>
             )}
@@ -220,7 +235,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
         <Link
           to="/assistant"
           aria-label="Ask the study-abroad assistant"
-          className="fixed bottom-20 right-4 z-30 inline-flex h-12 min-w-[48px] items-center justify-center gap-2 rounded-full bg-ink-900 px-3.5 text-sm font-semibold text-white shadow-float transition-colors hover:bg-avion-700 dark:bg-avion-600 sm:px-5 lg:bottom-6"
+          className="bb-btn fixed bottom-20 right-4 z-30 h-12 min-w-[48px] gap-2 bg-avion-600 !px-3.5 text-white shadow-float hover:bg-avion-700 sm:!px-5 lg:bottom-6"
         >
           <Icon name="chat" className="h-5 w-5 sm:h-4 sm:w-4" /> <span className="hidden sm:inline">Ask a question</span>
         </Link>
@@ -240,7 +255,14 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
         </AnimatePresence>
       </main>
 
-      <footer className="mt-16 border-t-[3px] border-gold-400 bg-ink-900 text-white dark:bg-[#081626]">
+      <footer className="mt-16 bg-ink-900 text-white dark:bg-[#081626]">
+        <div className="grid h-1.5 grid-cols-5" aria-hidden="true">
+          <span className="bg-[#59B6FB]" />
+          <span className="bg-gold-400" />
+          <span className="bg-pine-500" />
+          <span className="bg-stamp-500" />
+          <span className="bg-avion-500" />
+        </div>
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
@@ -253,7 +275,10 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
           </div>
           {FOOTER.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <p className="font-display text-sm font-semibold text-[#FFC24A]">{col.title}</p>
+              <p className="flex items-center gap-2 font-display text-sm font-semibold" style={{ color: col.color }}>
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: col.color }} aria-hidden="true" />
+                {col.title}
+              </p>
               <ul className="mt-3 space-y-2 text-sm">
                 {col.links.map(([label, to]) => (
                   <li key={to}>
@@ -291,7 +316,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
                       aria-current={isActive(l.path) ? "page" : undefined}
                       className={`flex min-h-[56px] items-center gap-3 px-3 ${isActive(l.path) ? "bg-indigo-50" : ""}`}
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white ${l.tone}`}>
                         <Icon name={l.icon} className="h-[18px] w-[18px]" />
                       </span>
                       <span className="min-w-0">
@@ -332,9 +357,9 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
               to={t.path}
               onClick={(e) => t.needsLogin && !user && needLogin(e)}
               aria-current={active ? "page" : undefined}
-              className={`relative flex h-full w-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${active ? "text-indigo-700" : "text-slate-500"}`}
+              className={`relative flex h-full w-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${active ? SECTION[t.path]?.text ?? "text-indigo-700" : "text-slate-500"}`}
             >
-              {active && <motion.span layoutId="tab-line" className="absolute top-0 h-[3px] w-8 rounded-b bg-indigo-600" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+              {active && <motion.span layoutId="tab-line" className={`absolute top-0 h-1 w-10 rounded-b ${SECTION[t.path]?.bar ?? "bg-indigo-600"}`} transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
               <Icon name={t.icon} className="h-[22px] w-[22px]" strokeWidth={active ? 2.2 : 1.8} />
               {t.label}
             </Link>

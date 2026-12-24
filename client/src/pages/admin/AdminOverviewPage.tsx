@@ -115,9 +115,9 @@ function AssistantStatus({ status }: { status: NonNullable<AdminOverview["assist
       {state === "off" && <p className="mt-1 text-sm text-slate-700">The assistant isn't running. It starts with the server after a deploy; check the deploy log if it stays off.</p>}
       {state === "records" && (
         <p className="mt-1 text-sm text-slate-700">
-          Running, answering from students' scholarship matches and Beyond Borders' records. Add an AI key in the web service's
-          Environment settings on Render so answers are written by AI, checked on the web, and new scholarships are found
-          automatically: GEMINI_API_KEY (free, from aistudio.google.com), ANTHROPIC_API_KEY (Claude) or XAI_API_KEY (Grok).
+          Running with basic answers straight from Beyond Borders' records. Connect a free Gemini key so it answers any question in full,
+          checks the web and finds new scholarships automatically.{" "}
+          <Link to="/admin/assistant" className="font-semibold text-avion-700 underline underline-offset-2">Connect a key</Link>
         </p>
       )}
       {state === "ai" && (
@@ -130,7 +130,8 @@ function AssistantStatus({ status }: { status: NonNullable<AdminOverview["assist
       )}
       {state === "error" && (
         <p className="mt-1 text-sm text-slate-700">
-          {status.provider} is set up, but the last call failed ({status.last_error}). Students still get answers from the records. Check the API key on Render.
+          {status.provider} is set up, but the last call failed ({status.last_error}). Students still get answers from the records.{" "}
+          <Link to="/admin/assistant" className="font-semibold text-avion-700 underline underline-offset-2">Check the key</Link>
         </p>
       )}
     </section>

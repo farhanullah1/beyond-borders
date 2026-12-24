@@ -30,7 +30,34 @@ const PASS_THROUGH = [
 
 let child: ChildProcess | null = null;
 let stopping = false;
+let restarting = false;
+let launchChild: (() => void) | null = null;
 const restarts: number[] = [];
+
+/** A key saved in the admin console. It wins over keys in the hosting environment. */
+let keyOverride: { provider: string; envVar: string; key: string } | null = null;
+
+export function setAiKeyOverride(value: { provider: string; envVar: string; key: string } | null): void {
+  keyOverride = value;
+}
+
+/** True when this server runs the assistant itself, so it can restart it with a new key. */
+export function aiManagedHere(): boolean {
+  return launchChild !== null;
+}
+
+/** Restarts the assistant so it picks up a new or removed key. Returns false if it isn't run from here. */
+export function restartAiAssistant(): boolean {
+  if (!launchChild) return false;
+  resetAiHealthCache();
+  if (child) {
+    restarting = true;
+    child.kill("SIGTERM");
+  } else {
+    launchChild();
+  }
+  return true;
+}
 
 export function shouldAutostart(): boolean {
   return !env.aiServiceUrl && process.env.AI_AUTOSTART !== "false" && existsSync(join(DEPS_DIR, "uvicorn"));
@@ -43,26 +70,39 @@ export function startAiAssistant(): void {
   env.aiServiceUrl = `http://127.0.0.1:${port}`;
   env.aiServiceToken = token;
 
-  const childEnv: NodeJS.ProcessEnv = {};
-  for (const key of PASS_THROUGH) if (process.env[key]) childEnv[key] = process.env[key];
-  Object.assign(childEnv, {
-    PYTHONPATH: DEPS_DIR,
-    PYTHONUNBUFFERED: "1",
-    PYTHONDONTWRITEBYTECODE: "1",
-    AI_SERVICE_TOKEN: token,
-  });
+  // Built at every launch, so a restart picks up a key saved in the admin console.
+  const childEnv = (): NodeJS.ProcessEnv => {
+    const out: NodeJS.ProcessEnv = {};
+    for (const key of PASS_THROUGH) if (process.env[key]) out[key] = process.env[key];
+    if (keyOverride) {
+      out.AI_PROVIDER = keyOverride.provider;
+      out[keyOverride.envVar] = keyOverride.key;
+    }
+    return Object.assign(out, {
+      PYTHONPATH: DEPS_DIR,
+      PYTHONUNBUFFERED: "1",
+      PYTHONDONTWRITEBYTECODE: "1",
+      AI_SERVICE_TOKEN: token,
+    });
+  };
 
   const python = process.env.AI_PYTHON || "python3";
   const launch = () => {
     child = spawn(python, ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", String(port), "--no-access-log"], {
       cwd: AI_DIR,
-      env: childEnv,
+      env: childEnv(),
       stdio: ["ignore", "inherit", "inherit"],
     });
     child.on("error", (err) => console.error("AI assistant could not start:", err.message));
     child.on("exit", (code, signal) => {
       child = null;
       if (stopping) return;
+      if (restarting) {
+        // Stopped on purpose to use a new key: start again straight away.
+        restarting = false;
+        launch();
+        return;
+      }
       const now = Date.now();
       while (restarts.length && now - restarts[0] > 10 * 60_000) restarts.shift();
       if (restarts.length >= 5) {
@@ -74,6 +114,7 @@ export function startAiAssistant(): void {
       setTimeout(launch, 3000 * restarts.length).unref();
     });
   };
+  launchChild = launch;
   launch();
   console.log(`AI assistant starting on ${env.aiServiceUrl}`);
 

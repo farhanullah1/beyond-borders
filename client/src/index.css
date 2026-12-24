@@ -97,8 +97,8 @@ body {
   .bb-globe-glow {
     background: radial-gradient(closest-side, rgba(51, 102, 230, 0.16), rgba(51, 102, 230, 0.05) 60%, transparent 100%);
   }
-  html.dark .bb-globe-glow {
-    background: radial-gradient(closest-side, rgba(95, 136, 240, 0.22), rgba(95, 136, 240, 0.06) 60%, transparent 100%);
+  html.dark .bb-globe-glow, .bb-globe-glow.on-dark {
+    background: radial-gradient(closest-side, rgba(95, 136, 240, 0.3), rgba(95, 136, 240, 0.08) 60%, transparent 100%);
   }
 
   /* The globe: pale sea, quiet land, destinations in scholar blue that turn gold when chosen. */
@@ -130,24 +130,46 @@ body {
   html.dark .bb-shape { filter: brightness(1.2); }
   html.dark .bb-shape.is-deep { filter: brightness(2.6) saturate(0.85); }
 
-  /* Page headers: a soft wash in the page's colour, with globe lines drawn in the corner. */
+  /* Section colours. Like a university's faculties, each part of the site has its own colour:
+     Explore navy, Funding gold, Guides teal, Visa coral, Community and the assistant blue,
+     Universities sky. Page headers, section headers, tiles and buttons all use it. */
+  .bb-tone, .bb-page-hero, .bb-band, .bb-tile {
+    --tone-bg: #0f2547;
+    --tone-ink: #ffffff;
+    --tone-soft: rgba(255, 255, 255, 0.84);
+    --tone-line: rgba(255, 255, 255, 0.2);
+    --tone-btn: #ffffff;
+    --tone-btn-ink: #0f2547;
+  }
+  [data-tone="gold"] { --tone-bg: #e3a12f; --tone-ink: #0f2547; --tone-soft: rgba(15, 37, 71, 0.86); --tone-line: rgba(15, 37, 71, 0.18); --tone-btn: #0f2547; --tone-btn-ink: #ffffff; }
+  [data-tone="red"], [data-tone="coral"] { --tone-bg: #cf3a2c; --tone-btn-ink: #ad2d21; }
+  [data-tone="green"], [data-tone="teal"] { --tone-bg: #147a5c; --tone-btn-ink: #135443; }
+  [data-tone="blue"] { --tone-bg: #1e4fd1; --tone-btn-ink: #1a40ac; }
+  [data-tone="sky"] { --tone-bg: #1764d0; --tone-btn-ink: #1951a8; }
+  [data-tone="navy"] { --tone-bg: #0f2547; }
+  /* On the dark theme the page itself is navy, so navy bands step up a shade to stay visible. */
+  html.dark [data-tone="navy"] { --tone-bg: #17335f; }
+
+  /* Page headers: a solid band in the section's colour, with globe lines in the corner. */
   .bb-page-hero {
     position: relative;
     overflow: hidden;
-    border-radius: 1.25rem;
-    padding: 1.6rem 1.25rem;
-    border: 1px solid var(--bb-line);
-    background: linear-gradient(120deg, #ffffff 30%, var(--tone-wash) 100%);
+    border-radius: 1.5rem;
+    padding: 1.75rem 1.35rem;
+    background: var(--tone-bg);
+    color: var(--tone-ink);
+    box-shadow: inset 0 -5px 0 rgba(10, 26, 51, 0.14);
   }
   .bb-page-hero::after {
     content: "";
     position: absolute;
-    right: -110px;
-    top: -110px;
-    width: 240px;
-    height: 240px;
-    background: var(--tone-globe) no-repeat center / contain;
-    opacity: 0.3;
+    right: -90px;
+    top: -90px;
+    width: 230px;
+    height: 230px;
+    background: var(--tone-line);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E") no-repeat center / contain;
     pointer-events: none;
   }
   .bb-page-hero > * { position: relative; z-index: 1; }
@@ -157,23 +179,129 @@ body {
     line-height: 1.06;
     max-width: 85%;
   }
-  .bb-page-hero p { font-size: 15px; }
+  html .bb-page-hero.bb-page-hero :is(h1, h2, strong) { color: var(--tone-ink) !important; }
+  html .bb-page-hero.bb-page-hero :is(p, li) { color: var(--tone-soft) !important; font-size: 15px; }
+  html .bb-page-hero.bb-page-hero a:not(.bb-hero-btn) { color: var(--tone-ink) !important; text-decoration: underline; text-underline-offset: 3px; }
+  .bb-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: var(--tone-btn) !important;
+    color: var(--tone-btn-ink) !important;
+    box-shadow: inset 0 -3px 0 rgba(10, 26, 51, 0.16);
+    transition: transform 0.15s ease;
+  }
+  .bb-hero-btn:hover { transform: translateY(-1px); }
+  .bb-hero-btn:disabled { opacity: 0.6; transform: none; }
   @media (min-width: 768px) {
-    .bb-page-hero { padding: 2.1rem 2.25rem; }
-    .bb-page-hero::after { right: -50px; top: -110px; width: 360px; height: 360px; opacity: 0.6; }
+    .bb-page-hero { padding: 2.2rem 2.4rem; }
+    .bb-page-hero::after { right: -40px; top: -100px; width: 340px; height: 340px; }
     .bb-page-hero h1 { max-width: none; }
-    .bb-page-hero p { font-size: 16px; }
+    html .bb-page-hero.bb-page-hero p { font-size: 16px; }
   }
-  .bb-page-hero { --tone-wash: #e9effc; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%231E4FD1' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
-  .bb-page-hero[data-tone="gold"] { --tone-wash: #fcf1dc; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23E3A12F' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
-  .bb-page-hero[data-tone="red"] { --tone-wash: #fbe6e3; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23DF5443' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
-  .bb-page-hero[data-tone="blue"] { --tone-wash: #e7eefc; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%231E4FD1' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
-  .bb-page-hero[data-tone="sky"] { --tone-wash: #e2f1fe; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%231D7BEB' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
-  .bb-page-hero[data-tone="green"] { --tone-wash: #e0f4ec; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23178064' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
-  html.dark .bb-page-hero {
-    background: linear-gradient(120deg, #0f2139 30%, color-mix(in srgb, var(--tone-wash) 12%, #0f2139) 100%);
+
+  /* Section headers: the title sits on a band of colour, the content below on white. */
+  .bb-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.8rem 1.1rem;
+    border-radius: 1rem;
+    background: var(--tone-bg);
+    color: var(--tone-ink);
   }
-  html.dark .bb-page-hero::after { opacity: 0.28; }
+  html .bb-band.bb-band :is(h2, h3) { color: var(--tone-ink) !important; margin: 0; font-size: 1.2rem; line-height: 1.2; }
+  .bb-band .bb-band-count { color: var(--tone-soft); font-family: "Figtree Variable", sans-serif; font-size: 0.95rem; font-weight: 500; }
+  .bb-band .bb-band-link {
+    flex-shrink: 0;
+    border-radius: 9999px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--tone-ink);
+    background: color-mix(in srgb, var(--tone-ink) 14%, transparent);
+    transition: background-color 0.15s ease;
+  }
+  .bb-band .bb-band-link:hover { background: color-mix(in srgb, var(--tone-ink) 24%, transparent); }
+  .bb-panel { overflow: hidden; border-radius: 1.15rem; border: 1px solid var(--bb-line); background: #ffffff; }
+  .bb-panel > .bb-band { border-radius: 0; }
+  html.dark .bb-panel { background: #102238; }
+
+  /* Shortcut tiles: one solid colour each, matching the section they open. */
+  .bb-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    min-height: 118px;
+    padding: 1rem;
+    border-radius: 1.15rem;
+    overflow: hidden;
+    background: var(--tone-bg);
+    color: var(--tone-ink);
+    box-shadow: inset 0 -4px 0 rgba(10, 26, 51, 0.2);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .bb-tile:hover { transform: translateY(-2px); box-shadow: inset 0 -4px 0 rgba(10, 26, 51, 0.2), 0 16px 30px -18px var(--tone-bg); }
+  .bb-tile:active { transform: translateY(0); }
+  .bb-tile-icon {
+    display: flex;
+    height: 2.6rem;
+    width: 2.6rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.85rem;
+    background: color-mix(in srgb, var(--tone-ink) 16%, transparent);
+  }
+  .bb-tile-title { display: block; font-size: 1rem; font-weight: 700; line-height: 1.25; color: var(--tone-ink); }
+  .bb-tile-hint { display: block; margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.35; color: var(--tone-soft); }
+  .bb-tile::after {
+    content: "";
+    position: absolute;
+    right: -34px;
+    bottom: -34px;
+    width: 110px;
+    height: 110px;
+    background: var(--tone-line);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E") no-repeat center / contain;
+    pointer-events: none;
+  }
+
+  /* Buttons press like buttons: a darker lower edge that flattens when clicked. */
+  .rounded-full.bg-indigo-600, .rounded-full.bg-avion-600, .bb-btn {
+    box-shadow: inset 0 -3px 0 rgba(10, 26, 51, 0.28);
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .rounded-full.bg-indigo-600:hover, .rounded-full.bg-avion-600:hover, .bb-btn:hover { transform: translateY(-1px); }
+  .rounded-full.bg-indigo-600:active, .rounded-full.bg-avion-600:active, .bb-btn:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 rgba(10, 26, 51, 0.28); }
+  .rounded-full.bg-indigo-600:disabled, .rounded-full.bg-avion-600:disabled { transform: none; }
+  .bb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .bb-btn-gold { background: #e3a12f; color: #0f2547; }
+  .bb-btn-gold:hover { background: #edb043; }
+  .bb-btn-white { background: #ffffff; color: #0f2547; box-shadow: inset 0 -3px 0 rgba(10, 26, 51, 0.14); }
+  .bb-btn-white:hover { background: #f5f7fa; }
+  .bb-btn-glass { background: rgba(255, 255, 255, 0.12); color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+  .bb-btn-glass:hover { background: rgba(255, 255, 255, 0.2); }
 }
 
 @keyframes bb-shimmer {

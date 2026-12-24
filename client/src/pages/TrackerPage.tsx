@@ -143,25 +143,26 @@ export function TrackerPage() {
   if (loading) return <p className="py-10 text-center text-slate-500" aria-live="polite">Loading your applications…</p>;
 
   const statuses = options?.statuses ?? [];
-  const stat = (label: string, value: number, tone = "text-slate-900") => (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <p className={`text-2xl font-extrabold ${tone}`}>{value}</p>
-      <p className="mt-0.5 text-xs font-medium text-slate-500">{label}</p>
+  // Summary tiles in the section colours: blue, teal, sky, and coral for deadlines.
+  const stat = (label: string, value: number, tone: string) => (
+    <div className="bb-tile !min-h-[104px] !justify-end" data-tone={tone}>
+      <p className="font-display text-[2rem] font-semibold leading-none tabular-nums">{value}</p>
+      <p className="bb-tile-hint !text-sm">{label}</p>
     </div>
   );
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-tone="blue">
+      <header className="bb-page-hero flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-tone="green">
         <div>
-          <h1 className="text-slate-900">My applications</h1>
-          <p className="mt-1 text-sm text-slate-600">Every application, deadline and document in one place.</p>
+          <h1>My applications</h1>
+          <p className="mt-1 text-sm">Every application, deadline and document in one place.</p>
         </div>
         <button
           type="button"
           onClick={() => setEditing("new")}
           disabled={!options}
-          className="min-h-[48px] rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="bb-hero-btn"
         >
           + Add application
         </button>
@@ -176,10 +177,10 @@ export function TrackerPage() {
 
       {metrics && (
         <section className="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Summary">
-          {stat("Applications", metrics.total)}
-          {stat("In preparation", metrics.in_progress)}
-          {stat("Sent", metrics.submitted, "text-sky-700")}
-          {stat("Due within 7 days", metrics.urgent_deadlines, metrics.urgent_deadlines ? "text-red-600" : "text-slate-900")}
+          {stat("Applications", metrics.total, "blue")}
+          {stat("In preparation", metrics.in_progress, "green")}
+          {stat("Sent", metrics.submitted, "sky")}
+          {stat("Due within 7 days", metrics.urgent_deadlines, metrics.urgent_deadlines ? "red" : "navy")}
         </section>
       )}
       {metrics && metrics.missed_deadlines > 0 && (

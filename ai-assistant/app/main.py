@@ -20,6 +20,8 @@ from .config import Settings, get_settings
 import re
 
 from .autopilot import add_research_routes
+from .direct import Direct, direct_answer
+from .knowledge import Knowledge, KnowledgeCache
 from .llm import Assistant, make_assistant
 from .prompts import chat_messages, draft_messages, records_only_answer
 from .retrieval import Doc, detect_intents, focus_docs, retrieve
@@ -146,6 +148,7 @@ def create_app(
     settings: Settings | None = None,
     llm: LLM | None = None,
     retriever: Callable[[str], list[Doc]] | None = None,
+    knowledge: Callable[[], Knowledge] | None = None,
 ) -> FastAPI:
     settings = settings or get_settings()
     if llm is None:
@@ -153,6 +156,9 @@ def create_app(
     if retriever is None:
         connect = make_connect(settings)
         retriever = lambda q: retrieve(q, connect, settings.max_context_docs)  # noqa: E731
+    if knowledge is None:
+        # Whole tables for direct answers; without a database there is nothing to read.
+        knowledge = KnowledgeCache(make_connect(settings)) if settings.database_url else Knowledge
 
     app = FastAPI(title="Beyond Borders AI", docs_url=None, redoc_url=None)
 
@@ -161,11 +167,14 @@ def create_app(
         if not settings.service_token or not hmac.compare_digest(x_service_token, settings.service_token):
             raise HTTPException(status_code=401, detail="Unauthorized")
 
+    import threading
+
     if isinstance(llm, Assistant):
         # Find a working model in the background, so the first question isn't slowed down.
-        import threading
-
         threading.Thread(target=llm.resolve_model, daemon=True).start()
+    if isinstance(knowledge, KnowledgeCache):
+        # Read the records for direct answers now rather than on the first question.
+        threading.Thread(target=knowledge, daemon=True).start()
 
     @app.get("/health")
     def health() -> dict:
@@ -174,6 +183,26 @@ def create_app(
 
     @app.post("/chat", response_model=ChatReply, dependencies=[Depends(require_token)])
     def chat(req: ChatRequest) -> ChatReply:
+        matches = [m.model_dump() for m in req.matches]
+        history = [t.model_dump() for t in req.history]
+        try:
+            kb = knowledge()
+        except Exception:  # noqa: BLE001
+            log.exception("could not read records for direct answers")
+            kb = Knowledge()
+        try:
+            direct = direct_answer(req.message, kb, history, req.profile_facts, matches, req.today)
+        except Exception:  # noqa: BLE001 - never let one odd question break the chat
+            log.exception("direct answer failed")
+            direct = Direct(text="", answered=False)
+        has_kb = bool(kb.countries or kb.scholarships)
+
+        def direct_reply() -> ChatReply:
+            return ChatReply(answer=direct.text, used_ai=False,
+                             sources=[Source(**s) for s in direct.sources])
+
+        if llm is None and direct.answered:
+            return direct_reply()
         try:
             docs = retriever(req.message)
         except Exception:  # database down: answer without records rather than fail
@@ -190,26 +219,30 @@ def create_app(
                 out.append(Source(title=d.title, link=d.link, source_url=d.source_url, verified=d.verified))
             return out
 
-        matches = [m.model_dump() for m in req.matches]
-        for_me = wants_matches(req.message)
+        # With the records loaded, the topic decides whether the answer is about the student's matches
+        # (so "When does Türkiye Scholarships open?" isn't answered with the match list).
+        for_me = direct.for_me if has_kb else wants_matches(req.message)
 
         def match_sources(chosen: list[dict]) -> list[Source]:
             return [Source(title=m["name"], link=m["link"], source_url=None, verified=m["verified"]) for m in chosen]
 
         def records_reply() -> ChatReply:
+            if direct.answered:
+                return direct_reply()
             focused = focus_docs(docs, req.message)
             shown = matches[:5] if for_me else []
             picked = match_sources(shown)
             links = {s.link for s in picked}
-            return ChatReply(answer=records_only_answer(focused, req.message, shown),
+            return ChatReply(answer=records_only_answer(focused, req.message, shown, closest=has_kb),
                              sources=picked + [s for s in sources_for(focused) if s.link not in links], used_ai=False)
 
         if llm is None:
             return records_reply()
         web_uses = settings.web_search_max if req.web else 0
         web_on = isinstance(llm, Assistant) and web_uses > 0 and llm.supports_web()
-        messages = chat_messages(req.message, [t.model_dump() for t in req.history], req.profile_facts, docs,
-                                 matches=matches, today=req.today, web=web_on)
+        messages = chat_messages(req.message, history, req.profile_facts, docs,
+                                 matches=matches, today=req.today, web=web_on,
+                                 facts=direct.text if direct.answered else None)
         widget = None
         try:
             if isinstance(llm, Assistant):
@@ -226,8 +259,11 @@ def create_app(
         if for_me and not named:
             named = matches[:3]
         picked = match_sources(named[:5])
+        for s in direct.sources if direct.answered else []:  # the records the worked-out facts came from
+            if all(p.link != s["link"] for p in picked):
+                picked.append(Source(**s))
         links = {s.link for s in picked}
-        return ChatReply(answer=answer, sources=picked + [s for s in sources_for(docs) if s.link not in links], used_ai=True,
+        return ChatReply(answer=answer, sources=(picked + [s for s in sources_for(docs) if s.link not in links])[:8], used_ai=True,
                          web_sources=[WebSource(title=c["title"], url=c["url"]) for c in cites[:6]], used_web=bool(cites),
                          search_widget=widget[:20000] if widget and cites else None)
 

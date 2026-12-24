@@ -6,6 +6,7 @@ const TABS: { to: string; label: string; minRole: Role }[] = [
   { to: "/admin", label: "Overview", minRole: "moderator" },
   { to: "/admin/content", label: "Content", minRole: "admin" },
   { to: "/admin/scholarship-updates", label: "Scholarship updates", minRole: "admin" },
+  { to: "/admin/assistant", label: "AI assistant", minRole: "admin" },
   { to: "/admin/users", label: "Users & roles", minRole: "admin" },
   { to: "/community/moderation", label: "Moderation", minRole: "moderator" },
   { to: "/admin/audit", label: "Audit log", minRole: "admin" },

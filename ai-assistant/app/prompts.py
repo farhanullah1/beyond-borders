@@ -6,7 +6,7 @@ from .retrieval import Doc
 CHAT_SYSTEM = """You are the Beyond Borders study-abroad assistant. You help students, many from Pakistan, plan study abroad: choosing a country and university, scholarships, applications, visas and life after arrival.
 
 Where your facts come from, in this order:
-1. PLATFORM RECORDS and the student's SCHOLARSHIP MATCHES (provided below) come from Beyond Borders' own database. Use them first and say so ("on Beyond Borders", "in your matches").
+1. FACTS WORKED OUT FOR THIS QUESTION, PLATFORM RECORDS and the student's SCHOLARSHIP MATCHES (provided below) come from Beyond Borders' own database. Use them first and say so ("on Beyond Borders", "in your matches"). The worked-out facts already answer the question from exact fields (for example the cheapest countries, or a scholarship's dates): build on them and keep their figures.
 2. Web search, when it is available to you: use it to check things the records don't cover or that change often (current deadlines, fees, new rounds). Prefer official sites (governments, embassies, universities, the scholarship's own page) and say which site a fact comes from (for example "the DAAD website"). If the web and the records disagree, say so and give both.
 3. Your own general knowledge: fine for explanations, comparisons and advice, but never for exact amounts, dates or rules. If you mention such a figure without a record or web source, say it must be checked on the official site.
 
@@ -83,11 +83,13 @@ def format_matches(matches: list[dict]) -> str:
 
 
 def chat_messages(question: str, history: list[dict], profile_facts: list[str], docs: list[Doc],
-                  matches: list[dict] | None = None, today: str | None = None, web: bool = False) -> list[dict]:
+                  matches: list[dict] | None = None, today: str | None = None, web: bool = False,
+                  facts: str | None = None) -> list[dict]:
     profile = "\n".join(f"- {f}" for f in profile_facts) if profile_facts else "- (not provided)"
     tools = ("Web search: available. Use it for current deadlines, new rounds, fees or anything the records don't cover."
              if web else "Web search: not available, so rely on the records and say what the student should check.")
-    context = (f"TODAY: {_date(today) or 'unknown'}. {tools}\n\n{format_records(docs)}\n\n"
+    worked = f"FACTS WORKED OUT FOR THIS QUESTION (from Beyond Borders' records):\n{facts[:3500]}\n\n" if facts else ""
+    context = (f"TODAY: {_date(today) or 'unknown'}. {tools}\n\n{worked}{format_records(docs)}\n\n"
                f"STUDENT'S SCHOLARSHIP MATCHES (Beyond Borders matcher, open now or opening soon, best first):\n"
                f"{format_matches(matches or [])}\n\nSTUDENT PROFILE:\n{profile}")
     messages: list[dict] = [{"role": "system", "content": CHAT_SYSTEM}, {"role": "system", "content": context}]
@@ -115,13 +117,17 @@ def draft_messages(req: dict) -> list[dict]:
 KIND_LABEL = {"country": "Country", "scholarship": "Scholarship", "visa": "Visa", "guide_step": "Guide", "university": "University"}
 
 
-def records_only_answer(docs: list[Doc], question: str = "", matches: list[dict] | None = None) -> str:
-    """Used when no AI model is switched on: the student's matches (for scholarship questions)
-    and the matching records, laid out clearly."""
+def records_only_answer(docs: list[Doc], question: str = "", matches: list[dict] | None = None, closest: bool = False) -> str:
+    """Used when no AI model is switched on and the direct answers found nothing: the student's
+    matches (for scholarship questions) and the records closest to the question, laid out clearly.
+    `closest` says the question itself wasn't answered, so the records are offered as related."""
     matches = matches or []
     if not docs and not matches:
-        return ("I couldn't find anything on this in Beyond Borders yet. Try asking about a specific country, "
-                "scholarship or visa, for example \"blocked account Germany\" or \"scholarships in Türkiye\".")
+        return ("I couldn't find anything on this in Beyond Borders yet. I can answer questions about costs, scholarships, "
+                "visas, work rights, intakes and universities, for example:\n"
+                "- How much money do I need for a German student visa?\n"
+                "- Which fully funded scholarships are open now?\n"
+                "- Can I work part-time while studying in Canada?")
     lines: list[str] = []
     unverified = False
     if matches:
@@ -135,6 +141,8 @@ def records_only_answer(docs: list[Doc], question: str = "", matches: list[dict]
         if docs:
             lines.append("")
             lines.append("Related records:")
+    elif closest:
+        lines.append("I don't have a direct answer to that in Beyond Borders' records. This is the closest information I found:")
     else:
         lines.append("Here's what Beyond Borders has on this:")
     for d in docs[: (3 if matches else 5)]:

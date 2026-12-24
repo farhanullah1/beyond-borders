@@ -65,7 +65,7 @@ beyond_borders_v2/
 | `MODERATOR_EMAILS` | Optional, older way to name moderators. Prefer giving the Moderator role in the admin console |
 | `SEED_DEMO_DATA` | `true` adds fictional demo professors and sample applications (never in production) |
 | `AI_SERVICE_URL` / `AI_SERVICE_TOKEN` | Where the Python AI service runs, and its shared password (leave both empty on Render: the server starts the assistant itself) |
-| `GEMINI_API_KEY` (free), `ANTHROPIC_API_KEY` or `XAI_API_KEY` | Optional, recommended. The AI writes the assistant's answers, checks the web, and runs the automatic scholarship updates |
+| `GEMINI_API_KEY` (free), `ANTHROPIC_API_KEY` or `XAI_API_KEY` | Optional, recommended. The AI writes the assistant's answers, checks the web, and runs the automatic scholarship updates. An admin can also paste a key in Admin -> AI assistant instead |
 | `GROQ_API_KEY` or `OPENAI_API_KEY` | Optional. The AI writes answers and reads official pages for the updates, without web search. Without any key the assistant answers straight from the platform's records |
 
 Never commit `.env` files. `.gitignore` already excludes them.
@@ -118,8 +118,16 @@ each student's scholarship matches, with links to the pages it used.
 
 - **On Render** the build installs its packages and the server starts it on a private port, so
   nothing extra is needed. Admin -> Overview shows whether it is running.
-- **Without an AI key** it still answers: the student's matching scholarships first (for
-  scholarship questions), then the matching records, laid out clearly.
+- **Without an AI key** it still answers each question directly from the records
+  (`ai-assistant/app/direct.py`): money for the visa, work rights, life after graduating, English
+  tests, visa times and documents, intakes, costs, the cheapest countries, comparisons, named
+  scholarships and their dates, lists of open scholarships, universities and application steps.
+  Follow-ups such as "and Canada?" keep the topic. Questions outside the records get the closest
+  records instead. With a key, the same worked-out facts are given to the AI.
+- **Connecting a key from the website:** Admin -> AI assistant. Paste a key (a free Gemini key
+  from aistudio.google.com/apikey is enough); it is checked with the provider, stored encrypted
+  with a key derived from `SECRET_KEY`, never shown again (only its last four characters), and the
+  assistant restarts with it in a few seconds. A key saved there wins over one set on Render.
 - **With an AI key** the AI writes the answers from the student's matches and the records. Three
   kinds of key also check the web for anything newer (deadlines, new rounds, fees) and list
   every web page they used under the answer:

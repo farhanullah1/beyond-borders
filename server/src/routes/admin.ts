@@ -1,5 +1,15 @@
 import { Router, type Request, type Response } from "express";
-import { aiHealth } from "../services/aiProcess.js";
+import { aiHealth, aiManagedHere, restartAiAssistant, setAiKeyOverride } from "../services/aiProcess.js";
+import {
+  aiKeySchema,
+  environmentAiKey,
+  envVarFor,
+  providerList,
+  removeAiKey,
+  saveAiKey,
+  savedAiKeyInfo,
+  testAiKey,
+} from "../services/aiKeys.js";
 import {
   getUpdateSettings,
   isRunning,
@@ -211,6 +221,64 @@ adminRouter.post("/admin/scholarship-updates/:id/publish", requireRole("admin"),
     details: { is_published: true },
   });
   res.json({ id: row.id, published: true });
+});
+
+// ------------------------------------------------------------------ AI assistant key
+
+// Saving a key calls the AI service to check it, so key changes are limited per admin.
+const keyLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => `staff:${req.staff?.id ?? "unknown"}`,
+  message: { error: "Too many key changes. Please try again in a few minutes." },
+});
+
+adminRouter.get("/admin/assistant", requireRole("admin"), async (_req: Request, res: Response) => {
+  const [health, saved] = await Promise.all([aiHealth(), savedAiKeyInfo()]);
+  res.json({ health, saved, environment: environmentAiKey(), managed: aiManagedHere(), providers: providerList() });
+});
+
+adminRouter.put("/admin/assistant/key", requireRole("admin"), keyLimiter, async (req: Request, res: Response) => {
+  const parsed = aiKeySchema.safeParse(req.body ?? {});
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.errors[0]?.message ?? "Please check the key." });
+    return;
+  }
+  const { provider, api_key } = parsed.data;
+  const test = await testAiKey(provider, api_key);
+  if (!test.ok) {
+    res.status(400).json({ error: test.message, test });
+    return;
+  }
+  const saved = await saveAiKey(provider, api_key, req.staff!.email);
+  setAiKeyOverride({ provider, envVar: envVarFor(provider), key: api_key });
+  const restarted = restartAiAssistant();
+  await audit(req, {
+    action: "content.updated",
+    actorId: req.staff!.id,
+    actorEmail: req.staff!.email,
+    targetType: "settings",
+    targetId: "ai_key",
+    details: { provider, ending: saved.last4, check: test.result },
+  });
+  res.json({ saved, test, restarted });
+});
+
+adminRouter.delete("/admin/assistant/key", requireRole("admin"), keyLimiter, async (req: Request, res: Response) => {
+  await removeAiKey();
+  setAiKeyOverride(null);
+  const restarted = restartAiAssistant();
+  await audit(req, {
+    action: "content.updated",
+    actorId: req.staff!.id,
+    actorEmail: req.staff!.email,
+    targetType: "settings",
+    targetId: "ai_key",
+    details: { removed: true },
+  });
+  res.json({ removed: true, restarted, environment: environmentAiKey() });
 });
 
 // ------------------------------------------------------------------ users

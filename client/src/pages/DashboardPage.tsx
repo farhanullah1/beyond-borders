@@ -65,36 +65,40 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
     <Stagger className="space-y-6">
       {/* Hero: only the dashboard label, no greeting or email (feedback spec). */}
       <StaggerItem>
-        <section className="flex flex-wrap items-end justify-between gap-4 pt-2">
+        <section className="bb-page-hero flex flex-wrap items-end justify-between gap-4" data-tone="navy">
           <div>
-            <h1 className="text-[2.4rem] font-semibold leading-[1.05] text-slate-900 md:text-[3rem]">Student dashboard</h1>
-            <p className="mt-2 text-[16px] text-slate-600">Your plan, your deadlines and the scholarships that fit you.</p>
+            <h1>Student dashboard</h1>
+            <p className="mt-2">Your plan, your deadlines and the scholarships that fit you.</p>
           </div>
-          <Link to="/explore" className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-avion-400">
-            <Icon name="compass" className="h-4 w-4 text-avion-600" /> Explore destinations
+          <Link to="/explore" className="bb-hero-btn">
+            <Icon name="compass" className="h-4 w-4" /> Explore destinations
           </Link>
         </section>
       </StaggerItem>
 
       <StaggerItem>
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 md:p-7" aria-labelledby="h-plan">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="h-plan" className="text-xl font-semibold text-slate-900">Your plan</h2>
-            <p className="text-sm text-slate-500">Step {stage + 1} of {STEPS.length}: {STEPS[stage].label}</p>
+        <section className="bb-panel" aria-labelledby="h-plan">
+          <div className="bb-band" data-tone="blue">
+            <h2 id="h-plan">Your plan</h2>
+            <span className="bb-band-link">Step {stage + 1} of {STEPS.length}: {STEPS[stage].label}</span>
           </div>
-          <PlanSteps stage={stage} />
-          <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5 md:grid-cols-4">
-            {stats.map((s, i) => (
-              <Link key={s.label} to={s.to} className="group rounded-xl p-3 transition-colors hover:bg-slate-50">
-                <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${STAT_TONES[i]}`}>
-                  <Icon name={s.icon} className="h-[18px] w-[18px]" />
-                </span>
-                <span className="mt-3 block font-display text-[2.2rem] font-semibold leading-none tabular-nums text-slate-900">
-                  <CountUp to={s.value} />
-                </span>
-                <span className="mt-1 block text-sm text-slate-600">{s.label}</span>
-              </Link>
-            ))}
+          <div className="p-5 md:p-7">
+            <PlanSteps stage={stage} />
+            <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+              {stats.map((s, i) => (
+                <Link key={s.label} to={s.to} className="bb-tile" data-tone={STAT_TONES[i]}>
+                  <span className="bb-tile-icon">
+                    <Icon name={s.icon} className="h-5 w-5" />
+                  </span>
+                  <span>
+                    <span className="block font-display text-[2.3rem] font-semibold leading-none tabular-nums">
+                      <CountUp to={s.value} />
+                    </span>
+                    <span className="bb-tile-hint !text-sm">{s.label}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       </StaggerItem>
@@ -118,11 +122,12 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
       <div className="grid gap-6 lg:grid-cols-5">
         {/* Upcoming deadlines */}
         <StaggerItem className="lg:col-span-3">
-          <section className="bb-card h-full p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-slate-900">Upcoming deadlines</h2>
-              <Link to="/tracker" className="text-sm font-semibold text-indigo-700 hover:underline">Open tracker</Link>
+          <section className="bb-panel h-full">
+            <div className="bb-band" data-tone="red">
+              <h2>Upcoming deadlines</h2>
+              <Link to="/tracker" className="bb-band-link">Open tracker</Link>
             </div>
+            <div className="px-6 pb-6 pt-1">
             {apps === null || saved === null ? (
               <div className="mt-4 space-y-3">
                 <CardSkeleton lines={1} />
@@ -146,16 +151,18 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
                 ))}
               </ol>
             )}
+            </div>
           </section>
         </StaggerItem>
 
         {/* Best matches */}
         <StaggerItem className="lg:col-span-2">
-          <section className="bb-card h-full p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-slate-900">Scholarships that fit you</h2>
-              <Link to="/scholarships?view=matches" className="text-sm font-semibold text-indigo-700 hover:underline">See all</Link>
+          <section className="bb-panel h-full">
+            <div className="bb-band" data-tone="gold">
+              <h2>Scholarships that fit you</h2>
+              <Link to="/scholarships?view=matches" className="bb-band-link">See all</Link>
             </div>
+            <div className="px-6 pb-6 pt-1">
             {matches === null ? (
               <div className="mt-4 space-y-3">
                 <CardSkeleton lines={1} />
@@ -177,6 +184,7 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
                 ))}
               </ul>
             )}
+            </div>
           </section>
         </StaggerItem>
       </div>
@@ -185,17 +193,19 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
       <StaggerItem>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {[
-            { to: "/explore", icon: "compass" as IconName, title: "Explore", text: "17 destinations to compare", tone: "bg-indigo-50 text-indigo-700" },
-            { to: "/guides", icon: "book" as IconName, title: "Application guide", text: "Step by step", tone: "bg-sky-50 text-sky-800" },
-            { to: "/compare", icon: "scale" as IconName, title: "Compare", text: "Costs side by side", tone: "bg-emerald-50 text-emerald-800" },
-            { to: "/visa", icon: "shield" as IconName, title: "Visa", text: "Checklists and money", tone: "bg-red-50 text-red-700" },
+            { to: "/explore", icon: "compass" as IconName, title: "Explore", text: "Destinations to compare", tone: "navy" },
+            { to: "/guides", icon: "book" as IconName, title: "Application guide", text: "Step by step", tone: "green" },
+            { to: "/compare", icon: "scale" as IconName, title: "Compare", text: "Costs side by side", tone: "sky" },
+            { to: "/visa", icon: "shield" as IconName, title: "Visa", text: "Checklists and money", tone: "red" },
           ].map((q) => (
-            <Link key={q.to} to={q.to} className="bb-card bb-lift group p-4">
-              <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${q.tone}`}>
-                <Icon name={q.icon} />
+            <Link key={q.to} to={q.to} className="bb-tile" data-tone={q.tone}>
+              <span className="bb-tile-icon">
+                <Icon name={q.icon} className="h-5 w-5" />
               </span>
-              <p className="mt-3 font-semibold text-slate-900">{q.title}</p>
-              <p className="text-xs text-slate-500">{q.text}</p>
+              <span>
+                <span className="bb-tile-title">{q.title}</span>
+                <span className="bb-tile-hint">{q.text}</span>
+              </span>
             </Link>
           ))}
         </div>
@@ -216,7 +226,8 @@ function EmptyHint({ icon, text, to, cta }: { icon: IconName; text: string; to: 
   );
 }
 
-const STAT_TONES = ["bg-avion-50 text-avion-700", "bg-pine-50 text-pine-700", "bg-gold-50 text-gold-700", "bg-coral-50 text-coral-700"];
+// Applications, submitted, saved scholarships and deadlines: blue, teal, gold and coral.
+const STAT_TONES = ["blue", "green", "gold", "red"];
 
 const STEPS = [
   { label: "Profile", text: "Your grades and plans" },

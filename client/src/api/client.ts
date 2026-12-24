@@ -82,6 +82,32 @@ export interface AdminOverview {
   recent_activity: AuditEntry[];
 }
 
+export interface AiHealthInfo {
+  running: boolean;
+  ai_enabled: boolean;
+  provider: string | null;
+  model: string | null;
+  last_error: string | null;
+  web_search?: boolean;
+}
+
+export interface AdminAssistantInfo {
+  health: AiHealthInfo;
+  /** A key saved in the admin console (only its last four characters are ever sent). */
+  saved: { provider: string; label: string; last4: string; saved_at: string; saved_by: string | null } | null;
+  /** A key set in the hosting environment (Render). */
+  environment: { provider: string; label: string; last4: string } | null;
+  /** True when the server runs the assistant itself and can restart it with a new key. */
+  managed: boolean;
+  providers: { key: string; label: string; hint: string; free: boolean }[];
+}
+
+export interface AiKeyCheck {
+  ok: boolean;
+  result: "valid" | "rejected" | "limited" | "unknown";
+  message: string;
+}
+
 export interface UpdateRun {
   id: number;
   trigger: "schedule" | "admin";
@@ -711,6 +737,13 @@ export const api = {
       body: JSON.stringify(settings),
     }),
   adminRunUpdates: () => request<{ started: boolean }>("/api/admin/scholarship-updates/run", { method: "POST" }),
+  adminAssistant: () => request<AdminAssistantInfo>("/api/admin/assistant"),
+  adminSaveAiKey: (provider: string, api_key: string) =>
+    request<{ saved: NonNullable<AdminAssistantInfo["saved"]>; test: AiKeyCheck; restarted: boolean }>("/api/admin/assistant/key", {
+      method: "PUT",
+      body: JSON.stringify({ provider, api_key }),
+    }),
+  adminRemoveAiKey: () => request<{ removed: boolean; restarted: boolean }>("/api/admin/assistant/key", { method: "DELETE" }),
   adminPublishScholarship: (id: number) =>
     request<{ id: number; published: boolean }>(`/api/admin/scholarship-updates/${id}/publish`, { method: "POST" }),
   adminUsers: (p: { q?: string; role?: string; status?: string; page?: number }) =>

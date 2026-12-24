@@ -81,16 +81,16 @@ export function CommunityPage({ user }: { user: User | null }) {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-tone="green">
+      <header className="bb-page-hero flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-tone="blue">
         <div>
-          <h1 className="text-slate-900">Ask students who've been there</h1>
-          <p className="mt-1 max-w-2xl text-sm text-slate-600">
+          <h1>Ask students who've been there</h1>
+          <p className="mt-1 max-w-2xl text-sm">
             Questions, experiences and warnings from other students. Moderated to keep out scams and false promises.
           </p>
         </div>
         <Link
           to={user ? "/community/new" : "/login"}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="bb-hero-btn"
         >
           {user ? "+ Start a discussion" : "Log in to post"}
         </Link>

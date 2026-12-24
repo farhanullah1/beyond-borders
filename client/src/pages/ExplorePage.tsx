@@ -19,6 +19,16 @@ const TUITION_OPTIONS = [0, 5000, 10000, 20000, 40000];
 const LIVING_OPTIONS = [500, 800, 1000, 1500, 2000];
 const usd = (n: number | null) => (n == null ? "?" : `$${n.toLocaleString("en-US")}`);
 
+// Shortcuts in each section's colour (see "Section colours" in index.css).
+const SHORTCUTS: { to: string; title: string; hint: string; icon: "wallet" | "book" | "shield" | "chat" | "scale" | "building"; tone: string }[] = [
+  { to: "/scholarships", title: "Find scholarships", hint: "Open and upcoming", icon: "wallet", tone: "gold" },
+  { to: "/guides", title: "Application guide", hint: "Step by step", icon: "book", tone: "green" },
+  { to: "/visa", title: "Visa checklists", hint: "Money and documents", icon: "shield", tone: "red" },
+  { to: "/assistant", title: "Ask a question", hint: "Answers in seconds", icon: "chat", tone: "blue" },
+  { to: "/compare", title: "Compare countries", hint: "Costs side by side", icon: "scale", tone: "navy" },
+  { to: "/universities", title: "Universities", hint: "Official websites", icon: "building", tone: "sky" },
+];
+
 type Tab = "all" | "countries" | "universities" | "professors";
 const TABS: { key: Tab; label: string }[] = [
   { key: "all", label: "All" },
@@ -91,12 +101,12 @@ export function ExplorePage() {
 
   return (
     <div className="space-y-6">
-      <section className="relative grid items-center gap-6 pt-2 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:pt-6">
+      <section className="relative grid items-center gap-6 overflow-hidden rounded-[1.75rem] bg-ink-900 px-5 pb-6 pt-8 text-white shadow-[inset_0_-6px_0_rgba(10,26,51,0.35)] sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:px-11 lg:py-11 dark:bg-[#17335f]">
           <div className="relative z-10">
-            <h1 className="max-w-[15ch] text-[2.55rem] font-semibold leading-[1.02] text-slate-900 sm:text-[3.3rem] lg:text-[4.1rem]">
+            <h1 className="max-w-[15ch] text-[2.55rem] font-semibold leading-[1.02] text-white sm:text-[3.3rem] lg:text-[4rem]">
               Choose a country, find the funding, apply with confidence.
             </h1>
-            <p className="mt-5 max-w-[34rem] text-[16px] leading-relaxed text-slate-600 md:text-[18px]">
+            <p className="mt-5 max-w-[34rem] text-[16px] leading-relaxed text-white/80 md:text-[18px]">
               Compare {allCountries.length || "the"} destinations, see the scholarships you qualify for, and keep every deadline in one place. Made for students in Pakistan, with the official source behind every figure.
             </p>
             <div className="mt-6">
@@ -136,12 +146,12 @@ export function ExplorePage() {
             aria-controls="explore-filters"
             aria-label="Filters"
             className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-colors ${
-              filtersOpen || activeFilters.length ? "border-ink-900 bg-ink-900 text-white dark:border-avion-500 dark:bg-avion-600" : "border-slate-300 bg-white text-slate-700 hover:border-avion-400"
+              filtersOpen || activeFilters.length ? "border-gold-400 bg-gold-400 text-ink-950" : "border-white/25 bg-white/10 text-white hover:bg-white/20"
             }`}
           >
             <Icon name="filter" className="h-6 w-6" strokeWidth={2} />
             {activeFilters.length > 0 && !filtersOpen && (
-              <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-stamp-600 text-[11px] font-bold text-white ring-2 ring-white">{activeFilters.length}</span>
+              <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-stamp-600 text-[11px] font-bold text-white ring-2 ring-ink-900">{activeFilters.length}</span>
             )}
           </button>
         </form>
@@ -208,37 +218,51 @@ export function ExplorePage() {
         {activeFilters.length > 0 && !filtersOpen && (
           <div className="mt-2 flex flex-wrap gap-2">
             {activeFilters.map((f) => (
-              <span key={f} className="rounded-md border border-avion-200 bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-800">{f}</span>
+              <span key={f} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold text-white">{f}</span>
             ))}
           </div>
         )}
             </div>
-            <div className="mt-5 flex flex-wrap gap-2 text-sm">
-              <button type="button" onClick={() => set({ tab: "countries" })} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-ink-900 px-4 font-semibold text-white hover:bg-avion-700 dark:bg-avion-600">
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <Link to="/scholarships" className="bb-btn bb-btn-gold">
+                <Icon name="wallet" className="h-4 w-4" /> Find scholarships
+              </Link>
+              <button type="button" onClick={() => set({ tab: "countries" })} className="bb-btn bb-btn-white">
                 <Icon name="globe" className="h-4 w-4" /> {allCountries.length || ""} countries
               </button>
-              <Link to="/scholarships" className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 font-semibold text-slate-700 hover:border-gold-400">
-                <Icon name="wallet" className="h-4 w-4 text-gold-600" /> Scholarships
-              </Link>
-              <button type="button" onClick={() => set({ tab: "universities" })} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 font-semibold text-slate-700 hover:border-avion-400">
-                <Icon name="building" className="h-4 w-4 text-avion-600" /> Universities
+              <button type="button" onClick={() => set({ tab: "universities" })} className="bb-btn bb-btn-glass">
+                <Icon name="building" className="h-4 w-4" /> Universities
               </button>
             </div>
           </div>
 
           <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[500px]">
-            <div className="bb-globe-glow pointer-events-none absolute -inset-[12%] rounded-full" aria-hidden="true" />
-            <Suspense fallback={<div className="aspect-square w-full rounded-full bg-avion-50" />}>
-              <Globe countries={allCountries} size={500} className="relative mx-auto" />
+            <div className="bb-globe-glow on-dark pointer-events-none absolute -inset-[12%] rounded-full" aria-hidden="true" />
+            <Suspense fallback={<div className="aspect-square w-full rounded-full bg-white/10" />}>
+              <Globe countries={allCountries} size={500} onDark className="relative mx-auto" />
             </Suspense>
-            <p className="relative mt-2 text-center text-xs text-slate-500">Drag to turn the globe. Select a country to open its guide.</p>
+            <p className="relative mt-2 text-center text-xs text-white/65">Drag to turn the globe. Select a country to open its guide.</p>
           </div>
       </section>
+
+      <nav aria-label="Start here" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {SHORTCUTS.map((s) => (
+          <Link key={s.to} to={s.to} className="bb-tile" data-tone={s.tone}>
+            <span className="bb-tile-icon">
+              <Icon name={s.icon} className="h-5 w-5" />
+            </span>
+            <span>
+              <span className="bb-tile-title">{s.title}</span>
+              <span className="bb-tile-hint">{s.hint}</span>
+            </span>
+          </Link>
+        ))}
+      </nav>
 
       <ClosingSoon items={closing} />
 
       {/* Result type switcher */}
-      <div className="flex gap-1 overflow-x-auto border-b border-slate-200" role="tablist" aria-label="Show">
+      <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Show">
         {TABS.map((t) => (
           <button
             key={t.key}
@@ -246,11 +270,12 @@ export function ExplorePage() {
             role="tab"
             aria-selected={tab === t.key}
             onClick={() => set({ tab: t.key })}
-            className={`relative min-h-[44px] shrink-0 px-3 text-sm font-medium transition-colors ${tab === t.key ? "text-slate-900" : "text-slate-500 hover:text-slate-900"}`}
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
+              tab === t.key ? "bg-ink-900 text-white dark:bg-avion-600" : "border border-slate-300 bg-white text-slate-700 hover:border-avion-400"
+            }`}
           >
-            {tab === t.key && <motion.span layoutId="explore-tab" className="absolute inset-x-2 -bottom-px h-[3px] rounded-t bg-indigo-600" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
             {t.label}
-            {t.key !== "all" && <span className="ml-1.5 tabular-nums text-slate-400">{counts[t.key]}</span>}
+            {t.key !== "all" && <span className={`tabular-nums ${tab === t.key ? "text-white/70" : "text-slate-400"}`}>{counts[t.key]}</span>}
           </button>
         ))}
       </div>
@@ -283,7 +308,7 @@ export function ExplorePage() {
 
       {show("universities") && (
         <section aria-labelledby="h-unis">
-          <SectionTitle id="h-unis" title="Universities" count={unis?.length} to="/universities" />
+          <SectionTitle id="h-unis" title="Universities" count={unis?.length} to="/universities" tone="sky" />
           {unis === null ? (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map((i) => <CardSkeleton key={i} lines={1} />)}</div>
           ) : unis.length === 0 ? (
@@ -308,7 +333,7 @@ export function ExplorePage() {
 
       {show("professors") && (
         <section aria-labelledby="h-profs">
-          <SectionTitle id="h-profs" title="Professors" count={profs?.length} to="/professors" />
+          <SectionTitle id="h-profs" title="Professors" count={profs?.length} to="/professors" tone="green" />
           {profs === null ? (
             <div className="grid gap-3 sm:grid-cols-2">{[0, 1].map((i) => <CardSkeleton key={i} lines={2} />)}</div>
           ) : profs.length === 0 ? (
@@ -356,13 +381,14 @@ export function ExplorePage() {
   );
 }
 
-function SectionTitle({ id, title, count, to }: { id: string; title: string; count?: number; to?: string }) {
+/** A section header on a band of the section's colour. */
+function SectionTitle({ id, title, count, to, tone = "navy" }: { id: string; title: string; count?: number; to?: string; tone?: string }) {
   return (
-    <div className="mb-3 flex items-end justify-between">
-      <h2 id={id} className="text-2xl font-bold text-slate-900">
-        {title} {count != null && <span className="font-sans text-base font-medium tabular-nums text-slate-400">{count}</span>}
+    <div className="bb-band mb-4" data-tone={tone}>
+      <h2 id={id}>
+        {title} {count != null && <span className="bb-band-count tabular-nums">{count}</span>}
       </h2>
-      {to && <Link to={to} className="text-sm font-semibold text-indigo-700 hover:underline">See all {title.toLowerCase()}</Link>}
+      {to && <Link to={to} className="bb-band-link">See all</Link>}
     </div>
   );
 }
@@ -432,12 +458,12 @@ const monthOf = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(
 function ClosingSoon({ items }: { items: Scholarship[] | null }) {
   if (items && items.length === 0) return null;
   return (
-    <section aria-labelledby="h-closing" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-      <div className="flex items-end justify-between gap-3">
-        <h2 id="h-closing" className="text-lg font-semibold text-slate-900 sm:text-xl">Scholarships closing soon</h2>
-        <Link to="/scholarships" className="whitespace-nowrap text-sm font-semibold text-avion-700 hover:underline">All scholarships</Link>
+    <section aria-labelledby="h-closing" className="bb-panel">
+      <div className="bb-band" data-tone="gold">
+        <h2 id="h-closing">Scholarships closing soon</h2>
+        <Link to="/scholarships" className="bb-band-link">All scholarships</Link>
       </div>
-      <ol className="-mx-1 mt-3 flex snap-x gap-3 overflow-x-auto px-1 pb-1">
+      <ol className="flex snap-x gap-3 overflow-x-auto p-4 sm:p-5">
         {(items ?? Array.from({ length: 4 }, () => null)).map((s, i) => (
           <li key={s?.id ?? i} className="w-[15.5rem] shrink-0 snap-start">
             {s ? (

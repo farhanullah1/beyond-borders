@@ -220,9 +220,9 @@ export function DocumentsPage({ user }: { user: User | null }) {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero" data-tone="sky">
-        <h1 className="text-slate-900">Prepare your documents</h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
+      <header className="bb-page-hero" data-tone="green">
+        <h1>Prepare your documents</h1>
+        <p className="mt-2 max-w-2xl text-sm md:text-base">
           What each document needs, what to avoid, and help writing the ones you write yourself.
           {user ? ` ${readyCount} of ${docs.length} ready.` : " Log in to track your progress."}
         </p>

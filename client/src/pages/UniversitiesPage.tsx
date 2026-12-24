@@ -58,9 +58,9 @@ export function UniversitiesPage() {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero" data-tone="blue">
-        <h1 className="text-slate-900">Find universities</h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
+      <header className="bb-page-hero" data-tone="sky">
+        <h1>Find universities</h1>
+        <p className="mt-2 max-w-2xl text-sm md:text-base">
           Browse universities in our study destinations and go straight to their official websites.
         </p>
       </header>
