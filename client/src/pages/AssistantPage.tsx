@@ -93,7 +93,7 @@ export function AssistantPage({ user }: { user: User | null }) {
       .getAssistantInfo()
       .then((r) => {
         setAvailable(r.available);
-        setMode(r.mode ?? (r.available ? "records" : "off"));
+        setMode(r.mode === "ai" ? "ai" : r.available ? "records" : "off");
         setSuggestions(r.suggestions);
       })
       .catch(() => setAvailable(false));

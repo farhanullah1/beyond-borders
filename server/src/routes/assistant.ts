@@ -50,7 +50,8 @@ export const SUGGESTED_QUESTIONS = [
 assistantRouter.get("/assistant/info", async (_req: Request, res: Response) => {
   const health = await aiHealth();
   // "ai": an AI model writes answers. "records": answers come straight from our records.
-  const mode = !env.aiServiceUrl ? "off" : health.ai_enabled ? "ai" : "records";
+  // "starting": the assistant process hasn't answered its health check yet (or has stopped).
+  const mode = !env.aiServiceUrl ? "off" : !health.running ? "starting" : health.ai_enabled ? "ai" : "records";
   res.json({ available: Boolean(env.aiServiceUrl), mode, suggestions: SUGGESTED_QUESTIONS });
 });
 
