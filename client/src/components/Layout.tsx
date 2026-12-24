@@ -62,6 +62,12 @@ export function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
   );
 }
 
+const FOOTER: { title: string; links: [string, string][] }[] = [
+  { title: "Explore", links: [["Destinations", "/explore"], ["Compare countries", "/compare"], ["Universities", "/universities"]] },
+  { title: "Plan", links: [["Scholarships", "/scholarships"], ["Application guide", "/guides"], ["Visa and departure", "/visa"]] },
+  { title: "Get help", links: [["Ask a question", "/assistant"], ["Community", "/community"]] },
+];
+
 export function Layout({ user, onLogout, children }: LayoutProps) {
   const [moreOpen, setMoreOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -242,6 +248,38 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
           </motion.div>
         </AnimatePresence>
       </main>
+
+      <footer className="mt-12 bg-ink-900 text-white dark:bg-[#081626]">
+        <div className="bb-airmail h-1.5" aria-hidden="true" />
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <BrandMark className="h-9 w-9" />
+              <span className="font-display text-lg font-bold">Beyond Borders</span>
+            </div>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/65">
+              Study-abroad planning for students in Pakistan: destinations, scholarships, applications and visas in one place.
+            </p>
+          </div>
+          {FOOTER.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <p className="font-display text-sm font-semibold text-[#FFC24A]">{col.title}</p>
+              <ul className="mt-3 space-y-2 text-sm">
+                {col.links.map(([label, to]) => (
+                  <li key={to}>
+                    <Link to={to} className="text-white/75 hover:text-white">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="border-t border-white/10">
+          <p className="mx-auto max-w-6xl px-4 py-4 text-xs leading-relaxed text-white/50">
+            Figures change often. Always confirm amounts and deadlines on the official university, scholarship or embassy website before you pay or apply.
+          </p>
+        </div>
+      </footer>
 
       <AnimatePresence>
         {moreOpen && (

@@ -154,8 +154,8 @@ export function VisaPage({ user }: { user: User | null }) {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Get your student visa sorted</h1>
+      <header className="bb-page-hero" data-tone="red">
+        <h1 className="text-slate-900">Get your student visa sorted</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
           What each country asks for, how much money you need to show, and a checklist from application to arrival.
         </p>

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 // Small line icons (24x24, stroke). Kept local so the app needs no icon library.
 const PATHS: Record<string, string> = {
   users: "M16 21v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V21M9 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 9.5v-1.5a4 4 0 0 0-3-3.9M16 3.6a4 4 0 0 1 0 7.8",
@@ -37,9 +38,9 @@ const PATHS: Record<string, string> = {
 
 export type IconName = keyof typeof PATHS;
 
-export function Icon({ name, className = "h-5 w-5", strokeWidth = 1.8 }: { name: IconName; className?: string; strokeWidth?: number }) {
+export function Icon({ name, className = "h-5 w-5", strokeWidth = 1.8, style }: { name: IconName; className?: string; strokeWidth?: number; style?: CSSProperties }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className} style={style} aria-hidden="true">
       <path d={PATHS[name]} />
     </svg>
   );

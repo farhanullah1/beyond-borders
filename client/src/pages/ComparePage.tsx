@@ -53,11 +53,9 @@ export function ComparePage() {
 
   return (
     <div className="space-y-6">
-      <header>
+      <header className="bb-page-hero" data-tone="sky">
         <Link to="/explore" className="text-sm font-semibold text-indigo-700">← Explore</Link>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">
-          Compare <span className="bb-gradient-text">countries</span>
-        </h1>
+        <h1 className="mt-2 text-slate-900">Compare countries</h1>
         <p className="mt-2 text-sm text-slate-600">Pick up to three. Costs are typical yearly estimates from our country guides; always check official sources.</p>
       </header>
 

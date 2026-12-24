@@ -27,7 +27,12 @@ body {
   font-family: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-feature-settings: "cv11", "ss03";
   background-color: var(--bb-bg) !important;
+  background-image: radial-gradient(rgba(30, 79, 209, 0.09) 1px, transparent 1.2px);
+  background-size: 22px 22px;
   color: var(--bb-ink);
+}
+html.dark body {
+  background-image: radial-gradient(rgba(147, 170, 200, 0.07) 1px, transparent 1.2px);
 }
 ::selection {
   background: rgba(30, 79, 209, 0.2);
@@ -119,6 +124,230 @@ body {
   }
 }
 
+/* ------------------------------------------------------------------ travel pieces */
+@layer components {
+  /* Explore hero: morning sky over the dot grid. */
+  .bb-hero {
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgba(45, 140, 240, 0.18), transparent 60%),
+      radial-gradient(70% 90% at 0% 100%, rgba(233, 162, 59, 0.14), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #eef4ff 100%);
+    border: 1px solid #dce6f7;
+  }
+  html.dark .bb-hero {
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgba(51, 102, 230, 0.28), transparent 60%),
+      radial-gradient(70% 90% at 0% 100%, rgba(233, 162, 59, 0.12), transparent 60%),
+      linear-gradient(180deg, #0f2440 0%, #0b1a2f 100%);
+    border-color: rgba(147, 170, 200, 0.16);
+  }
+
+  /* Split-flap departures board. */
+  .bb-board {
+    @apply rounded-2xl;
+    background: linear-gradient(180deg, #121c28 0%, #0b131c 100%);
+    border: 1px solid #253445;
+    box-shadow: 0 24px 48px -24px rgba(9, 26, 46, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    color: #f3efe4;
+  }
+  .bb-flap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.05em;
+    height: 1.55em;
+    border-radius: 3px;
+    font-family: "Inter Variable", ui-sans-serif, sans-serif;
+    font-weight: 700;
+    font-size: 12.5px;
+    line-height: 1;
+    color: #f3efe4;
+    background: linear-gradient(180deg, #212d3a 0%, #1b2632 49%, #141d27 51%, #18222d 100%);
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.03);
+    transform-origin: 50% 50%;
+    animation: bb-flip 0.5s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  }
+  .bb-flap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.65);
+  }
+  @media (min-width: 640px) {
+    .bb-flap { font-size: 15px; }
+  }
+  .bb-flap-amber { color: #ffc24a; }
+  .bb-flap-green { color: #6fe3a8; }
+  .bb-flap-blue { color: #8fb4ff; }
+
+  /* In-flight map: the world at night. */
+  .bb-flightmap {
+    background: radial-gradient(120% 90% at 50% 0%, #15427a 0%, #0b2140 55%, #081a33 100%);
+    box-shadow: 0 24px 48px -28px rgba(9, 26, 46, 0.7);
+  }
+  .bb-route {
+    fill: none;
+    stroke: #ffc24a;
+    stroke-width: 1.1;
+    stroke-opacity: 0.5;
+    stroke-dasharray: 2 5;
+    stroke-linecap: round;
+    animation: bb-dash 1.8s linear infinite;
+  }
+  .bb-route-active {
+    stroke-opacity: 1;
+    stroke-width: 2.2;
+    stroke-dasharray: 6 4;
+  }
+  .bb-origin-pulse {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: bb-origin 2.4s ease-out infinite;
+  }
+
+  /* Boarding pass: main part plus a coloured stub behind a perforated edge. */
+  .bb-pass {
+    @apply relative flex overflow-visible rounded-2xl bg-white;
+    border: 1px solid var(--bb-line);
+    box-shadow: 0 1px 0 rgba(15, 39, 66, 0.04), 0 14px 28px -20px rgba(15, 39, 66, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .bb-pass:hover {
+    transform: translateY(-2px) rotate(-0.4deg);
+    box-shadow: 0 1px 0 rgba(15, 39, 66, 0.04), 0 22px 36px -22px rgba(15, 39, 66, 0.55);
+  }
+  .bb-pass-stub {
+    @apply relative flex w-[92px] shrink-0 flex-col items-center justify-between rounded-r-2xl px-2 py-4;
+  }
+  .bb-pass-stub::before,
+  .bb-pass-stub::after {
+    content: "";
+    position: absolute;
+    left: -10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: var(--bb-bg);
+    border: 1px solid var(--bb-line);
+  }
+  .bb-pass-stub::before { top: -11px; clip-path: inset(50% 0 0 0); }
+  .bb-pass-stub::after { bottom: -11px; clip-path: inset(0 0 50% 0); }
+  .bb-pass-perf {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    border-left: 2px dashed rgba(255, 255, 255, 0.55);
+  }
+  .bb-barcode {
+    width: 46px;
+    height: 54px;
+    background: repeating-linear-gradient(90deg,
+      currentColor 0 2px, transparent 2px 3px, currentColor 3px 4px, transparent 4px 7px,
+      currentColor 7px 10px, transparent 10px 11px, currentColor 11px 12px, transparent 12px 15px);
+    opacity: 0.85;
+  }
+
+  /* Postage stamp: white frame with a perforated edge. */
+  .bb-postage {
+    width: 88px;
+    height: 108px;
+    padding: 6px;
+    background: radial-gradient(circle at 50% 50%, transparent 2.6px, #ffffff 3px) -4px -4px / 8px 8px;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+  }
+
+  /* Passport visa page: fine guilloche lines and ink stamps. */
+  .bb-visa-page {
+    background-color: #eef4ff;
+    background-image:
+      repeating-radial-gradient(circle at 0% 100%, transparent 0 14px, rgba(30, 79, 209, 0.07) 14px 15px),
+      repeating-radial-gradient(circle at 100% 0%, transparent 0 18px, rgba(233, 162, 59, 0.08) 18px 19px);
+  }
+  html.dark .bb-visa-page {
+    background-color: #10243d;
+    background-image:
+      repeating-radial-gradient(circle at 0% 100%, transparent 0 14px, rgba(127, 162, 255, 0.07) 14px 15px),
+      repeating-radial-gradient(circle at 100% 0%, transparent 0 18px, rgba(233, 162, 59, 0.06) 18px 19px);
+  }
+  .bb-ink {
+    @apply relative inline-flex flex-col items-center justify-center text-center;
+    border: 3px solid currentColor;
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+    opacity: 0.92;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .bb-ink:hover { opacity: 1; transform: rotate(0deg) scale(1.04) !important; }
+}
+
+@keyframes bb-flip {
+  0% { transform: rotateX(-90deg); filter: brightness(1.6); }
+  70% { transform: rotateX(12deg); }
+  100% { transform: rotateX(0deg); filter: brightness(1); }
+}
+@keyframes bb-dash {
+  to { stroke-dashoffset: -14; }
+}
+@keyframes bb-origin {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Page headers: a soft tinted panel with a dotted flight path in the page's colour. */
+@layer components {
+  .bb-page-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid #dce6f7;
+    background:
+      radial-gradient(80% 150% at 100% 0%, var(--tone-soft), transparent 62%),
+      linear-gradient(180deg, #ffffff 0%, #f2f6ff 100%);
+  }
+  .bb-page-hero::after {
+    content: "";
+    position: absolute;
+    right: -6px;
+    top: 4px;
+    width: 150px;
+    height: 56px;
+    background: var(--tone-arc) no-repeat right top / contain;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .bb-page-hero > * { position: relative; z-index: 1; }
+  .bb-page-hero h1 {
+    font-weight: 800;
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    line-height: 1.05;
+    max-width: 85%;
+  }
+  .bb-page-hero p { font-size: 15px; }
+  @media (min-width: 768px) {
+    .bb-page-hero { padding: 2.1rem 2.25rem; }
+    .bb-page-hero::after { width: 330px; height: 124px; opacity: 0.9; }
+    .bb-page-hero h1 { max-width: none; }
+    .bb-page-hero p { font-size: 16px; }
+  }
+  .bb-page-hero[data-tone="gold"] { --tone-soft: rgba(233, 162, 59, 0.3); --tone-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M8 112C88 44 196 12 296 30' stroke='%23E9A23B' stroke-width='2.2' stroke-dasharray='2 8' stroke-linecap='round'/%3E%3Cpath d='M314 33 297 24.5l2.6 8.4-2.6 8.6z' fill='%23E9A23B'/%3E%3Ccircle cx='8' cy='112' r='5' fill='%23E9A23B'/%3E%3C/svg%3E"); }
+  .bb-page-hero[data-tone="red"] { --tone-soft: rgba(229, 83, 61, 0.22); --tone-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M8 112C88 44 196 12 296 30' stroke='%23E5533D' stroke-width='2.2' stroke-dasharray='2 8' stroke-linecap='round'/%3E%3Cpath d='M314 33 297 24.5l2.6 8.4-2.6 8.6z' fill='%23E5533D'/%3E%3Ccircle cx='8' cy='112' r='5' fill='%23E5533D'/%3E%3C/svg%3E"); }
+  .bb-page-hero[data-tone="blue"] { --tone-soft: rgba(30, 79, 209, 0.2); --tone-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M8 112C88 44 196 12 296 30' stroke='%233366E6' stroke-width='2.2' stroke-dasharray='2 8' stroke-linecap='round'/%3E%3Cpath d='M314 33 297 24.5l2.6 8.4-2.6 8.6z' fill='%233366E6'/%3E%3Ccircle cx='8' cy='112' r='5' fill='%233366E6'/%3E%3C/svg%3E"); }
+  .bb-page-hero[data-tone="sky"] { --tone-soft: rgba(45, 140, 240, 0.24); --tone-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M8 112C88 44 196 12 296 30' stroke='%232D8CF0' stroke-width='2.2' stroke-dasharray='2 8' stroke-linecap='round'/%3E%3Cpath d='M314 33 297 24.5l2.6 8.4-2.6 8.6z' fill='%232D8CF0'/%3E%3Ccircle cx='8' cy='112' r='5' fill='%232D8CF0'/%3E%3C/svg%3E"); }
+  .bb-page-hero[data-tone="green"] { --tone-soft: rgba(31, 157, 107, 0.22); --tone-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M8 112C88 44 196 12 296 30' stroke='%231F9D6B' stroke-width='2.2' stroke-dasharray='2 8' stroke-linecap='round'/%3E%3Cpath d='M314 33 297 24.5l2.6 8.4-2.6 8.6z' fill='%231F9D6B'/%3E%3Ccircle cx='8' cy='112' r='5' fill='%231F9D6B'/%3E%3C/svg%3E"); }
+  html.dark .bb-page-hero {
+    border-color: rgba(147, 170, 200, 0.16);
+    background:
+      radial-gradient(80% 150% at 100% 0%, var(--tone-soft), transparent 62%),
+      linear-gradient(180deg, #102238 0%, #0c1c31 100%);
+  }
+}
+
 @keyframes bb-shimmer {
   100% { transform: translateX(100%); }
 }
@@ -205,6 +434,7 @@ html.dark textarea::placeholder { color: #66798f !important; }
 html.dark .shadow-sm, html.dark .shadow-md, html.dark .shadow-lg { --tw-shadow-color: rgba(0, 0, 0, 0.45); }
 html.dark .bb-skeleton { background-color: #15283f !important; }
 html.dark .bb-skeleton::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent); }
+html.dark .bb-pass { background-color: #102238; }
 html.dark .bb-airmail {
   background: repeating-linear-gradient(-45deg,
     #df5443 0 10px, #0a1626 10px 16px, #5f88f0 16px 26px, #0a1626 26px 32px);

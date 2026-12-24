@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, type Scholarship, type ScholarshipMatch, type User } from "../api/client";
 import { DeadlineBadge, MatchLabel } from "../components/ScholarshipBits";
 import { ProgressRing } from "../components/ui/Motion";
-import { Icon } from "../components/ui/Icon";
+import { FLAGS } from "../lib/travel";
 import { VerificationBadge } from "../components/VerificationBadge";
 
 type Row = Scholarship & { match?: ScholarshipMatch };
@@ -11,11 +11,23 @@ type Row = Scholarship & { match?: ScholarshipMatch };
 const selectClass =
   "w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
 
+// A colour per kind of funding, shown as the card's top edge.
+const CATEGORY_COLOUR: Record<string, string> = {
+  "Fully funded": "#E9A23B",
+  "Government-funded": "#1E4FD1",
+  "University-funded": "#12857A",
+  "Partially funded": "#2D8CF0",
+  "Need-based": "#E5533D",
+  "Merit-based": "#F07F2B",
+  "Research-based": "#0F2742",
+};
+
 function ScholarshipCard({ s }: { s: Row }) {
   return (
     <Link
       to={`/scholarships/${s.id}`}
-      className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-avion-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100"
+      className="flex h-full flex-col rounded-xl border border-t-4 border-slate-200 bg-white p-5 shadow-[0_12px_24px_-20px_rgba(15,39,66,0.45)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-20px_rgba(15,39,66,0.5)] focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100"
+      style={{ borderTopColor: CATEGORY_COLOUR[s.scholarship_category] ?? "#1E4FD1" }}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -26,14 +38,17 @@ function ScholarshipCard({ s }: { s: Row }) {
       </div>
       <h2 className="mt-4 text-[17px] font-bold leading-snug text-slate-900">{s.name}</h2>
       <p className="mt-1 text-sm text-slate-600">{s.funding_organization}</p>
-      <p className="mt-1 flex items-center gap-1 text-sm text-slate-500">
-        <Icon name="pin" className="h-3.5 w-3.5" /> {s.country}
+      <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
+        <span aria-hidden="true">{FLAGS[s.country] ?? "🌍"}</span> {s.country}
       </p>
       <div className="flex-1" />
       <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3 text-sm">
         <div>
           <dt className="text-xs text-slate-500">Funding</dt>
-          <dd className="font-medium text-slate-800">{s.scholarship_category}</dd>
+          <dd className="flex items-center gap-1.5 font-medium text-slate-800">
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: CATEGORY_COLOUR[s.scholarship_category] ?? "#1E4FD1" }} aria-hidden="true" />
+            {s.scholarship_category}
+          </dd>
         </div>
         <div>
           <dt className="text-xs text-slate-500">Level</dt>
@@ -119,8 +134,8 @@ export function ScholarshipsPage({ user }: { user: User | null }) {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Find funding for your studies</h1>
+      <header className="bb-page-hero" data-tone="gold">
+        <h1 className="text-slate-900">Find funding for your studies</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
           Open and upcoming scholarships, with deadlines and an eligibility check based on your profile.
         </p>

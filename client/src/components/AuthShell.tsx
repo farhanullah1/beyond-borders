@@ -28,6 +28,19 @@ function Postmark({ className }: { className?: string }) {
   );
 }
 
+/** A postage stamp with a perforated edge: flag, airport code and city. */
+function PostageStamp({ accent, ink, flag, code, city, className = "" }: { accent: string; ink: string; flag: string; code: string; city: string; className?: string }) {
+  return (
+    <div className={`bb-postage ${className}`}>
+      <div className="flex h-full flex-col items-center justify-between px-1.5 py-2" style={{ backgroundColor: accent, color: ink }}>
+        <span className="text-[28px] leading-none">{flag}</span>
+        <span className="font-display text-xl font-extrabold leading-none">{code}</span>
+        <span className="text-[10px] font-medium opacity-85">{city}</span>
+      </div>
+    </div>
+  );
+}
+
 // Login / sign-up: an airmail-edged card. On laptops a navy panel sits beside the form.
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
@@ -49,7 +62,12 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
               </li>
             ))}
           </ul>
-          <Postmark className="mt-auto w-56 -rotate-6 self-end pt-10 text-white/20" />
+          <div className="relative mt-auto h-40" aria-hidden="true">
+            <PostageStamp className="absolute bottom-3 left-0 -rotate-6" accent="#E9A23B" ink="#3B2706" flag="🇩🇪" code="FRA" city="Frankfurt" />
+            <PostageStamp className="absolute bottom-8 left-[88px] rotate-[4deg]" accent="#E5533D" ink="#FFFFFF" flag="🇹🇷" code="IST" city="Istanbul" />
+            <PostageStamp className="absolute bottom-1 left-[176px] -rotate-2" accent="#2D8CF0" ink="#FFFFFF" flag="🇰🇷" code="ICN" city="Seoul" />
+            <Postmark className="absolute -right-3 bottom-10 w-48 -rotate-6 text-white/45" />
+          </div>
         </div>
         <div className="p-6 sm:p-10">
           <h1 className="text-[2rem] font-bold leading-tight text-slate-900">{title}</h1>

@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, type Country } from "../api/client";
+import { Icon } from "../components/ui/Icon";
+import { ORIGIN, airportFor } from "../lib/travel";
 import { VerificationBadge } from "../components/VerificationBadge";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -54,8 +56,8 @@ export function CountryDetailPage() {
   }, [slug]);
 
   const back = (
-    <Link to="/countries" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-indigo-700 hover:underline">
-      ← All countries
+    <Link to="/explore" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-indigo-700 hover:underline">
+      ← All destinations
     </Link>
   );
 
@@ -84,31 +86,61 @@ export function CountryDetailPage() {
   }
 
   const c = country;
+  const air = airportFor(c.code, c.name);
   return (
     <article className="space-y-5">
       {back}
 
-      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
-        <h1 className="text-2xl font-bold text-slate-900 md:text-4xl">
-          <span className="mr-2" aria-hidden="true">{c.flag_emoji}</span>
-          {c.name}
-        </h1>
-        {c.tagline && <p className="mt-2 text-slate-600 md:text-lg">{c.tagline}</p>}
-
-        <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-xl bg-indigo-50 p-4">
-            <dt className="text-xs font-medium text-indigo-700">Tuition</dt>
+      <header className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_40px_-28px_rgba(15,39,66,0.55)]">
+        <div
+          className="relative overflow-hidden px-5 pb-7 pt-5 md:px-8 md:pb-9 md:pt-6"
+          style={{ background: `linear-gradient(120deg, ${air.accent} 0%, color-mix(in srgb, ${air.accent} 62%, #0F2742) 100%)`, color: air.ink }}
+        >
+          <div className="flex items-center justify-between text-xs font-medium opacity-80">
+            <span>Boarding pass</span>
+            <span>Beyond Borders</span>
+          </div>
+          <div className="mt-4 flex items-center gap-3 sm:gap-5" aria-label={`From ${ORIGIN.city} to ${air.city}`}>
+            <span>
+              <span className="font-display block text-[2.4rem] font-extrabold leading-none sm:text-5xl">{ORIGIN.code}</span>
+              <span className="block text-xs opacity-80">{ORIGIN.city}</span>
+            </span>
+            <span className="flex flex-1 items-center gap-2 opacity-80" aria-hidden="true">
+              <span className="h-0 flex-1 border-t-2 border-dotted border-current" />
+              <Icon name="plane" className="h-6 w-6" />
+              <span className="h-0 flex-1 border-t-2 border-dotted border-current" />
+            </span>
+            <span className="text-right">
+              <span className="font-display block text-[2.4rem] font-extrabold leading-none sm:text-5xl">{air.code}</span>
+              <span className="block text-xs opacity-80">{air.city}</span>
+            </span>
+          </div>
+          <h1 className="mt-6 text-[2rem] font-extrabold leading-tight md:text-[2.9rem]">
+            <span className="mr-2" aria-hidden="true">{c.flag_emoji}</span>
+            {c.name}
+          </h1>
+          {c.tagline && <p className="mt-2 max-w-3xl text-[15px] opacity-90 md:text-lg">{c.tagline}</p>}
+        </div>
+        <div className="bb-ticket-cut" aria-hidden="true" />
+        <div className="p-5 md:p-8">
+        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <dt className="text-xs font-medium text-slate-500">Tuition</dt>
             <dd className="mt-1 font-semibold text-slate-900">{c.tuition_summary ?? "—"}</dd>
           </div>
-          <div className="rounded-xl bg-indigo-50 p-4">
-            <dt className="text-xs font-medium text-indigo-700">Living cost</dt>
+          <div>
+            <dt className="text-xs font-medium text-slate-500">Living cost</dt>
             <dd className="mt-1 font-semibold text-slate-900">{c.living_cost_summary ?? "—"}</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-medium text-slate-500">Main intake</dt>
+            <dd className="mt-1 font-semibold text-slate-900">{c.intakes?.[0] ? `${c.intakes[0].name}${c.intakes[0].study_start ? ` (${c.intakes[0].study_start})` : ""}` : "—"}</dd>
           </div>
         </dl>
 
         <Link
           to={`/universities?country=${encodeURIComponent(c.name)}`}
-          className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 sm:w-auto"
+          className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-ink-900 px-6 text-sm font-semibold text-white hover:bg-avion-700 dark:bg-avion-600 sm:w-auto"
         >
           See {c.universities_count} {c.universities_count === 1 ? "university" : "universities"} in {c.name}
         </Link>
@@ -132,6 +164,7 @@ export function CountryDetailPage() {
             lastVerifiedAt={c.last_verified_at}
             sourceUrl={c.official_source_url}
           />
+        </div>
         </div>
       </header>
 

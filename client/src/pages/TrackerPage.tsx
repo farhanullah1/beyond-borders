@@ -152,9 +152,9 @@ export function TrackerPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <header className="bb-page-hero flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-tone="blue">
         <div>
-          <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">My applications</h1>
+          <h1 className="text-slate-900">My applications</h1>
           <p className="mt-1 text-sm text-slate-600">Every application, deadline and document in one place.</p>
         </div>
         <button

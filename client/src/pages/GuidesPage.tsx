@@ -31,8 +31,8 @@ export function GuidesPage({ user }: { user: User | null }) {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Your application, step by step</h1>
+      <header className="bb-page-hero" data-tone="blue">
+        <h1 className="text-slate-900">Your application, step by step</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
           Fourteen steps from choosing a country to arriving, with the documents you'll need at each stage.
           {user ? " Tick steps off as you go and we'll remember where you are." : " Log in to track your progress."}
