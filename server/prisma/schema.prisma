@@ -586,3 +586,12 @@ model StudentFile {
   @@index([user_id])
   @@map("student_files")
 }
+
+// Records from prisma/data that have been added to (or found in) this database. The deploy-time
+// sync adds missing starter records once each, so a record an admin deletes is never re-added.
+model ContentSync {
+  key        String   @id @db.VarChar(400)
+  created_at DateTime @default(now())
+
+  @@map("content_sync")
+}

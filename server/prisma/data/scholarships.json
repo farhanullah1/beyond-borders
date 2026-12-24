@@ -260,5 +260,795 @@
       "requires_professor_acceptance": false,
       "additional_notes": "2-year home residency requirement in Pakistan after degree completion."
     }
+  },
+  {
+    "name": "Chevening Scholarships",
+    "country": "United Kingdom",
+    "university_name": null,
+    "funding_organization": "UK Foreign, Commonwealth & Development Office (FCDO)",
+    "degree_level": "Master",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Full tuition for a one-year Master's at any UK university, a monthly living allowance, return economy flights, the visa fee and the Immigration Health Surcharge.",
+    "monthly_stipend": "Monthly living allowance (higher rate in London)",
+    "tuition_fee_coverage": "100% of tuition",
+    "accommodation_support": "Covered by the living allowance",
+    "travel_allowance": "Return economy flight",
+    "opening_date": "2027-08-04",
+    "closing_date": "2027-10-06",
+    "required_documents": [
+      "Online application with four essays",
+      "Three eligible UK Master's choices",
+      "Passport",
+      "Degree certificate and transcripts",
+      "Two references",
+      "Unconditional offer (by the July deadline)"
+    ],
+    "application_procedure": "1. Choose three eligible one-year Master's courses in the UK. 2. Apply on the Chevening website between August and early October. 3. Shortlisted applicants are interviewed at the British High Commission, usually in February-March. 4. Meet your university offer conditions by July. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www.chevening.org/scholarships/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "An undergraduate degree that lets you join a UK Master's (usually a 2:1 equivalent)",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "As required by your university (no separate Chevening test)",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "At least two years (2,800 hours) of work experience. You must return to Pakistan for at least two years after the scholarship."
+    }
+  },
+  {
+    "name": "Commonwealth Master's and PhD Scholarships",
+    "country": "United Kingdom",
+    "university_name": null,
+    "funding_organization": "Commonwealth Scholarship Commission in the UK (nominations via HEC Pakistan)",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Tuition, return airfare, a monthly stipend and other allowances for a one-year Master's or a PhD at a UK university.",
+    "monthly_stipend": "Monthly stipend at CSC rates (higher in London)",
+    "tuition_fee_coverage": "100% of tuition",
+    "accommodation_support": null,
+    "travel_allowance": "Return airfare",
+    "opening_date": "2027-09-01",
+    "closing_date": "2027-10-15",
+    "required_documents": [
+      "HEC nomination application",
+      "CSC online application",
+      "Degree certificates and transcripts",
+      "References",
+      "Study plan (and research proposal for PhD)"
+    ],
+    "application_procedure": "1. Apply to HEC Pakistan when it advertises the Commonwealth nominations (usually August-September). 2. Nominated candidates complete the CSC online application, usually by mid-October. 3. Apply to UK universities; results usually come in spring. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://cscuk.fcdo.gov.uk/scholarships/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani"
+      ],
+      "min_cgpa": 3.0,
+      "cgpa_note": "HEC usually asks for first division or CGPA 3.0/4.0 (check the advert)",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "IELTS or as required by the university",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "For students who could not otherwise afford UK study and can start in September/October. PhD applicants should identify a UK supervisor."
+    }
+  },
+  {
+    "name": "Rhodes Scholarship (Pakistan)",
+    "country": "United Kingdom",
+    "university_name": "University of Oxford",
+    "funding_organization": "Rhodes Trust",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "All University of Oxford fees, a living stipend and return flights for full-time postgraduate study at Oxford.",
+    "monthly_stipend": "Living stipend paid by the Rhodes Trust",
+    "tuition_fee_coverage": "100% of Oxford fees",
+    "accommodation_support": null,
+    "travel_allowance": "Return flights",
+    "opening_date": "2027-06-01",
+    "closing_date": "2027-08-01",
+    "required_documents": [
+      "Online application",
+      "Personal statement",
+      "Academic statement",
+      "CV",
+      "Transcripts",
+      "Four to six references"
+    ],
+    "application_procedure": "1. Apply online to the Pakistan constituency, usually June-August. 2. Shortlisted candidates are interviewed in Pakistan in the autumn. 3. Scholars then apply to their Oxford course with the Trust's support. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "An outstanding academic record (first-class or equivalent expected)",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "Oxford's English requirement for your course",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Age limits apply (check the Pakistan constituency rules). Selection looks at character, leadership and commitment to others."
+    }
+  },
+  {
+    "name": "Gates Cambridge Scholarship",
+    "country": "United Kingdom",
+    "university_name": "University of Cambridge",
+    "funding_organization": "Gates Cambridge Trust",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "The full cost of studying at Cambridge: university fees, a maintenance allowance, one economy airfare, and visa and health surcharge costs.",
+    "monthly_stipend": "Maintenance allowance at the university's full-time rate",
+    "tuition_fee_coverage": "100% of fees",
+    "accommodation_support": null,
+    "travel_allowance": "One economy airfare",
+    "opening_date": "2027-09-01",
+    "closing_date": "2027-12-02",
+    "required_documents": [
+      "University of Cambridge graduate application",
+      "Gates Cambridge statement",
+      "References",
+      "CV",
+      "Transcripts"
+    ],
+    "application_procedure": "Apply to your Cambridge graduate course and tick the Gates Cambridge option in the same application. Most courses have a December deadline for scholarship consideration. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www.gatescambridge.org/apply/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Outstanding academic record (excludes UK citizens)",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "Cambridge's English requirement for your course",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Selection looks at academic excellence, leadership and commitment to improving the lives of others."
+    }
+  },
+  {
+    "name": "Lester B. Pearson International Scholarship",
+    "country": "Canada",
+    "university_name": "University of Toronto",
+    "funding_organization": "University of Toronto",
+    "degree_level": "Bachelor",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Tuition, books, incidental fees and full residence support for four years of undergraduate study at the University of Toronto.",
+    "monthly_stipend": null,
+    "tuition_fee_coverage": "100% of tuition for 4 years",
+    "accommodation_support": "Full residence support for 4 years",
+    "travel_allowance": null,
+    "opening_date": "2027-09-01",
+    "closing_date": "2027-11-07",
+    "required_documents": [
+      "School nomination",
+      "University of Toronto application",
+      "Pearson scholarship application",
+      "Transcripts",
+      "Reference letters"
+    ],
+    "application_procedure": "1. Your school nominates you (usually by mid-October). 2. Apply to the University of Toronto by early November. 3. Complete the Pearson application; winners are told in the spring. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://future.utoronto.ca/pearson/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Exceptional academic achievement and leadership; school nomination required",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "University of Toronto English requirement",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "For students in their final year of secondary school (or who finished recently) who will begin undergraduate study at U of T."
+    }
+  },
+  {
+    "name": "Research Training Program (RTP) Scholarship",
+    "country": "Australia",
+    "university_name": null,
+    "funding_organization": "Australian Government, through Australian universities",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Research-based",
+    "financial_coverage_summary": "A tuition fee offset for research Master's (up to 2 years) or PhD (up to 4 years) study, usually with a living stipend and health cover for international students.",
+    "monthly_stipend": "Living stipend of roughly AUD 35,000-41,000 a year (varies by university)",
+    "tuition_fee_coverage": "Tuition fee offset",
+    "accommodation_support": "Covered by the stipend",
+    "travel_allowance": null,
+    "opening_date": "2027-01-15",
+    "closing_date": "2027-08-31",
+    "required_documents": [
+      "Research proposal",
+      "Supervisor support or contact",
+      "CV and publications",
+      "Transcripts",
+      "English test",
+      "References"
+    ],
+    "application_procedure": "Apply to a research degree at an Australian university and be considered for an RTP scholarship in the same application. Each university runs its own rounds, many closing between August and October for the following year. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www.education.gov.au/research-block-grants/research-training-program",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "First-class Honours or equivalent research experience is usually expected",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "IELTS 6.5 (no band below 6.0) or equivalent",
+      "min_ielts_score": 6.5,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": true,
+      "additional_notes": "Very competitive for international students; contacting a potential supervisor first greatly helps."
+    }
+  },
+  {
+    "name": "Türkiye Scholarships (Türkiye Bursları)",
+    "country": "Türkiye",
+    "university_name": null,
+    "funding_organization": "Presidency for Turks Abroad and Related Communities (YTB)",
+    "degree_level": "All levels",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Tuition, a monthly stipend, university accommodation, health insurance, a return flight and a one-year Turkish language course.",
+    "monthly_stipend": "Monthly stipend set each year by YTB (by degree level)",
+    "tuition_fee_coverage": "100% of tuition",
+    "accommodation_support": "University dormitory",
+    "travel_allowance": "One return flight",
+    "opening_date": "2027-01-10",
+    "closing_date": "2027-02-20",
+    "required_documents": [
+      "Online application on the official system",
+      "Passport or national ID",
+      "Recent photo",
+      "Transcripts and diploma",
+      "Statement of intent",
+      "Research proposal (PhD)",
+      "Exam results (if any)"
+    ],
+    "application_procedure": "1. Apply online on the Türkiye Scholarships system between 10 January and 20 February. 2. Shortlisted applicants are interviewed (usually April-July). 3. Results come in summer, and scholars arrive in September. Apply only through the official system; there are no agents.",
+    "official_application_url": "https://www.turkiyeburslari.gov.tr/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Bachelor's: at least 70% in your last results; Master's/PhD: at least 75% (90% for medicine-related subjects)",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "Not needed to apply; your programme may ask for proof later",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Age limits: under 21 for Bachelor's, under 30 for Master's, under 35 for PhD. Turkish citizens can't apply."
+    }
+  },
+  {
+    "name": "Global Korea Scholarship (GKS) - Graduate",
+    "country": "South Korea",
+    "university_name": null,
+    "funding_organization": "National Institute for International Education (NIIED)",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Tuition, round-trip airfare, a monthly living allowance, a settlement allowance, one year of Korean language training, research support and medical insurance.",
+    "monthly_stipend": "About KRW 1,000,000 or more per month",
+    "tuition_fee_coverage": "100% of tuition",
+    "accommodation_support": null,
+    "travel_allowance": "Round-trip airfare",
+    "opening_date": "2027-02-01",
+    "closing_date": "2027-03-10",
+    "required_documents": [
+      "GKS application forms",
+      "Personal statement and study plan",
+      "Two recommendation letters",
+      "Apostilled degree and transcripts",
+      "Passport copy",
+      "Medical assessment"
+    ],
+    "application_procedure": "1. Choose the embassy track (through the Korean Embassy in Islamabad) or the university track; you can't use both. 2. Submit documents by the deadline, usually in March. 3. Selection runs in stages until results around June. Korean language study starts in September. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www.studyinkorea.go.kr/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani"
+      ],
+      "min_cgpa": 2.64,
+      "cgpa_note": "At least 80% (2.64/4.0, 2.80/4.3 or 3.11/4.5)",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "Not required, but TOPIK or English scores improve your chances",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Applicants must be under 40. Previous GKS scholars and Korean citizens can't apply."
+    }
+  },
+  {
+    "name": "MEXT Japanese Government Scholarship (Research Students, Embassy Recommendation)",
+    "country": "Japan",
+    "university_name": null,
+    "funding_organization": "Ministry of Education, Culture, Sports, Science and Technology (MEXT)",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Tuition and entrance fees, a monthly allowance and a return economy flight for research and graduate study at a Japanese university.",
+    "monthly_stipend": "About JPY 143,000-145,000 / month",
+    "tuition_fee_coverage": "100% of tuition and entrance fees",
+    "accommodation_support": null,
+    "travel_allowance": "Return economy flight",
+    "opening_date": "2027-04-15",
+    "closing_date": "2027-05-31",
+    "required_documents": [
+      "MEXT application form",
+      "Field of study and research plan",
+      "Transcripts and degree",
+      "Recommendation letter",
+      "Medical certificate",
+      "Passport photo"
+    ],
+    "application_procedure": "1. Apply to the Embassy of Japan in Pakistan when it announces the call (usually around April). 2. Pass the document screening, written tests (English, and Japanese for placement) and interview. 3. Recommended candidates obtain a letter of acceptance from a Japanese professor. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-scholarships.html",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Strong grades; MEXT converts your results to its own scale",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "English written test at the embassy screening",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": true,
+      "additional_notes": "Applicants must be under 35. You need a Japanese professor's acceptance after the embassy recommendation."
+    }
+  },
+  {
+    "name": "Eiffel Excellence Scholarship",
+    "country": "France",
+    "university_name": null,
+    "funding_organization": "French Ministry for Europe and Foreign Affairs (Campus France)",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Government-funded",
+    "financial_coverage_summary": "A monthly allowance (EUR 1,181 for Master's, EUR 1,700 for PhD co-supervision), return travel, health insurance and cultural activities. Tuition is not covered.",
+    "monthly_stipend": "EUR 1,181 / month (Master's), EUR 1,700 / month (PhD)",
+    "tuition_fee_coverage": null,
+    "accommodation_support": null,
+    "travel_allowance": "Return travel",
+    "opening_date": "2026-10-15",
+    "closing_date": "2027-01-08",
+    "required_documents": [
+      "Application file prepared with the French institution",
+      "CV",
+      "Transcripts",
+      "Project or motivation letter",
+      "Language certificate"
+    ],
+    "application_procedure": "You can't apply yourself: apply to a French Master's or PhD programme and ask it to nominate you. Institutions send nominations to Campus France by early January, so their internal deadlines are earlier. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Excellent academic record; the institution chooses who to nominate",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "Programme's language requirement",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Age limits: up to 30 for Master's, up to 35 for PhD. French nationals and dual nationals can't apply."
+    }
+  },
+  {
+    "name": "Holland Scholarship",
+    "country": "Netherlands",
+    "university_name": null,
+    "funding_organization": "Dutch Ministry of Education, Culture and Science with Dutch universities",
+    "degree_level": "Bachelor/Master",
+    "scholarship_category": "Partially funded",
+    "financial_coverage_summary": "A one-time award of EUR 5,000 in the first year of study for students from outside the EEA.",
+    "monthly_stipend": null,
+    "tuition_fee_coverage": "EUR 5,000 once, in the first year",
+    "accommodation_support": null,
+    "travel_allowance": null,
+    "opening_date": "2026-11-01",
+    "closing_date": "2027-02-01",
+    "required_documents": [
+      "Admission application",
+      "Scholarship application on the university's form",
+      "Motivation letter",
+      "Transcripts"
+    ],
+    "application_procedure": "Apply for admission to a participating Dutch university and submit its Holland Scholarship application. Deadlines are set by each university, usually 1 February or 1 May.",
+    "official_application_url": "https://www.studyinnl.org/finances/holland-scholarship",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Selection on academic merit by the university",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "Programme's English requirement",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Only for non-EEA students who have not studied in the Netherlands before."
+    }
+  },
+  {
+    "name": "Swedish Institute Scholarships for Global Professionals (SISGP)",
+    "country": "Sweden",
+    "university_name": null,
+    "funding_organization": "Swedish Institute",
+    "degree_level": "Master",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Full tuition, SEK 12,000 a month for living costs, a one-time travel grant and insurance for a one- or two-year Master's at a Swedish university.",
+    "monthly_stipend": "SEK 12,000 / month",
+    "tuition_fee_coverage": "100% of tuition",
+    "accommodation_support": null,
+    "travel_allowance": "One-time travel grant",
+    "opening_date": "2027-02-10",
+    "closing_date": "2027-02-25",
+    "required_documents": [
+      "Application to eligible Master's programmes on University Admissions (by mid-January)",
+      "SI online application",
+      "CV in SI's template",
+      "Motivation letter",
+      "Two references"
+    ],
+    "application_procedure": "1. Apply to eligible Master's programmes on University Admissions in Sweden by the mid-January deadline. 2. Apply for SISGP during its February window. 3. Results come in April, after admission results. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Meet the programme's entry requirements",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "As required by your Master's programme",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "At least 3,120 hours of work experience and proven leadership. Applicants must be citizens of an eligible country, which includes Pakistan."
+    }
+  },
+  {
+    "name": "Government of Ireland International Education Scholarship (GOI-IES)",
+    "country": "Ireland",
+    "university_name": null,
+    "funding_organization": "Higher Education Authority (HEA)",
+    "degree_level": "All levels",
+    "scholarship_category": "Government-funded",
+    "financial_coverage_summary": "A EUR 10,000 stipend and a full tuition fee waiver for one year of study at an Irish higher education institution.",
+    "monthly_stipend": "EUR 10,000 for the year",
+    "tuition_fee_coverage": "100% for one year",
+    "accommodation_support": null,
+    "travel_allowance": null,
+    "opening_date": "2027-01-15",
+    "closing_date": "2027-03-15",
+    "required_documents": [
+      "Online application",
+      "Offer or application to an Irish institution",
+      "Personal statement",
+      "References",
+      "Transcripts"
+    ],
+    "application_procedure": "Apply online during the HEA's application window (usually early in the year) for study starting that September. You must also hold, or have applied for, a place at an eligible Irish institution. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://hea.ie/policy/internationalisation/goi-ies/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Excellent academic record",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "Institution's English requirement",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "For non-EU/EEA students. Scholars also take part in ambassador activities during the year."
+    }
+  },
+  {
+    "name": "Erasmus Mundus Joint Master Scholarships",
+    "country": "Europe (several countries)",
+    "university_name": null,
+    "funding_organization": "European Union (Erasmus+)",
+    "degree_level": "Master",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Full tuition (participation costs), travel and installation costs, and a monthly allowance of EUR 1,400 for a joint Master's taught in at least two European countries.",
+    "monthly_stipend": "EUR 1,400 / month",
+    "tuition_fee_coverage": "100% of participation costs",
+    "accommodation_support": null,
+    "travel_allowance": "Travel and installation costs",
+    "opening_date": "2026-10-01",
+    "closing_date": "2027-01-15",
+    "required_documents": [
+      "Application to each Erasmus Mundus programme",
+      "Motivation letter",
+      "CV (often Europass)",
+      "Transcripts",
+      "English test",
+      "References"
+    ],
+    "application_procedure": "Choose up to three Erasmus Mundus Joint Master programmes from the official catalogue and apply to each through its own website. Scholarship deadlines vary between October and February, so check each programme.",
+    "official_application_url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Set by each programme",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "Usually IELTS 6.5 or TOEFL iBT 90 (varies by programme)",
+      "min_ielts_score": 6.5,
+      "min_toefl_score": 90,
+      "requires_professor_acceptance": false,
+      "additional_notes": "You can hold only one Erasmus Mundus scholarship. Programmes are taught by consortia of universities in several countries."
+    }
+  },
+  {
+    "name": "Aga Khan Foundation International Scholarship Programme",
+    "country": "Any country",
+    "university_name": null,
+    "funding_organization": "Aga Khan Foundation",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Need-based",
+    "financial_coverage_summary": "Half grant, half loan towards postgraduate tuition and living costs at a reputable university of your choice.",
+    "monthly_stipend": null,
+    "tuition_fee_coverage": "50% grant / 50% loan",
+    "accommodation_support": null,
+    "travel_allowance": null,
+    "opening_date": "2027-01-01",
+    "closing_date": "2027-03-31",
+    "required_documents": [
+      "Application form from the Aga Khan Foundation office in Pakistan",
+      "Transcripts",
+      "Admission letter or applications",
+      "Financial information",
+      "References"
+    ],
+    "application_procedure": "Get the application from the Aga Khan Foundation office in Pakistan (usually available from January) and submit it with your documents by 31 March. Shortlisted candidates are interviewed. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://the.akdn/en/how-we-work/our-agencies/aga-khan-foundation/international-scholarship-programme",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Excellent academic record",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "As required by your university",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "For outstanding students with genuine financial need; preference is given to Master's study. The loan part is repaid after graduation."
+    }
+  },
+  {
+    "name": "DAAD Development-Related Postgraduate Courses (EPOS)",
+    "country": "Germany",
+    "university_name": null,
+    "funding_organization": "German Academic Exchange Service (DAAD)",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "A monthly payment (EUR 992 for Master's, EUR 1,300 for PhD), health insurance, a travel allowance and, in some cases, rent and family allowances, for selected development-related courses in Germany.",
+    "monthly_stipend": "EUR 992 / month (Master's), EUR 1,300 / month (PhD)",
+    "tuition_fee_coverage": null,
+    "accommodation_support": null,
+    "travel_allowance": "Travel allowance",
+    "opening_date": "2027-06-01",
+    "closing_date": "2027-10-31",
+    "required_documents": [
+      "DAAD application form",
+      "Motivation letter",
+      "CV (Europass)",
+      "Proof of at least two years of work experience",
+      "Transcripts",
+      "Recommendation letters",
+      "English or German certificate"
+    ],
+    "application_procedure": "Choose a course from the EPOS list and apply directly to it, following its instructions. Deadlines are between August and October for courses starting the following year. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "Pakistani"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "An above-average Bachelor's degree in a related subject",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "IELTS 6.0-6.5 or as the course requires",
+      "min_ielts_score": 6.0,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "At least two years of relevant work experience after your degree. Courses cover fields such as engineering, economics, health, environment and urban planning."
+    }
+  },
+  {
+    "name": "Italian Regional Scholarships (DSU)",
+    "country": "Italy",
+    "university_name": null,
+    "funding_organization": "Regional student-support agencies (e.g. DiSCo Lazio, ER.GO, EDISU Piemonte)",
+    "degree_level": "All levels",
+    "scholarship_category": "Need-based",
+    "financial_coverage_summary": "A yearly grant of up to about EUR 7,000 depending on family income, often with free meals, accommodation and tuition exemption.",
+    "monthly_stipend": "Up to about EUR 7,000 / year",
+    "tuition_fee_coverage": "Tuition exemption (usually)",
+    "accommodation_support": "Accommodation in some regions",
+    "travel_allowance": null,
+    "opening_date": "2027-07-01",
+    "closing_date": "2027-09-01",
+    "required_documents": [
+      "Online application to the regional agency",
+      "Family income and assets documents (legalised and translated)",
+      "Passport",
+      "University enrolment"
+    ],
+    "application_procedure": "Apply to the student-support agency of the region where your university is, usually between July and September. Foreign students must prove family income and assets with documents legalised in Pakistan. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www.studiare-in-italia.it/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Merit conditions apply from the second year (credits passed)",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "Not required for the grant",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Amounts and deadlines differ by region and family income. Start preparing income documents early."
+    }
+  },
+  {
+    "name": "Schwarzman Scholars",
+    "country": "China",
+    "university_name": "Tsinghua University",
+    "funding_organization": "Schwarzman Scholars",
+    "degree_level": "Master",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Tuition, room and board, travel to and from Beijing, an in-country study tour, health insurance and a personal stipend for a one-year Master's in Global Affairs.",
+    "monthly_stipend": "Personal stipend",
+    "tuition_fee_coverage": "100% of tuition",
+    "accommodation_support": "Room and board",
+    "travel_allowance": "Travel to and from Beijing",
+    "opening_date": "2027-04-15",
+    "closing_date": "2027-09-20",
+    "required_documents": [
+      "Online application",
+      "Essays",
+      "Video introduction",
+      "Three recommendation letters",
+      "Transcripts",
+      "CV"
+    ],
+    "application_procedure": "Apply online (usually April-September). Finalists are interviewed in the autumn and results are announced before the end of the year. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www.schwarzmanscholars.org/admissions/",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Strong academic record and leadership potential",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "Proof of English proficiency if your degree wasn't taught in English",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Applicants must be 18-28 and hold (or be completing) a Bachelor's degree."
+    }
+  },
+  {
+    "name": "Knight-Hennessy Scholars",
+    "country": "United States",
+    "university_name": "Stanford University",
+    "funding_organization": "Stanford University",
+    "degree_level": "Master/PhD",
+    "scholarship_category": "Fully funded",
+    "financial_coverage_summary": "Full tuition, a stipend for living and academic expenses, and travel to Stanford for any graduate degree at Stanford University.",
+    "monthly_stipend": "Stipend for living and academic costs",
+    "tuition_fee_coverage": "100% of tuition",
+    "accommodation_support": null,
+    "travel_allowance": "Travel to Stanford",
+    "opening_date": "2027-07-01",
+    "closing_date": "2027-10-07",
+    "required_documents": [
+      "Knight-Hennessy application",
+      "Essay and short answers",
+      "Video statement",
+      "Two recommendation letters",
+      "Transcripts",
+      "Stanford graduate programme application"
+    ],
+    "application_procedure": "Apply to Knight-Hennessy by early October and to your Stanford graduate programme by its own deadline. Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://knight-hennessy.stanford.edu/admission",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Excellent academic record",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "TOEFL if required by your Stanford programme",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "Applicants should have earned their first Bachelor's degree within the last seven years (some exceptions apply)."
+    }
+  },
+  {
+    "name": "University of Helsinki Scholarships for International Master's Students",
+    "country": "Finland",
+    "university_name": "University of Helsinki",
+    "funding_organization": "University of Helsinki",
+    "degree_level": "Master",
+    "scholarship_category": "University-funded",
+    "financial_coverage_summary": "A scholarship covering 50% or 100% of the tuition fee for an English-taught Master's programme.",
+    "monthly_stipend": null,
+    "tuition_fee_coverage": "50% or 100% of tuition",
+    "accommodation_support": null,
+    "travel_allowance": null,
+    "opening_date": "2026-12-01",
+    "closing_date": "2027-01-15",
+    "required_documents": [
+      "Master's application on Studyinfo",
+      "Scholarship request in the same application",
+      "Transcripts",
+      "English test",
+      "Motivation letter"
+    ],
+    "application_procedure": "Apply for the Master's programme and ask for the scholarship in the same application during the university's application period (usually December-January). Dates shown are estimated from the usual yearly cycle; confirm them on the official page.",
+    "official_application_url": "https://www.helsinki.fi/en/admissions-and-education/apply-masters-programmes/scholarships-and-tuition-fees",
+    "eligibility": {
+      "eligible_nationalities": [
+        "All nationalities"
+      ],
+      "min_cgpa": null,
+      "cgpa_note": "Awarded on academic merit",
+      "eligible_fields": [
+        "All Fields"
+      ],
+      "english_requirement_type": "University of Helsinki English requirement",
+      "min_ielts_score": null,
+      "min_toefl_score": null,
+      "requires_professor_acceptance": false,
+      "additional_notes": "For non-EU/EEA applicants who must pay tuition."
+    }
   }
 ]

@@ -51,8 +51,11 @@ export function buildScholarshipWhere(f: ScholarshipFilters, today: Date = start
   }
   if (f.country) and.push({ country: { equals: f.country, mode: "insensitive" } });
   if (f.degree) {
-    // "Master/PhD" scholarships appear for Master or PhD, but not for Bachelor (the old app showed them for everyone).
-    const levels = f.degree === "Bachelor" ? ["Bachelor"] : [f.degree, "Master/PhD"];
+    // Combined levels appear under each level they name: "Master/PhD" for Master or PhD (not Bachelor),
+    // "Bachelor/Master" for Bachelor or Master, and "All levels" everywhere.
+    const levels = f.degree === "Bachelor" ? ["Bachelor", "Bachelor/Master", "All levels"]
+      : f.degree === "Master" ? ["Master", "Master/PhD", "Bachelor/Master", "All levels"]
+      : [f.degree, "Master/PhD", "All levels"];
     and.push({ degree_level: { in: levels } });
   }
   if (f.category) and.push({ scholarship_category: f.category });

@@ -42,18 +42,17 @@ export function ModerationPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Moderation</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900">Review queue</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Review queue</h1>
         <p className="mt-1 text-sm text-slate-600">
           Held posts and replies, plus {queue.reports.length} open {queue.reports.length === 1 ? "report" : "reports"}.
         </p>
       </header>
 
-      {empty && <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">Nothing to review. 🎉</p>}
+      {empty && <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">Nothing to review. 🎉</p>}
 
       {queue.posts.map((p) => (
-        <div key={`p${p.id}`} className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase text-amber-700">Post · {p.status.replace("_", " ")}</p>
+        <div key={`p${p.id}`} className="rounded-xl border border-amber-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-semibold text-amber-700">Post · {p.status.replace("_", " ")}</p>
           <Link to={`/community/${p.id}`} className="mt-1 block font-bold text-slate-900 underline">{p.title}</Link>
           <p className="mt-1 line-clamp-3 text-sm text-slate-700">{p.body}</p>
           <p className="mt-2 text-xs text-slate-500">By {p.author_name} · flags: {p.risk_flags?.join(", ") || "none"}{p.moderation_note ? ` · ${p.moderation_note}` : ""}</p>
@@ -62,8 +61,8 @@ export function ModerationPage() {
       ))}
 
       {queue.replies.map((r) => (
-        <div key={`r${r.id}`} className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase text-amber-700">Reply · {r.status.replace("_", " ")}</p>
+        <div key={`r${r.id}`} className="rounded-xl border border-amber-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-semibold text-amber-700">Reply · {r.status.replace("_", " ")}</p>
           <p className="mt-1 text-xs text-slate-500">On: <Link to={`/community/${r.post.id}`} className="underline">{r.post.title}</Link></p>
           <p className="mt-1 text-sm text-slate-700">{r.body}</p>
           <p className="mt-2 text-xs text-slate-500">By {r.author_name} · flags: {r.risk_flags?.join(", ") || "none"}</p>

@@ -77,6 +77,7 @@ export interface AdminOverview {
   users: { total: number; suspended: number; by_role: Record<Role, number> };
   moderation: { pending_posts: number; pending_replies: number; open_reports: number };
   content: Record<string, { label: string; total: number; needs_review: number }>;
+  assistant?: { running: boolean; ai_enabled: boolean; provider: string | null; model: string | null; last_error: string | null };
   recent_activity: AuditEntry[];
 }
 
@@ -652,7 +653,7 @@ export const api = {
   listDrafts: (docType: string) => request<{ data: DocumentDraft[] }>(`/api/documents/${encodeURIComponent(docType)}/drafts`),
   createDraft: (body: { doc_type: string; action: string; user_input: string; target_university: string; target_program: string }) =>
     request<{ data: DocumentDraft; disclaimer: string; ai_available: boolean }>("/api/documents/drafts", { method: "POST", body: JSON.stringify(body) }),
-  getAssistantInfo: () => request<{ available: boolean; suggestions: string[] }>("/api/assistant/info"),
+  getAssistantInfo: () => request<{ available: boolean; mode?: "ai" | "records" | "off"; suggestions: string[] }>("/api/assistant/info"),
   askAssistant: (message: string, history: { role: "user" | "assistant"; content: string }[]) =>
     request<AssistantReply>("/api/assistant/chat", { method: "POST", body: JSON.stringify({ message, history }) }),
   getCountry: (slug: string) =>

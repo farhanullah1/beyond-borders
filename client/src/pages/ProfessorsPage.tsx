@@ -67,14 +67,13 @@ export function ProfessorsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Professor Finder</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">Find a research supervisor</h1>
+        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Find a research supervisor</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
           Search professors by research area and university, then draft a respectful first email. You always send it yourself.
         </p>
       </header>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5" aria-label="Filters">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 md:p-5" aria-label="Filters">
         <form onSubmit={onSearch} className="flex gap-2">
           <label htmlFor="prof-search" className="sr-only">Search professors</label>
           <input
@@ -148,7 +147,7 @@ export function ProfessorsPage() {
       )}
 
       {!loading && !error && rows.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
           <p className="font-semibold text-slate-800">{hasFilters ? "No professors match these filters." : "No professors have been added yet."}</p>
           <p className="mt-1 text-sm text-slate-500">
             {hasFilters ? "Try a broader search." : "Professors are added after checking their university's faculty pages."}
@@ -162,7 +161,7 @@ export function ProfessorsPage() {
             <li key={p.id}>
               <Link
                 to={`/professors/${p.id}`}
-                className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
               >
                 <div className="flex flex-wrap gap-2">
                   {p.is_demo && <DemoBadge />}

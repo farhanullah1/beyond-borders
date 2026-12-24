@@ -4,19 +4,19 @@ export function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
-/** Open / upcoming / closed, with colour-coded urgency for the deadline. */
+/** Open / upcoming / closed, as an ink date stamp coloured by urgency. */
 export function DeadlineBadge({ s }: { s: Pick<Scholarship, "timeline_status" | "days_until_close" | "opening_date"> }) {
-  let tone = "bg-slate-100 text-slate-700";
+  let tone = "text-slate-500";
   let text = "Closed";
   if (s.timeline_status === "Upcoming") {
-    tone = "bg-sky-50 text-sky-800";
+    tone = "text-sky-700";
     text = `Opens ${formatDate(s.opening_date)}`;
   } else if (s.timeline_status === "Open" && s.days_until_close != null) {
     const d = s.days_until_close;
-    tone = d <= 7 ? "bg-red-50 text-red-700" : d <= 30 ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-800";
+    tone = d <= 7 ? "text-red-600" : d <= 30 ? "text-gold-700" : "text-emerald-700";
     text = d === 0 ? "Closes today" : d === 1 ? "Closes tomorrow" : `Closes in ${d} days`;
   }
-  return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${tone}`}>{text}</span>;
+  return <span className={`bb-stamp ${tone}`}>{text}</span>;
 }
 
 const MATCH_TONE: Record<string, string> = {
@@ -28,7 +28,7 @@ const MATCH_TONE: Record<string, string> = {
 
 export function MatchLabel({ match }: { match: ScholarshipMatch }) {
   return (
-    <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${MATCH_TONE[match.label] ?? MATCH_TONE.Closed}`}>
+    <span className={`inline-flex rounded-md border px-2 py-0.5 text-xs font-medium ${MATCH_TONE[match.label] ?? MATCH_TONE.Closed}`}>
       {match.label}
     </span>
   );
@@ -53,7 +53,7 @@ function List({ title, items, icon, tone }: { title: string; items: string[]; ic
 
 export function MatchPanel({ match }: { match: ScholarshipMatch }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6" aria-labelledby="match-title">
+    <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="match-title">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="match-title" className="text-lg font-bold text-slate-900">Your eligibility check</h2>
         <MatchLabel match={match} />

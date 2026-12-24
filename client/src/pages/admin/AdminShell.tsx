@@ -25,13 +25,10 @@ export function AdminShell({ role, title, subtitle, actions, children }: {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-          Admin console · signed in as {role}
-        </p>
-        <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-2xl md:text-3xl font-bold text-slate-900">{title}</h1>
-            {subtitle && <p className="mt-1 text-sm text-slate-600">{subtitle}</p>}
+            <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">{title}</h1>
+            <p className="mt-1 text-sm text-slate-600">{subtitle ? `${subtitle} ` : ""}<span className="text-slate-400">Signed in as {role}.</span></p>
           </div>
           {actions}
         </div>
@@ -62,7 +59,7 @@ export function AdminShell({ role, title, subtitle, actions, children }: {
 
 export function NoAccess() {
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center">
+    <div className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center">
       <h1 className="text-xl font-bold text-slate-900">Staff only</h1>
       <p className="mt-2 text-sm text-slate-600">This area is for the Beyond Borders team. If you need access, ask an admin to give your account a role.</p>
       <Link to="/dashboard" className="mt-5 inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white">Back to dashboard</Link>

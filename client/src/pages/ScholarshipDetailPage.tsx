@@ -74,7 +74,7 @@ export function ScholarshipDetailPage({ user }: { user: User | null }) {
     return (
       <div className="space-y-4">
         {back}
-        <div className={`rounded-2xl border p-6 text-center ${status === "missing" ? "border-slate-200 bg-white" : "border-red-200 bg-red-50 text-red-700"}`} role={status === "error" ? "alert" : undefined}>
+        <div className={`rounded-xl border p-6 text-center ${status === "missing" ? "border-slate-200 bg-white" : "border-red-200 bg-red-50 text-red-700"}`} role={status === "error" ? "alert" : undefined}>
           {status === "missing" ? "We couldn't find that scholarship." : `Couldn't load this scholarship: ${error}`}
         </div>
       </div>
@@ -88,7 +88,7 @@ export function ScholarshipDetailPage({ user }: { user: User | null }) {
     <article className="space-y-5">
       {back}
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex flex-wrap items-center gap-2">
           <DeadlineBadge s={s} />
           <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">{s.scholarship_category}</span>
@@ -145,7 +145,7 @@ export function ScholarshipDetailPage({ user }: { user: User | null }) {
         <div className="space-y-5 lg:col-span-2">
           {match && <MatchPanel match={match} />}
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6">
             <h2 className="text-lg font-bold text-slate-900">What it covers</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">{s.financial_coverage_summary}</p>
             <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -156,7 +156,7 @@ export function ScholarshipDetailPage({ user }: { user: User | null }) {
             </dl>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6">
             <h2 className="text-lg font-bold text-slate-900">How to apply</h2>
             <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{s.application_procedure}</p>
           </section>
@@ -164,7 +164,7 @@ export function ScholarshipDetailPage({ user }: { user: User | null }) {
 
         <aside className="space-y-5">
           {s.required_documents.length > 0 && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section className="rounded-xl border border-slate-200 bg-white p-5">
               <h2 className="text-lg font-bold text-slate-900">Documents</h2>
               <ul className="mt-3 space-y-2">
                 {s.required_documents.map((doc) => (
@@ -178,7 +178,7 @@ export function ScholarshipDetailPage({ user }: { user: User | null }) {
           )}
 
           {e && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section className="rounded-xl border border-slate-200 bg-white p-5">
               <h2 className="text-lg font-bold text-slate-900">Eligibility</h2>
               <dl className="mt-3 space-y-3 text-sm">
                 {e.eligible_nationalities.length > 0 && (

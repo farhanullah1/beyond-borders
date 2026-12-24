@@ -114,7 +114,7 @@ export function ApplicationEditor({ options, universities, existing, onClose, on
       <button type="button" aria-label="Close" className="absolute inset-0 bg-slate-900/50" onClick={onClose} />
       <div
         ref={dialogRef}
-        className="relative flex max-h-[92vh] w-full max-w-2xl flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-2xl flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-xl"
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <h2 id="editor-title" className="text-lg font-bold text-slate-900">

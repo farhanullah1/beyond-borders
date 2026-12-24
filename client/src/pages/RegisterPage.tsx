@@ -52,7 +52,7 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
       {google && (
         <>
           <GoogleButton href="/api/auth/google" />
-          <div className="my-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <div className="my-5 flex items-center gap-3 text-xs font-semibold text-slate-400">
             <span className="h-px flex-1 bg-slate-200" /> or sign up with email <span className="h-px flex-1 bg-slate-200" />
           </div>
         </>
@@ -66,7 +66,7 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="full_name" className="block text-sm font-medium text-slate-700 mb-1">
-            Full Name
+            Full name
           </label>
           <input
             id="full_name"
@@ -81,7 +81,7 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
-            Email Address
+            Email address
           </label>
           <input
             id="email"
@@ -135,9 +135,9 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white font-semibold text-base shadow-lg shadow-indigo-500/25 transition hover:brightness-110 disabled:opacity-50"
+          className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-base transition disabled:opacity-50"
         >
-          {loading ? "Creating account..." : "Sign Up"}
+          {loading ? "Creating your account…" : "Create account"}
         </button>
       </form>
 

@@ -83,8 +83,7 @@ export function CommunityPage({ user }: { user: User | null }) {
     <div className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Student Community</p>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">Ask students who've been there</h1>
+          <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Ask students who've been there</h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-600">
             Questions, experiences and warnings from other students. Moderated to keep out scams and false promises.
           </p>
@@ -97,7 +96,7 @@ export function CommunityPage({ user }: { user: User | null }) {
         </Link>
       </header>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5" aria-label="Filters">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 md:p-5" aria-label="Filters">
         <form onSubmit={onSearch} className="flex gap-2">
           <label htmlFor="c-search" className="sr-only">Search discussions</label>
           <input
@@ -138,7 +137,7 @@ export function CommunityPage({ user }: { user: User | null }) {
       {loading && <p className="text-sm text-slate-500" aria-live="polite">Loading discussions…</p>}
 
       {!loading && !error && posts.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
           <p className="font-semibold text-slate-800">No discussions found.</p>
           <p className="mt-1 text-sm text-slate-500">Try other filters, or start the conversation yourself.</p>
         </div>
@@ -150,7 +149,7 @@ export function CommunityPage({ user }: { user: User | null }) {
             <li key={p.id}>
               <Link
                 to={`/community/${p.id}`}
-                className="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                className="block rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
               >
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className={`rounded-full px-2.5 py-1 font-semibold ${p.category === "Scam Alerts" ? "bg-red-50 text-red-700" : "bg-slate-100 text-slate-700"}`}>

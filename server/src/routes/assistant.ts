@@ -5,6 +5,7 @@ import { prisma } from "../db/prisma.js";
 import { env } from "../config/env.js";
 import { requireAuth } from "../middleware/auth.js";
 import { callAiService } from "../services/aiClient.js";
+import { aiHealth } from "../services/aiProcess.js";
 import { profileFacts } from "../services/documents.js";
 
 // Module 9: AI study-abroad assistant. Express handles login, limits and the profile;
@@ -39,14 +40,18 @@ export interface AssistantReply {
 
 export const SUGGESTED_QUESTIONS = [
   "How much money do I need for the German blocked account?",
-  "Which scholarships can Pakistani students apply for in Hungary?",
-  "Can I work part-time while studying in Italy?",
-  "What documents do I need for a US student visa?",
-  "How long does the APS certificate take?",
+  "Which fully funded scholarships can Pakistani students get?",
+  "How much bank balance do I need for a UK student visa?",
+  "Can I work part-time while studying in Canada?",
+  "When does the Türkiye Scholarships application open?",
+  "Which countries let me work for 2 years after graduating?",
 ];
 
-assistantRouter.get("/assistant/info", (_req: Request, res: Response) => {
-  res.json({ available: Boolean(env.aiServiceUrl), suggestions: SUGGESTED_QUESTIONS });
+assistantRouter.get("/assistant/info", async (_req: Request, res: Response) => {
+  const health = await aiHealth();
+  // "ai": an AI model writes answers. "records": answers come straight from our records.
+  const mode = !env.aiServiceUrl ? "off" : health.ai_enabled ? "ai" : "records";
+  res.json({ available: Boolean(env.aiServiceUrl), mode, suggestions: SUGGESTED_QUESTIONS });
 });
 
 assistantRouter.post("/assistant/chat", requireAuth, perStudentLimit, async (req: Request, res: Response) => {

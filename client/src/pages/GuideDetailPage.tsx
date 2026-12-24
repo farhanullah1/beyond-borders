@@ -23,7 +23,7 @@ function StepCard({
   const done = Boolean(step.completed);
   const panelId = `step-${step.id}`;
   return (
-    <li className={`rounded-2xl border bg-white shadow-sm transition ${done ? "border-emerald-200" : "border-slate-200"}`}>
+    <li className={`rounded-xl border bg-white shadow-sm transition ${done ? "border-emerald-200" : "border-slate-200"}`}>
       <div className="flex items-start gap-3 p-4 md:p-5">
         {canTick ? (
           <button
@@ -103,7 +103,7 @@ function StepCard({
                   to={step.action_path}
                   className="inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700"
                 >
-                  {step.linked_label} →
+                  {step.linked_label}
                 </Link>
               )}
             </div>
@@ -189,7 +189,7 @@ export function GuideDetailPage({ user }: { user: User | null }) {
     return (
       <div className="space-y-4">
         {back}
-        <div className={`rounded-2xl border p-6 text-center ${status === "missing" ? "border-slate-200 bg-white" : "border-red-200 bg-red-50 text-red-700"}`} role={status === "error" ? "alert" : undefined}>
+        <div className={`rounded-xl border p-6 text-center ${status === "missing" ? "border-slate-200 bg-white" : "border-red-200 bg-red-50 text-red-700"}`} role={status === "error" ? "alert" : undefined}>
           {status === "missing" ? "We couldn't find that guide." : `Couldn't load this guide: ${error}`}
         </div>
       </div>
@@ -202,9 +202,8 @@ export function GuideDetailPage({ user }: { user: User | null }) {
     <article className="space-y-5">
       {back}
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Application guide</p>
-        <h1 className="mt-1 text-2xl font-bold leading-tight text-slate-900 md:text-3xl">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
+        <h1 className="text-2xl font-bold leading-tight text-slate-900 md:text-3xl">
           {guide.country?.flag_emoji && <span className="mr-2" aria-hidden="true">{guide.country.flag_emoji}</span>}
           {guide.title}
         </h1>

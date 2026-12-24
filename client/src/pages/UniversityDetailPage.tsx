@@ -45,7 +45,7 @@ export function UniversityDetailPage() {
     return (
       <div className="space-y-4">
         {back}
-        <div className={`rounded-2xl border p-6 text-center ${status === "missing" ? "border-slate-200 bg-white" : "border-red-200 bg-red-50 text-red-700"}`} role={status === "error" ? "alert" : undefined}>
+        <div className={`rounded-xl border p-6 text-center ${status === "missing" ? "border-slate-200 bg-white" : "border-red-200 bg-red-50 text-red-700"}`} role={status === "error" ? "alert" : undefined}>
           {status === "missing" ? "We couldn't find that university." : `Couldn't load this university: ${error}`}
         </div>
       </div>
@@ -57,7 +57,7 @@ export function UniversityDetailPage() {
     <article className="space-y-5">
       {back}
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex items-start gap-4">
           <UniversityMark initials={uni.initials} large />
           <div className="min-w-0">
@@ -91,7 +91,7 @@ export function UniversityDetailPage() {
       </header>
 
       {ci && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+        <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6">
           <h2 className="text-lg font-bold text-slate-900">Studying in {ci.name}</h2>
           <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-slate-50 p-4">
@@ -108,7 +108,7 @@ export function UniversityDetailPage() {
             to={`/countries/${ci.slug}`}
             className="mt-3 inline-flex min-h-[44px] items-center text-sm font-semibold text-indigo-700 hover:underline"
           >
-            Full {ci.name} guide: visas, work rights, intakes →
+            Full {ci.name} guide: visas, work rights, intakes
           </Link>
         </section>
       )}

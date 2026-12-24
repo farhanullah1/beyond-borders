@@ -46,7 +46,7 @@ export function WorldMap({ countries }: { countries: Country[] }) {
   }, []);
 
   if (!shapes) {
-    return <div className="bb-skeleton aspect-[960/470] w-full rounded-3xl" role="status" aria-label="Loading map" />;
+    return <div className="bb-skeleton aspect-[960/470] w-full rounded-xl" role="status" aria-label="Loading map" />;
   }
 
   const markers: { c: Country; x: number; y: number; lx: number; ly: number }[] = shapes
@@ -55,40 +55,26 @@ export function WorldMap({ countries }: { countries: Country[] }) {
       const c = byNumeric.get(String(Number(f.id)))!;
       const [x, y] = path.centroid(f as GeoPermissibleObjects);
       // Large countries: use their capital area rather than the geometric centre.
-      const fix: Record<string, [number, number]> = { US: [-98, 39], CN: [104, 34] };
+      // (France's shape includes French Guiana and Malaysia's includes Borneo, so fix those too.)
+      const fix: Record<string, [number, number]> = {
+        US: [-98, 39], CN: [104, 34], CA: [-100, 56], FR: [2.4, 46.6], MY: [102, 4.2], NL: [5.3, 52.2], AU: [134, -25],
+      };
       const pos = fix[c.code] ? projection(fix[c.code]) : [x, y];
       return { c, x: pos?.[0] ?? x, y: pos?.[1] ?? y, lx: 0, ly: -14 };
     });
-  // Spread out labels of countries that sit close together (e.g. Germany, Italy, Hungary):
-  // labels fan out to the side with a thin leader line back to the pin.
-  const sorted = [...markers].sort((a, b) => a.y - b.y);
-  const placed: { x: number; y: number }[] = [];
-  for (const m of sorted) {
-    const crowded = markers.filter((o) => o !== m && Math.hypot(o.x - m.x, o.y - m.y) < 60);
-    if (crowded.length) {
-      const rank = [m, ...crowded].sort((a, b) => a.y - b.y).indexOf(m);
-      const left = m.x < 500;
-      m.lx = left ? -70 : 70;
-      m.ly = -46 + rank * 26;
-    }
-    let tries = 0;
-    while (placed.some((p) => Math.abs(p.x - (m.x + m.lx)) < 80 && Math.abs(p.y - (m.y + m.ly)) < 18) && tries++ < 6) m.ly -= 20;
-    placed.push({ x: m.x + m.lx, y: m.y + m.ly });
-  }
+  // Label a pin only when it has room. Pins in busy regions (most of Europe) show their name on
+  // hover or keyboard focus instead, so labels never pile up on top of each other.
+  const labelled = new Set(markers.filter((m) => !markers.some((o) => o !== m && Math.hypot(o.x - m.x, o.y - m.y) < 42)).map((m) => m.c.id));
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-fuchsia-50 shadow-sm dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950" style={{ backgroundColor: "transparent" }}>
+    <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white">
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label="World map of study destinations">
         <defs>
-          <linearGradient id="bb-dest" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#6366f1" />
-            <stop offset="1" stopColor="#d946ef" />
-          </linearGradient>
-          <radialGradient id="bb-glow">
-            <stop offset="0" stopColor="#a855f7" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#a855f7" stopOpacity="0" />
-          </radialGradient>
+          <pattern id="bb-sea" width="8" height="8" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.7" className="fill-slate-200 dark:fill-slate-700" />
+          </pattern>
         </defs>
+        <rect width={W} height={H} fill="url(#bb-sea)" />
         <g>
           {shapes.map((f, i) => {
             const c = byNumeric.get(String(Number(f.id)));
@@ -97,18 +83,13 @@ export function WorldMap({ countries }: { countries: Country[] }) {
               <motion.path
                 key={`${f.id}-${i}`}
                 d={d}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: (i % 40) * 0.008 }}
-                className={c ? "cursor-pointer outline-none" : "fill-slate-200 dark:fill-slate-700/60"}
-                fill={c ? "url(#bb-dest)" : undefined}
+                className={c ? "cursor-pointer fill-indigo-300 outline-none transition-colors hover:fill-indigo-600 focus-visible:fill-gold-500 dark:fill-indigo-500 dark:hover:fill-indigo-300" : "fill-slate-200 dark:fill-slate-700/60"}
                 stroke="currentColor"
                 strokeWidth={0.4}
                 style={{ color: "rgba(255,255,255,0.6)" }}
                 tabIndex={c ? 0 : -1}
                 role={c ? "link" : undefined}
                 aria-label={c ? `${c.name}: open country` : undefined}
-                whileHover={c ? { scale: 1.01, filter: "brightness(1.15)" } : undefined}
                 onMouseMove={(e) => {
                   if (!c) return;
                   const box = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect();
@@ -127,24 +108,22 @@ export function WorldMap({ countries }: { countries: Country[] }) {
             );
           })}
         </g>
-        {/* Pulsing pins on each destination */}
-        {markers.map((m, i) => (
+        {/* A pin on each destination */}
+        {markers.map((m) => (
           <g key={m.c.id} transform={`translate(${m.x} ${m.y})`} className="cursor-pointer" onClick={() => navigate(`/countries/${m.c.slug}`)}>
-            <motion.circle r={22} fill="url(#bb-glow)" initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: [0.6, 1.25, 0.6], opacity: [0.9, 0.15, 0.9] }} transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.3 }} />
-            <motion.circle r={5.5} fill="#fff" stroke="#7c3aed" strokeWidth={2.5} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.6 + i * 0.12, type: "spring", stiffness: 300 }} />
-            {(m.lx !== 0 || m.ly !== -14) && (
-              <motion.line x1={0} y1={0} x2={m.lx} y2={m.ly + 4} stroke="#7c3aed" strokeWidth={1.2} strokeDasharray="3 3" initial={{ opacity: 0 }} animate={{ opacity: 0.7 }} transition={{ delay: 0.8 + i * 0.12, duration: 0.5 }} />
+            <circle r={5} fill="#ffffff" stroke="#D33A2C" strokeWidth={2.5} />
+            {labelled.has(m.c.id) && (
+              <text y={-11} textAnchor="middle" className="bb-map-label pointer-events-none select-none text-[12.5px] font-semibold" style={{ paintOrder: "stroke", strokeWidth: 3.5 }}>
+                {m.c.name}
+              </text>
             )}
-            <motion.text x={m.lx} y={m.ly} textAnchor={m.lx < 0 ? "end" : m.lx > 0 ? "start" : "middle"} className="bb-map-label pointer-events-none select-none text-[13px] font-bold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 + i * 0.12 }} style={{ paintOrder: "stroke", strokeWidth: 3.5 }}>
-              {m.c.flag_emoji} {m.c.name}
-            </motion.text>
           </g>
         ))}
       </svg>
 
       {hover && (
         <div
-          className="pointer-events-none absolute z-10 w-56 -translate-x-1/2 -translate-y-[115%] rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl"
+          className="pointer-events-none absolute z-10 w-56 -translate-x-1/2 -translate-y-[115%] rounded-lg border border-slate-200 bg-white p-3 shadow-float"
           style={{ left: `${Math.min(85, Math.max(15, hover.x))}%`, top: `${Math.max(30, hover.y)}%` }}
         >
           <p className="font-bold text-slate-900">
@@ -152,12 +131,12 @@ export function WorldMap({ countries }: { countries: Country[] }) {
           </p>
           <p className="mt-1 text-xs text-slate-600">Tuition: {usd(hover.c.tuition_min_usd)}–{usd(hover.c.tuition_max_usd)} / year</p>
           <p className="text-xs text-slate-600">Living: {usd(hover.c.living_cost_monthly_min_usd)}–{usd(hover.c.living_cost_monthly_max_usd)} / month</p>
-          <p className="mt-1 text-xs font-semibold text-indigo-700">Click to explore →</p>
+          <p className="mt-1 text-xs font-semibold text-indigo-700">Open the country page</p>
         </div>
       )}
 
       <div className="pointer-events-none absolute bottom-3 left-4 flex items-center gap-2 text-xs font-medium text-slate-600">
-        <span className="h-3 w-3 rounded-sm bg-gradient-to-br from-indigo-500 to-fuchsia-500" /> Study destinations on Beyond Borders
+        <span className="h-3 w-3 rounded-sm bg-indigo-300 dark:bg-indigo-500" /> Destinations with guides on Beyond Borders
       </div>
     </div>
   );

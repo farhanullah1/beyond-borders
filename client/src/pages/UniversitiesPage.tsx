@@ -59,14 +59,13 @@ export function UniversitiesPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">University Explorer</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">Find universities</h1>
+        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Find universities</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
           Browse universities in our study destinations and go straight to their official websites.
         </p>
       </header>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5" aria-label="Filters">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 md:p-5" aria-label="Filters">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <form onSubmit={onSearch} className="flex gap-2 md:col-span-2">
             <label htmlFor="uni-search" className="sr-only">Search universities</label>
@@ -120,7 +119,7 @@ export function UniversitiesPage() {
       )}
 
       {!loading && !error && universities.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
           <p className="font-semibold text-slate-800">No universities match your search.</p>
           <p className="mt-1 text-sm text-slate-500">Try another name, city or country.</p>
         </div>
@@ -132,13 +131,13 @@ export function UniversitiesPage() {
             <li key={u.id}>
               <Link
                 to={`/universities/${u.id}`}
-                className="flex h-full items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                className="flex h-full items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
               >
                 <UniversityMark initials={u.initials} />
                 <div className="min-w-0">
                   <h2 className="font-bold leading-snug text-slate-900">{u.name}</h2>
                   <p className="mt-1 text-sm text-slate-600">{[u.city, u.country].filter(Boolean).join(", ")}</p>
-                  <span className="mt-3 inline-block text-sm font-semibold text-indigo-700">View details →</span>
+                  <span className="mt-3 inline-block text-sm font-semibold text-indigo-700">View details</span>
                 </div>
               </Link>
             </li>

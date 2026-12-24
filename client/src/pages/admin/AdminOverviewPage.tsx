@@ -28,8 +28,10 @@ export function AdminOverviewPage({ user }: { user: User }) {
             <Stat label="Records to recheck" value={needsReview.reduce((n, [, c]) => n + c.needs_review, 0)} tone={needsReview.length ? "amber" : undefined} />
           </section>
 
+          {isAdmin && data.assistant && <AssistantStatus status={data.assistant} />}
+
           {isAdmin && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5">
+            <section className="rounded-xl border border-slate-200 bg-white p-5">
               <h2 className="text-lg font-semibold text-slate-900">Content health</h2>
               <p className="mt-1 text-sm text-slate-600">Records not yet verified against an official source, or past their review date.</p>
               <ul className="mt-4 divide-y divide-slate-100">
@@ -51,10 +53,10 @@ export function AdminOverviewPage({ user }: { user: User }) {
           )}
 
           {isAdmin && data.recent_activity.length > 0 && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5">
+            <section className="rounded-xl border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-semibold text-slate-900">Recent activity</h2>
-                <Link to="/admin/audit" className="text-sm font-medium text-indigo-700">Full audit log →</Link>
+                <Link to="/admin/audit" className="text-sm font-medium text-indigo-700">Full audit log</Link>
               </div>
               <ul className="mt-3 space-y-2 text-sm">
                 {data.recent_activity.map((a) => (
@@ -78,11 +80,34 @@ export function AdminOverviewPage({ user }: { user: User }) {
 function Stat({ label, value, hint, tone, to }: { label: string; value: number; hint?: string; tone?: "amber"; to?: string }) {
   const body = (
     <>
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="text-xs font-medium text-slate-500">{label}</p>
       <p className={`mt-1 text-3xl font-bold ${tone === "amber" ? "text-amber-700" : "text-slate-900"}`}>{value}</p>
       {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
     </>
   );
-  const cls = "block rounded-2xl border border-slate-200 bg-white p-4";
+  const cls = "block rounded-xl border border-slate-200 bg-white p-4";
   return to ? <Link to={to} className={`${cls} hover:border-indigo-300`}>{body}</Link> : <div className={cls}>{body}</div>;
+}
+
+/** Whether the study-abroad assistant is running, and whether an AI model writes its answers. */
+function AssistantStatus({ status }: { status: NonNullable<AdminOverview["assistant"]> }) {
+  const state = !status.running ? "off" : status.ai_enabled ? (status.last_error ? "error" : "ai") : "records";
+  const tone = { off: "border-red-200 bg-red-50", error: "border-amber-200 bg-amber-50", ai: "border-emerald-200 bg-emerald-50", records: "border-sky-200 bg-sky-50" }[state];
+  return (
+    <section className={`rounded-xl border p-5 ${tone}`} aria-labelledby="h-assistant">
+      <h2 id="h-assistant" className="text-lg font-semibold text-slate-900">Study-abroad assistant</h2>
+      {state === "off" && <p className="mt-1 text-sm text-slate-700">The assistant isn't running. It starts with the server after a deploy; check the deploy log if it stays off.</p>}
+      {state === "records" && (
+        <p className="mt-1 text-sm text-slate-700">
+          Running, answering straight from Beyond Borders' records. To let an AI model write the answers, add one API key (for example GROQ_API_KEY or GEMINI_API_KEY, both free) in the web service's environment settings on Render, then redeploy.
+        </p>
+      )}
+      {state === "ai" && <p className="mt-1 text-sm text-slate-700">Running with {status.provider}{status.model ? ` (${status.model})` : ""}. Answers are written by AI from the platform's records.</p>}
+      {state === "error" && (
+        <p className="mt-1 text-sm text-slate-700">
+          {status.provider} is set up, but the last call failed ({status.last_error}). Students still get answers from the records. Check the API key on Render.
+        </p>
+      )}
+    </section>
+  );
 }

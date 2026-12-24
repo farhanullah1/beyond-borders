@@ -2,6 +2,8 @@
 import os
 from dataclasses import dataclass
 
+from .llm import ORDER, PROVIDERS
+
 
 def _load_dotenv(path: str = ".env") -> None:
     """Minimal .env loader so the service runs without extra packages. Real env vars win."""
@@ -20,23 +22,65 @@ def _load_dotenv(path: str = ".env") -> None:
 class Settings:
     database_url: str
     service_token: str
-    xai_api_key: str
-    xai_model: str
-    xai_base_url: str
+    # Kept for older .env files: an xAI key on its own still switches Grok on.
+    xai_api_key: str = ""
+    xai_model: str = ""
+    xai_base_url: str = "https://api.x.ai/v1"
     max_context_docs: int = 6
+    # The AI provider in use: anthropic | xai | groq | gemini | openai ("" = none).
+    provider: str = ""
+    api_key: str = ""
+    model: str = ""  # "" = pick a current model automatically
+    base_url: str = ""
+
+    def llm_choice(self) -> tuple[str, str, str, str] | None:
+        """(provider, api key, model, base url), or None when no AI key is set."""
+        if self.provider and self.api_key:
+            return self.provider, self.api_key, self.model, self.base_url or PROVIDERS[self.provider]["base_url"]
+        if self.xai_api_key:
+            return "xai", self.xai_api_key, self.xai_model, self.xai_base_url or PROVIDERS["xai"]["base_url"]
+        return None
 
     @property
     def llm_enabled(self) -> bool:
-        return bool(self.xai_api_key and self.xai_model)
+        return self.llm_choice() is not None
+
+
+def _pick_provider() -> tuple[str, str]:
+    """AI_PROVIDER if its key is set, otherwise the first provider that has a key."""
+    def key_for(name: str) -> str:
+        for var in PROVIDERS[name]["keys"]:
+            value = os.getenv(var, "").strip()
+            if value:
+                return value
+        return ""
+
+    wanted = os.getenv("AI_PROVIDER", "").strip().lower()
+    if wanted in PROVIDERS and key_for(wanted):
+        return wanted, key_for(wanted)
+    for name in ORDER:
+        key = key_for(name)
+        if key:
+            return name, key
+    return "", ""
 
 
 def get_settings() -> Settings:
     _load_dotenv()
+    provider, key = _pick_provider()
+    model = os.getenv("AI_MODEL", "").strip()
+    if not model and provider == "xai":
+        model = os.getenv("XAI_MODEL", "").strip()
+    try:
+        max_docs = max(2, min(12, int(os.getenv("AI_MAX_CONTEXT_DOCS", "6"))))
+    except ValueError:
+        max_docs = 6
     return Settings(
         database_url=os.getenv("DATABASE_URL", ""),
         service_token=os.getenv("AI_SERVICE_TOKEN", ""),
-        xai_api_key=os.getenv("XAI_API_KEY", ""),
-        # Pick a current model id from https://console.x.ai (names change often).
-        xai_model=os.getenv("XAI_MODEL", ""),
-        xai_base_url=os.getenv("XAI_BASE_URL", "https://api.x.ai/v1"),
+        provider=provider,
+        api_key=key,
+        model=model,
+        base_url=os.getenv("AI_BASE_URL", "").strip(),
+        max_context_docs=max_docs,
     )

@@ -52,11 +52,15 @@ class FakeCursor:
     def __init__(self):
         self.calls = []
 
-    def execute(self, sql, params):
+    def execute(self, sql, params=None):
         self.calls.append((sql, params))
+        self.last = sql
 
     def fetchall(self):
-        return [("Germany", "Free tuition at most public universities.", "/countries/germany", None, False, 0.4, "Germany")]
+        if self.last.startswith("SELECT name FROM countries"):
+            return [("Germany",), ("Japan",)]
+        return [("Germany", "Free tuition at most public universities.", "/countries/germany", None, False, 0.4, "Germany",
+                 {"Tuition": "Free at most public universities", "Living costs": None})]
 
     def __enter__(self):
         return self
@@ -86,8 +90,11 @@ def test_retrieve_passes_user_text_as_a_parameter_never_as_sql():
     assert docs
     for sql, params in conn.cur.calls:
         assert "DROP TABLE" not in sql
+        if params is None:  # the list of destination names
+            continue
         assert params["q"] == evil
         assert params["countries"] == ["Germany"]
+    assert docs[0].meta["facts"] == {"Tuition": "Free at most public universities"}
 
 
 def test_retrieve_skips_empty_questions():
@@ -200,3 +207,79 @@ def test_sources_list_each_page_once():
     r = client(retriever=lambda q: [blocked, dup, Doc("guide_step", "Step 5", "y", "/guides/hungary", None, False, 0.4)])
     links = [s["link"] for s in r.post("/chat", json={"message": "hungary steps"}, headers=H).json()["sources"]]
     assert links == ["/visa/de", "/guides/hungary"]
+
+
+# ------------------------------------------------------------------ new destinations, providers and answers
+
+from app.config import _pick_provider  # noqa: E402
+from app.llm import choose_model, split_system  # noqa: E402
+from app.main import libpq_url  # noqa: E402
+
+
+def test_detects_new_destinations_and_admin_added_ones():
+    assert detect_countries("Is the UK or Turkey cheaper?") == ["United Kingdom", "Türkiye"]
+    assert detect_countries("Dutch universities and Korean scholarships") == ["South Korea", "Netherlands"]
+    assert detect_countries("Studying in Portugal", known=["Portugal", "Germany"]) == ["Portugal"]
+
+
+def test_answer_without_ai_lists_key_facts():
+    visa = Doc("visa", "United Kingdom: Student visa", "long text", "/visa/gb", None, verified=False, score=0.9,
+               meta={"facts": {"Money to show": "£1,203 / month", "Processing time": "About 3 weeks"}})
+    text = records_only_answer([visa], "how much money for uk visa")
+    assert "**United Kingdom: Student visa**" in text
+    assert "- Money to show: £1,203 / month" in text
+    assert "not yet verified" in text
+
+
+def test_picks_a_current_chat_model_from_the_providers_list():
+    groq = ["whisper-large-v3", "meta-llama/llama-guard-4-12b", "openai/gpt-oss-120b", "llama-3.1-8b-instant"]
+    assert choose_model(groq, ("llama-3.3-70b-versatile", "gpt-oss-120b", "llama")) == "openai/gpt-oss-120b"
+    gemini = ["models/gemini-2.5-flash-image", "models/gemini-2.5-flash-lite", "models/gemini-2.5-flash"]
+    assert choose_model(gemini, ("gemini-2.5-flash",)) == "gemini-2.5-flash"
+    assert choose_model(["text-embedding-3-small"], ("gpt-5-mini",)) is None
+
+
+def test_system_text_is_merged_and_conversation_starts_with_the_student():
+    system, turns = split_system([
+        {"role": "system", "content": "rules"}, {"role": "system", "content": "records"},
+        {"role": "assistant", "content": "hello"}, {"role": "user", "content": "a"}, {"role": "user", "content": "b"},
+    ])
+    assert system == "rules\n\nrecords"
+    assert turns == [{"role": "user", "content": "a\n\nb"}]
+
+
+def test_provider_is_chosen_from_whichever_key_is_set(monkeypatch):
+    for var in ("AI_PROVIDER", "ANTHROPIC_API_KEY", "CLAUDE_API_KEY", "XAI_API_KEY", "GROK_API_KEY", "GROQ_API_KEY",
+                "GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY"):
+        monkeypatch.delenv(var, raising=False)
+    assert _pick_provider() == ("", "")
+    monkeypatch.setenv("GROQ_API_KEY", "g")
+    monkeypatch.setenv("GEMINI_API_KEY", "m")
+    assert _pick_provider() == ("groq", "g")
+    monkeypatch.setenv("AI_PROVIDER", "gemini")
+    assert _pick_provider() == ("gemini", "m")
+
+
+def test_prisma_only_url_settings_are_removed():
+    assert libpq_url("postgresql://u:p@h/db?schema=public&sslmode=require") == "postgresql://u:p@h/db?sslmode=require"
+    assert libpq_url("postgresql://u:p@h/db") == "postgresql://u:p@h/db"
+
+
+def test_health_reports_the_ai_model_without_the_key():
+    from app.llm import Assistant
+
+    a = Assistant("groq", "secret-key", "llama-3.3-70b-versatile", "https://api.groq.com/openai/v1")
+    app_ = create_app(SETTINGS, llm=a, retriever=lambda q: [])
+    body = TestClient(app_).get("/health").json()
+    assert body["llm"] is True and body["provider"] == "Groq" and body["model"] == "llama-3.3-70b-versatile"
+    assert "secret-key" not in str(body)
+
+
+def test_answers_without_ai_stay_on_the_country_asked_about():
+    from app.retrieval import focus_docs
+
+    uk = Doc("visa", "United Kingdom: Student visa", "x", "/visa/gb", None, verified=False, score=0.9, meta={"country": "United Kingdom"})
+    kr = Doc("visa", "South Korea: D-2 visa", "x", "/visa/kr", None, verified=False, score=0.8, meta={"country": "South Korea"})
+    guide = Doc("guide_step", "General guide", "x", "/guides/general", None, verified=False, score=0.7, meta={"country": None})
+    assert [d.title for d in focus_docs([uk, kr, guide], "UK visa money?")] == ["United Kingdom: Student visa"]
+    assert len(focus_docs([uk, kr, guide], "student visa money?")) == 3

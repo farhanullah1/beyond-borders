@@ -32,8 +32,7 @@ export function GuidesPage({ user }: { user: User | null }) {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Application Guide</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">Your application, step by step</h1>
+        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Your application, step by step</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
           Fourteen steps from choosing a country to arriving, with the documents you'll need at each stage.
           {user ? " Tick steps off as you go and we'll remember where you are." : " Log in to track your progress."}
@@ -50,9 +49,9 @@ export function GuidesPage({ user }: { user: User | null }) {
       {general && (
         <Link
           to={`/guides/${general.slug}`}
-          className="block rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-600 to-indigo-700 p-6 text-white shadow-sm transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300 md:p-8"
+          className="block rounded-xl bg-ink-900 p-6 text-white transition-colors hover:bg-[#13304f] focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300 dark:bg-[#0d1f36] md:p-8"
         >
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-200">Start here</p>
+          <p className="text-xs font-semibold text-indigo-200">Start here</p>
           <h2 className="mt-1 text-xl font-bold md:text-2xl">{general.title}</h2>
           {general.summary && <p className="mt-2 max-w-2xl text-sm text-indigo-100">{general.summary}</p>}
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-indigo-100">
@@ -80,7 +79,7 @@ export function GuidesPage({ user }: { user: User | null }) {
               <li key={g.id}>
                 <Link
                   to={`/guides/${g.slug}`}
-                  className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                  className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-bold leading-snug text-slate-900">
@@ -99,7 +98,7 @@ export function GuidesPage({ user }: { user: User | null }) {
                         </p>
                       </>
                     ) : (
-                      <p className="text-sm font-semibold text-indigo-700">{g.step_count} steps →</p>
+                      <p className="text-sm font-semibold text-indigo-700">{g.step_count} steps</p>
                     )}
                   </div>
                 </Link>

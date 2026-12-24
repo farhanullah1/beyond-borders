@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { api, type AssistantSource, type User } from "../api/client";
+import { Icon } from "../components/ui/Icon";
 import { isAvailable } from "../lib/routes";
 
 interface Message {
@@ -11,21 +12,60 @@ interface Message {
   error?: boolean;
 }
 
+/** Turns the assistant's light Markdown (paragraphs, "- " lists, numbered lists, **bold**) into
+ * elements. Nothing is parsed as HTML, so text from the model can never inject markup. */
+function inline(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <strong key={i} className="font-semibold text-slate-900">{part.slice(2, -2)}</strong> : part
+  );
+}
+
+export function RichText({ text }: { text: string }) {
+  const blocks: JSX.Element[] = [];
+  let list: { ordered: boolean; items: string[] } | null = null;
+  const flush = () => {
+    if (!list) return;
+    const Tag = list.ordered ? "ol" : "ul";
+    blocks.push(
+      <Tag key={blocks.length} className={`my-2 space-y-1 pl-5 ${list.ordered ? "list-decimal" : "list-disc"} marker:text-slate-400`}>
+        {list.items.map((item, i) => <li key={i}>{inline(item)}</li>)}
+      </Tag>
+    );
+    list = null;
+  };
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    const bullet = /^[-*•]\s+(.*)$/.exec(line);
+    const numbered = /^\d+[.)]\s+(.*)$/.exec(line);
+    if (bullet || numbered) {
+      const ordered = Boolean(numbered);
+      if (list && list.ordered !== ordered) flush();
+      if (!list) list = { ordered, items: [] };
+      list.items.push((bullet ?? numbered)![1]);
+      continue;
+    }
+    flush();
+    if (line) blocks.push(<p key={blocks.length} className="my-1.5">{inline(line)}</p>);
+  }
+  flush();
+  return <div className="break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">{blocks}</div>;
+}
+
 function Sources({ sources }: { sources: AssistantSource[] }) {
   if (sources.length === 0) return null;
   return (
     <div className="mt-3 border-t border-slate-200 pt-2">
-      <p className="text-xs font-semibold text-slate-500">From Beyond Borders</p>
+      <p className="text-xs font-medium text-slate-500">Pages used for this answer</p>
       <ul className="mt-1 flex flex-wrap gap-1.5">
         {sources.map((s) => (
           <li key={s.link}>
             {isAvailable(s.link) ? (
-              <Link to={s.link} className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:border-indigo-400">
+              <Link to={s.link} className="inline-flex min-h-[34px] items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:border-indigo-400">
                 {s.title.length > 48 ? `${s.title.slice(0, 46)}…` : s.title}
                 {!s.verified && <span className="text-amber-600" title="Not yet verified">•</span>}
               </Link>
             ) : (
-              <span className="inline-flex min-h-[36px] items-center rounded-full border border-slate-200 px-3 text-xs text-slate-600">{s.title}</span>
+              <span className="inline-flex min-h-[34px] items-center rounded-md border border-slate-200 px-2.5 text-xs text-slate-600">{s.title}</span>
             )}
           </li>
         ))}
@@ -43,6 +83,7 @@ export function AssistantPage({ user }: { user: User | null }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [available, setAvailable] = useState(true);
+  const [mode, setMode] = useState<"ai" | "records" | "off">("records");
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -52,6 +93,7 @@ export function AssistantPage({ user }: { user: User | null }) {
       .getAssistantInfo()
       .then((r) => {
         setAvailable(r.available);
+        setMode(r.mode ?? (r.available ? "records" : "off"));
         setSuggestions(r.suggestions);
       })
       .catch(() => setAvailable(false));
@@ -85,39 +127,42 @@ export function AssistantPage({ user }: { user: User | null }) {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">Study-abroad assistant</h1>
-        <p className="mt-2 text-sm text-slate-600">Ask about countries, scholarships, visas and applications. Answers come from Beyond Borders' own guides, with links.</p>
-        <Link to="/login" className="mt-5 inline-flex min-h-[48px] items-center rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white">Log in to ask a question</Link>
+      <div className="mx-auto max-w-xl rounded-xl border border-slate-200 bg-white p-8 text-center">
+        <h1 className="text-[1.75rem] font-bold text-slate-900">Ask about studying abroad</h1>
+        <p className="mt-2 text-sm text-slate-600">Ask about countries, scholarships, visas and applications. Answers come from Beyond Borders' own guides, with links to check.</p>
+        <Link to="/login" className="mt-5 inline-flex min-h-[48px] items-center rounded-lg bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700">Log in to ask a question</Link>
       </div>
     );
   }
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col">
-      <header className="mb-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">AI Assistant</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">Ask about studying abroad</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Answers are based on Beyond Borders' guides and your profile, with links to check. It can't guarantee admission or a visa.
+      <header className="mb-5">
+        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Ask about studying abroad</h1>
+        <p className="mt-2 text-[15px] text-slate-600">
+          {mode === "ai"
+            ? "Answers are written by AI from Beyond Borders' guides and your profile, with the pages it used listed underneath."
+            : "Answers come straight from Beyond Borders' guides, with the pages they come from listed underneath."}{" "}
+          Nothing here can guarantee admission, a scholarship or a visa.
         </p>
       </header>
 
       {!available && (
         <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          The assistant isn't switched on yet. You can still browse <Link to="/countries" className="font-semibold underline">Countries</Link>,{" "}
+          The assistant isn't switched on yet. You can still browse <Link to="/explore" className="font-semibold underline">Explore</Link>,{" "}
           <Link to="/scholarships" className="font-semibold underline">Scholarships</Link> and <Link to="/visa" className="font-semibold underline">Visa</Link>.
         </p>
       )}
 
       <section aria-label="Conversation" aria-live="polite" className="space-y-3 pb-4">
         {messages.length === 0 && available && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm font-semibold text-slate-900">Try asking:</p>
-            <ul className="mt-3 space-y-2">
+          <div className="rounded-xl border border-slate-200 bg-white">
+            <p className="border-b border-slate-100 px-5 py-3 text-sm font-semibold text-slate-900">Questions other students ask</p>
+            <ul className="divide-y divide-slate-100">
               {suggestions.map((s) => (
                 <li key={s}>
-                  <button type="button" onClick={() => ask(s)} className="min-h-[44px] w-full rounded-xl border border-slate-200 px-4 py-2 text-left text-sm text-slate-700 hover:border-indigo-300 hover:bg-indigo-50">
+                  <button type="button" onClick={() => ask(s)} className="flex min-h-[48px] w-full items-center gap-3 px-5 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-indigo-50 hover:text-slate-900">
+                    <Icon name="chat" className="h-4 w-4 shrink-0 text-indigo-600" />
                     {s}
                   </button>
                 </li>
@@ -129,15 +174,18 @@ export function AssistantPage({ user }: { user: User | null }) {
         {messages.map((m, i) => (
           <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
             <div
-              className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm sm:max-w-[80%] ${
+              className={`max-w-[92%] px-4 py-3 text-[15px] leading-relaxed sm:max-w-[82%] ${
                 m.role === "user"
-                  ? "bg-indigo-600 text-white"
+                  ? "rounded-xl rounded-br-sm bg-ink-900 text-white dark:bg-avion-600"
                   : m.error
-                    ? "border border-red-200 bg-red-50 text-red-800"
-                    : "border border-slate-200 bg-white text-slate-800"
+                    ? "rounded-xl rounded-bl-sm border border-red-200 bg-red-50 text-red-800"
+                    : "rounded-xl rounded-bl-sm border border-slate-200 bg-white text-slate-800"
               }`}
             >
-              <p className="whitespace-pre-line break-words">{m.content}</p>
+              {m.role === "assistant" && !m.error ? <RichText text={m.content} /> : <p className="whitespace-pre-line break-words">{m.content}</p>}
+              {m.role === "assistant" && !m.error && (
+                <p className="mt-2 text-[11px] text-slate-400">{m.usedAi ? "Written by AI from the pages below" : "Taken straight from the pages below"}</p>
+              )}
               {m.role === "assistant" && m.sources && <Sources sources={m.sources} />}
             </div>
           </div>
@@ -145,13 +193,20 @@ export function AssistantPage({ user }: { user: User | null }) {
 
         {busy && (
           <div className="flex justify-start">
-            <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 shadow-sm">Looking that up…</div>
+            <div className="flex items-center gap-2 rounded-xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500" role="status">
+              <span className="flex gap-1" aria-hidden="true">
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.2s]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.1s]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" />
+              </span>
+              Looking that up
+            </div>
           </div>
         )}
         <div ref={endRef} />
       </section>
 
-      <form onSubmit={onSubmit} className="sticky bottom-16 z-20 flex gap-2 border-t border-slate-200 bg-slate-50/95 py-3 backdrop-blur lg:bottom-0">
+      <form onSubmit={onSubmit} className="sticky bottom-16 z-20 -mx-4 flex gap-2 border-t border-slate-200 bg-paper/95 px-4 py-3 dark:bg-[#0a1626]/95 lg:bottom-0">
         <label htmlFor="ask" className="sr-only">Your question</label>
         <input
           id="ask"
@@ -160,9 +215,9 @@ export function AssistantPage({ user }: { user: User | null }) {
           maxLength={1000}
           disabled={!available}
           placeholder="Ask about a country, scholarship or visa"
-          className="min-h-[48px] min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 disabled:opacity-60"
+          className="min-h-[48px] min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 text-[15px] focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100 disabled:opacity-60"
         />
-        <button type="submit" disabled={busy || !input.trim() || !available} className="min-h-[48px] rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">
+        <button type="submit" disabled={busy || !input.trim() || !available} className="min-h-[48px] rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">
           Ask
         </button>
       </form>

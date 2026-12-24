@@ -43,7 +43,7 @@ export function LoginPage({ onAuth }: LoginPageProps) {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
-            Email Address
+            Email address
           </label>
           <input
             id="email"
@@ -74,9 +74,9 @@ export function LoginPage({ onAuth }: LoginPageProps) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white font-semibold text-base shadow-lg shadow-indigo-500/25 transition hover:brightness-110 disabled:opacity-50"
+          className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-base transition disabled:opacity-50"
         >
-          {loading ? "Logging in..." : "Log In"}
+          {loading ? "Logging in..." : "Log in"}
         </button>
       </form>
 

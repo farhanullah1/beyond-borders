@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, type Scholarship, type ScholarshipMatch, type User } from "../api/client";
 import { DeadlineBadge, MatchLabel } from "../components/ScholarshipBits";
 import { ProgressRing } from "../components/ui/Motion";
+import { Icon } from "../components/ui/Icon";
 import { VerificationBadge } from "../components/VerificationBadge";
 
 type Row = Scholarship & { match?: ScholarshipMatch };
@@ -14,7 +15,7 @@ function ScholarshipCard({ s }: { s: Row }) {
   return (
     <Link
       to={`/scholarships/${s.id}`}
-      className="bb-lift flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+      className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-avion-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -23,11 +24,13 @@ function ScholarshipCard({ s }: { s: Row }) {
         </div>
         {s.match && s.timeline_status !== "Closed" && <ProgressRing value={s.match.score} size={54} stroke={6} sublabel="match" />}
       </div>
-      <h2 className="mt-3 font-bold leading-snug text-slate-900">{s.name}</h2>
-      <p className="mt-1 text-sm text-slate-600">
-        {s.funding_organization} · {s.country}
+      <h2 className="mt-4 text-[17px] font-bold leading-snug text-slate-900">{s.name}</h2>
+      <p className="mt-1 text-sm text-slate-600">{s.funding_organization}</p>
+      <p className="mt-1 flex items-center gap-1 text-sm text-slate-500">
+        <Icon name="pin" className="h-3.5 w-3.5" /> {s.country}
       </p>
-      <dl className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3 text-sm">
+      <div className="flex-1" />
+      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3 text-sm">
         <div>
           <dt className="text-xs text-slate-500">Funding</dt>
           <dd className="font-medium text-slate-800">{s.scholarship_category}</dd>
@@ -39,7 +42,7 @@ function ScholarshipCard({ s }: { s: Row }) {
       </dl>
       <div className="mt-4 flex items-center justify-between gap-2">
         <VerificationBadge compact status={s.verification_status} needsReview={s.needs_review} lastVerifiedAt={s.last_verified_at} />
-        <span className="text-sm font-semibold text-indigo-700">Details →</span>
+        <span className="text-sm font-semibold text-indigo-700">View details</span>
       </div>
     </Link>
   );
@@ -104,8 +107,8 @@ export function ScholarshipsPage({ user }: { user: User | null }) {
       role="tab"
       aria-selected={view === v}
       onClick={() => setParams(v === "matches" ? new URLSearchParams({ view: "matches" }) : new URLSearchParams(), { replace: true })}
-      className={`min-h-[44px] flex-1 rounded-lg px-4 text-sm font-semibold sm:flex-none ${
-        view === v ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
+      className={`relative min-h-[44px] flex-1 px-4 text-sm font-medium sm:flex-none ${
+        view === v ? "text-slate-900 after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-t after:bg-indigo-600" : "text-slate-500 hover:text-slate-900"
       }`}
     >
       {label}
@@ -117,15 +120,14 @@ export function ScholarshipsPage({ user }: { user: User | null }) {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Scholarship Finder</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">Find funding for your studies</h1>
+        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Find funding for your studies</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
           Open and upcoming scholarships, with deadlines and an eligibility check based on your profile.
         </p>
       </header>
 
       {user ? (
-        <div className="flex gap-1 rounded-xl bg-slate-100 p-1 sm:inline-flex" role="tablist" aria-label="Scholarship view">
+        <div className="flex gap-1 border-b border-slate-200" role="tablist" aria-label="Scholarship view">
           {tab("browse", "Browse all")}
           {tab("matches", "My matches")}
         </div>
@@ -136,7 +138,7 @@ export function ScholarshipsPage({ user }: { user: User | null }) {
       )}
 
       {view === "browse" && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5" aria-label="Filters">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 md:p-5" aria-label="Filters">
           <form onSubmit={onSearch} className="flex gap-2">
             <label htmlFor="sch-search" className="sr-only">Search scholarships</label>
             <input
@@ -218,7 +220,7 @@ export function ScholarshipsPage({ user }: { user: User | null }) {
       )}
 
       {!loading && !error && rows.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
           <p className="font-semibold text-slate-800">No scholarships found.</p>
           <p className="mt-1 text-sm text-slate-500">Try different filters, or tick "Show closed scholarships".</p>
         </div>

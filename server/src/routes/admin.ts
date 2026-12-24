@@ -1,4 +1,5 @@
 import { Router, type Request, type Response } from "express";
+import { aiHealth } from "../services/aiProcess.js";
 import rateLimit from "express-rate-limit";
 import { z, type ZodError } from "zod";
 import { prisma } from "../db/prisma.js";
@@ -111,6 +112,7 @@ adminRouter.get("/admin/overview", requireRole("moderator"), async (req: Request
     },
     moderation: { pending_posts: pendingPosts, pending_replies: pendingReplies, open_reports: openReports },
     content,
+    assistant: await aiHealth(),
     recent_activity: recent,
   });
 });

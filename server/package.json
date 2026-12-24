@@ -11,7 +11,8 @@
     "prisma:migrate": "prisma migrate dev",
     "seed": "tsx prisma/seed.ts",
     "test": "vitest run",
-    "start:prod": "prisma db push --skip-generate && tsx prisma/seedIfEmpty.ts && tsx src/index.ts"
+    "start:prod": "prisma db push --skip-generate && tsx prisma/seedIfEmpty.ts && (tsx prisma/syncContent.ts || true) && tsx src/index.ts",
+    "sync-content": "tsx prisma/syncContent.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

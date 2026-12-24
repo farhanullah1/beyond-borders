@@ -35,7 +35,7 @@ export function ProfilePage({ user, onCompletionChange, onLogout }: ProfilePageP
   useEffect(() => {
     if (new URLSearchParams(location.search).get("welcome") === "1") {
       celebrate();
-      toast({ title: `Welcome to Beyond Borders! 🎉`, body: "Add a few details below to unlock your matches.", tone: "success" });
+      toast({ title: `Welcome to Beyond Borders`, body: "Add a few details below to unlock your matches.", tone: "success" });
       navigate({ search: "" }, { replace: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -61,27 +61,23 @@ export function ProfilePage({ user, onCompletionChange, onLogout }: ProfilePageP
   return (
     <div className="space-y-6">
       {/* Identity card */}
-      <section className="bb-card relative overflow-hidden p-6 md:p-8">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-r from-indigo-500/15 via-violet-500/15 to-fuchsia-500/15" aria-hidden="true" />
-        <div className="relative flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
-          <motion.span
-            initial={{ scale: 0.6, rotate: -10, opacity: 0 }}
-            animate={{ scale: 1, rotate: 0, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 260, damping: 18 }}
-            className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-3xl font-black text-white shadow-2xl shadow-indigo-500/30 ring-4 ring-white"
-          >
+      <section className="bb-card overflow-hidden">
+        <div className="flex items-center justify-between bg-ink-900 px-6 py-2.5 text-white dark:bg-[#0d1f36] md:px-8">
+          <span className="font-display text-sm font-semibold">Student profile</span>
+          <span className="text-xs text-white/60">Beyond Borders</span>
+        </div>
+        <div className="flex flex-col items-center gap-5 p-6 text-center sm:flex-row sm:text-left md:p-8">
+          <span className="font-display flex h-24 w-24 shrink-0 items-center justify-center rounded-lg border-2 border-slate-200 bg-slate-50 text-3xl font-bold text-slate-900">
             {initials(user.full_name)}
-          </motion.span>
+          </span>
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">{user.full_name}</h1>
+            <h1 className="truncate text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2rem]">{user.full_name}</h1>
             <p className="truncate text-sm text-slate-500">{user.email}</p>
-            <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold capitalize text-indigo-700">
-              <Icon name="cap" className="h-3.5 w-3.5" /> {user.role ?? "student"}
-            </span>
+            <span className="bb-stamp mt-3 capitalize text-indigo-700">{user.role ?? "student"}</span>
           </div>
           <div className="flex items-center gap-4">
             {completion !== null && <ProgressRing value={completion} size={84} stroke={8} sublabel="profile" />}
-            <button type="button" onClick={logout} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-red-600 hover:bg-red-50">
+            <button type="button" onClick={logout} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-200 px-4 text-sm font-semibold text-red-600 hover:bg-red-50">
               <Icon name="logout" className="h-4 w-4" /> Log out
             </button>
           </div>
@@ -89,8 +85,8 @@ export function ProfilePage({ user, onCompletionChange, onLogout }: ProfilePageP
       </section>
 
       {/* Section switcher */}
-      <div className="sticky top-[72px] z-20 -mx-1">
-        <div className="bb-glass mx-auto flex max-w-xl gap-1 rounded-2xl border border-slate-200/70 p-1.5 shadow-lg shadow-slate-900/5" role="tablist" aria-label="Profile sections">
+      <div className="sticky top-[68px] z-20 -mx-4 bg-paper/95 px-4 dark:bg-[#0a1626]/95">
+        <div className="flex gap-1 border-b border-slate-200" role="tablist" aria-label="Profile sections">
           {SECTIONS.map((s) => (
             <button
               key={s.key}
@@ -98,9 +94,9 @@ export function ProfilePage({ user, onCompletionChange, onLogout }: ProfilePageP
               role="tab"
               aria-selected={section === s.key}
               onClick={() => choose(s.key)}
-              className={`relative flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl px-2 text-sm font-semibold transition ${section === s.key ? "text-white" : "text-slate-600 hover:text-slate-900"}`}
+              className={`relative flex min-h-[48px] flex-1 items-center justify-center gap-1.5 px-2 text-sm font-medium transition-colors sm:flex-none sm:px-4 ${section === s.key ? "text-slate-900" : "text-slate-500 hover:text-slate-900"}`}
             >
-              {section === s.key && <motion.span layoutId="profile-tab" className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 shadow-md" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
+              {section === s.key && <motion.span layoutId="profile-tab" className="absolute inset-x-2 -bottom-px h-[3px] rounded-t bg-indigo-600" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
               <Icon name={s.icon} className="h-4 w-4" />
               <span className="truncate">{s.label}</span>
             </button>
@@ -109,7 +105,7 @@ export function ProfilePage({ user, onCompletionChange, onLogout }: ProfilePageP
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div key={section} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22 }}>
+        <motion.div key={section} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
           {section === "profile" && (
             <ProfileSection
               onCompletion={(p, celebrateNow) => {
@@ -117,7 +113,7 @@ export function ProfilePage({ user, onCompletionChange, onLogout }: ProfilePageP
                 onCompletionChange(p);
                 if (celebrateNow) {
                   celebrate();
-                  toast({ title: "Profile complete! 🎉", body: "Your matches are now as accurate as they can be.", tone: "success" });
+                  toast({ title: "Profile complete", body: "Your matches are now as accurate as they can be.", tone: "success" });
                 }
               }}
             />
@@ -221,7 +217,7 @@ function ProfileSection({ onCompletion }: { onCompletion: (p: number, celebrateN
           <p className="text-sm text-slate-500">Used for scholarship matches and suggestions. Only you can see it.</p>
         </div>
         {!editing && (
-          <button type="button" onClick={() => setEditing(true)} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20">
+          <button type="button" onClick={() => setEditing(true)} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 text-sm font-semibold text-white">
             View / Edit Profile
           </button>
         )}
@@ -233,8 +229,8 @@ function ProfileSection({ onCompletion }: { onCompletion: (p: number, celebrateN
           {FIELDS.map((f, i) => {
             const v = display(f.key);
             return (
-              <motion.div key={f.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} className="rounded-2xl border border-slate-100 bg-slate-50 p-4">
-                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">{f.label}</dt>
+              <motion.div key={f.key} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <dt className="text-xs font-semibold text-slate-500">{f.label}</dt>
                 <dd className={`mt-1 font-semibold ${v ? "text-slate-900" : "text-slate-400"}`}>{v ?? "Not added yet"}</dd>
               </motion.div>
             );
@@ -290,7 +286,7 @@ function ProfileSection({ onCompletion }: { onCompletion: (p: number, celebrateN
             )}
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="submit" disabled={saving} className="min-h-[48px] rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-8 text-base font-semibold text-white shadow-lg shadow-indigo-500/25 disabled:opacity-60">
+            <button type="submit" disabled={saving} className="min-h-[48px] rounded-xl bg-indigo-600 hover:bg-indigo-700 px-8 text-base font-semibold text-white disabled:opacity-60">
               {saving ? "Saving…" : "Save profile"}
             </button>
             <button type="button" onClick={() => setEditing(false)} className="min-h-[48px] rounded-xl border border-slate-300 px-6 text-base font-semibold text-slate-700">
@@ -316,10 +312,10 @@ function ApplicationsSection() {
   if (!data) return <CardSkeleton lines={4} />;
 
   const tiles = [
-    { label: "Total", value: data.metrics.total, tone: "from-indigo-500 to-violet-500" },
-    { label: "In progress", value: data.metrics.in_progress, tone: "from-sky-500 to-cyan-500" },
-    { label: "Submitted", value: data.metrics.submitted, tone: "from-amber-500 to-orange-500" },
-    { label: "Accepted", value: data.metrics.accepted, tone: "from-emerald-500 to-teal-500" },
+    { label: "Total", value: data.metrics.total, tone: "bg-indigo-600" },
+    { label: "In progress", value: data.metrics.in_progress, tone: "bg-sky-500" },
+    { label: "Submitted", value: data.metrics.submitted, tone: "bg-gold-500" },
+    { label: "Accepted", value: data.metrics.accepted, tone: "bg-emerald-600" },
   ];
 
   return (
@@ -327,7 +323,7 @@ function ApplicationsSection() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {tiles.map((t) => (
           <div key={t.label} className="bb-card p-4">
-            <span className={`inline-block h-1.5 w-10 rounded-full bg-gradient-to-r ${t.tone}`} />
+            <span className={`inline-block h-1.5 w-10 rounded-full ${t.tone}`} />
             <p className="mt-3 text-3xl font-extrabold text-slate-900">
               <CountUp to={t.value} />
             </p>
@@ -343,9 +339,9 @@ function ApplicationsSection() {
           </Link>
         </div>
         {data.data.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+          <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center">
             <p className="text-sm text-slate-600">No applications yet.</p>
-            <Link to="/tracker" className="mt-2 inline-block text-sm font-semibold text-indigo-700 hover:underline">Add your first university →</Link>
+            <Link to="/tracker" className="mt-2 inline-block text-sm font-semibold text-indigo-700 hover:underline">Add your first university</Link>
           </div>
         ) : (
           <ul className="space-y-3">
@@ -354,7 +350,7 @@ function ApplicationsSection() {
               const pct = Math.round((a.checklist_done / total) * 100);
               return (
                 <motion.li key={a.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
-                  <Link to="/tracker" className="bb-lift block rounded-2xl border border-slate-100 p-4">
+                  <Link to="/tracker" className="bb-lift block rounded-xl border border-slate-100 p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-slate-900">{a.university_name}</p>
@@ -364,7 +360,7 @@ function ApplicationsSection() {
                     </div>
                     <div className="mt-3 flex items-center gap-3">
                       <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
-                        <motion.div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500" initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, delay: 0.1 + i * 0.05 }} />
+                        <motion.div className="h-full rounded-full bg-indigo-600" initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, delay: 0.1 + i * 0.05 }} />
                       </div>
                       <span className="w-24 text-right text-xs font-medium text-slate-500">{a.checklist_done}/{a.checklist.length} documents</span>
                       {a.days_left != null && a.urgency !== "done" && <DaysLeft days={a.days_left} />}
@@ -458,12 +454,12 @@ function DocumentsSection() {
             setDrag(false);
             void upload(e.dataTransfer.files);
           }}
-          className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition ${
+          className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-8 text-center transition ${
             drag ? "scale-[1.01] border-indigo-500 bg-indigo-50" : "border-slate-300 hover:border-indigo-400 hover:bg-slate-50"
           }`}
         >
           <input ref={input} type="file" accept="application/pdf,image/jpeg,image/png" multiple className="sr-only" onChange={(e) => void upload(e.target.files)} disabled={busy} />
-          <motion.span animate={busy ? { y: [0, -6, 0] } : {}} transition={{ repeat: Infinity, duration: 1 }} className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/30">
+          <motion.span animate={busy ? { y: [0, -6, 0] } : {}} transition={{ repeat: Infinity, duration: 1 }} className="flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-600 text-white">
             <Icon name="upload" className="h-6 w-6" />
           </motion.span>
           <p className="mt-3 font-semibold text-slate-900">{busy ? "Uploading…" : "Tap to choose files, or drag them here"}</p>
@@ -484,7 +480,7 @@ function DocumentsSection() {
           <AnimatePresence>
             {state.data.map((f) => (
               <motion.li key={f.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="bb-card flex min-w-0 items-center gap-2 p-3 sm:gap-3 sm:p-4">
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-black text-white ${f.mime_type === "application/pdf" ? "bg-gradient-to-br from-red-500 to-rose-500" : "bg-gradient-to-br from-sky-500 to-indigo-500"}`}>
+                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-black text-white ${f.mime_type === "application/pdf" ? "bg-red-600" : "bg-sky-600"}`}>
                   {f.mime_type === "application/pdf" ? "PDF" : f.mime_type === "image/png" ? "PNG" : "JPG"}
                 </span>
                 <div className="min-w-0 flex-1">

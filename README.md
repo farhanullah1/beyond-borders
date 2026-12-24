@@ -64,7 +64,8 @@ beyond_borders_v2/
 | `ADMIN_EMAILS` | Emails that become **admin** when they log in. Used once to create the first admin; after that, manage roles in `/admin/users` |
 | `MODERATOR_EMAILS` | Optional, older way to name moderators. Prefer giving the Moderator role in the admin console |
 | `SEED_DEMO_DATA` | `true` adds fictional demo professors and sample applications (never in production) |
-| `AI_SERVICE_URL` / `AI_SERVICE_TOKEN` | Where the Python AI service runs, and its shared password |
+| `AI_SERVICE_URL` / `AI_SERVICE_TOKEN` | Where the Python AI service runs, and its shared password (leave both empty on Render: the server starts the assistant itself) |
+| `GROQ_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `XAI_API_KEY` or `OPENAI_API_KEY` | Optional. Set one and the assistant's answers are written by that AI model; without a key it answers straight from the platform's records |
 
 Never commit `.env` files. `.gitignore` already excludes them.
 
@@ -107,6 +108,28 @@ cd ai-assistant; .\.venv\Scripts\python -m pytest
 ## Putting it online
 
 Free: **DEPLOY_RENDER.md** (Render + Neon). Paid option: **DEPLOY_RAILWAY.md**.
+
+## AI assistant
+
+The Python assistant (`ai-assistant/`) searches the platform's own records (countries,
+scholarships, visa guides, application guides and universities) and answers with links to them.
+
+- **On Render** the build installs its packages and the server starts it on a private port, so
+  nothing extra is needed. Admin -> Overview shows whether it is running.
+- **Without an AI key** it still answers, laying out the matching records clearly.
+- **With an AI key** an AI model writes the answers from those records. Add one key in Render ->
+  the web service -> Environment, then save (Render redeploys):
+  - `GROQ_API_KEY` (free tier, from console.groq.com) or `GEMINI_API_KEY` (free tier, from aistudio.google.com)
+  - or `ANTHROPIC_API_KEY` (Claude), `XAI_API_KEY` (Grok), `OPENAI_API_KEY`
+  The assistant picks a current model automatically; set `AI_MODEL` to choose one yourself.
+
+## Starter data
+
+`server/prisma/data/*.json` holds the starter records: 17 destinations with visa and
+application guides, 80 universities and 26 scholarships. On every deploy, records that the
+database doesn't have yet are added once (`prisma/syncContent.ts`); records already there are
+never changed, and a record an admin deletes is not added back. New records start as "Needs
+rechecking" until an admin verifies them in the admin console.
 
 ## Admin console (`/admin`)
 

@@ -60,7 +60,7 @@ function AppCard({
         e.dataTransfer.setData("text/plain", String(a.id));
         e.dataTransfer.effectAllowed = "move";
       }}
-      className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition hover:border-indigo-300"
+      className="rounded-xl border border-slate-200 bg-white p-3 transition hover:border-indigo-300"
     >
       <button type="button" onClick={onOpen} className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 rounded-lg">
         <p className="font-semibold leading-snug text-slate-900">{a.university_name}</p>
@@ -144,7 +144,7 @@ export function TrackerPage() {
 
   const statuses = options?.statuses ?? [];
   const stat = (label: string, value: number, tone = "text-slate-900") => (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-xl border border-slate-200 bg-white p-4">
       <p className={`text-2xl font-extrabold ${tone}`}>{value}</p>
       <p className="mt-0.5 text-xs font-medium text-slate-500">{label}</p>
     </div>
@@ -154,8 +154,7 @@ export function TrackerPage() {
     <div className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Application Tracker</p>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">My applications</h1>
+          <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">My applications</h1>
           <p className="mt-1 text-sm text-slate-600">Every application, deadline and document in one place.</p>
         </div>
         <button
@@ -191,7 +190,7 @@ export function TrackerPage() {
       )}
 
       {apps.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
           <p className="font-semibold text-slate-800">No applications yet.</p>
           <p className="mt-1 text-sm text-slate-500">Add the universities you're applying to and we'll keep track of deadlines and documents.</p>
           <button type="button" onClick={() => setEditing("new")} className="mt-4 min-h-[48px] rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white">
@@ -219,7 +218,7 @@ export function TrackerPage() {
             <>
               <p className="text-xs text-slate-500 lg:hidden">Swipe sideways to see every stage. Use the menu on a card to move it.</p>
               <p className="hidden text-xs text-slate-500 lg:block">Drag a card to another column, or use the menu on the card.</p>
-              <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 lg:mx-0 lg:px-0" aria-label="Application board">
+              <div className="relative -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 lg:mx-0 lg:px-0" aria-label="Application board">
                 {statuses.map((status) => {
                   const col = apps.filter((a) => a.status === status);
                   return (
@@ -232,7 +231,7 @@ export function TrackerPage() {
                       }}
                       onDragLeave={() => setDragOver((s) => (s === status ? null : s))}
                       onDrop={(e) => onDrop(e, status)}
-                      className={`w-[82%] shrink-0 snap-start rounded-2xl border-t-4 bg-slate-100/80 p-3 sm:w-72 ${STAGE_TONE[status] ?? "border-t-indigo-500"} ${
+                      className={`w-[82%] shrink-0 snap-start rounded-xl border-t-4 bg-slate-100/80 p-3 sm:w-72 ${STAGE_TONE[status] ?? "border-t-indigo-500"} ${
                         dragOver === status ? "ring-2 ring-indigo-400" : ""
                       }`}
                     >
@@ -252,7 +251,7 @@ export function TrackerPage() {
               </div>
             </>
           ) : (
-            <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
               {apps.map((a) => (
                 <li key={a.id}>
                   <button

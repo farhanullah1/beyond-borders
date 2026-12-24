@@ -53,7 +53,7 @@ export function App() {
   if (checkingSession) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4" role="status" aria-label="Loading">
-        <div className="bb-float flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 shadow-2xl shadow-indigo-500/40">
+        <div className="bb-float flex h-16 w-16 items-center justify-center rounded-2xl bg-ink-900">
           <svg viewBox="0 0 24 24" className="h-8 w-8 animate-spin text-white" style={{ animationDuration: "3s" }} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9Z" />

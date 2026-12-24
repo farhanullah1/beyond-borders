@@ -16,7 +16,8 @@ export function ProgressRing({ value, size = 64, stroke = 7, label, sublabel }: 
     const controls = animate(progress, v, { duration: 1.1, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
   }, [inView, v, progress]);
-  const colors = v >= 75 ? ["#10b981", "#06b6d4"] : v >= 45 ? ["#6366f1", "#d946ef"] : ["#f59e0b", "#ef4444"];
+  // Green when nearly there, airmail blue in the middle, gold when just starting.
+  const colors = v >= 75 ? ["#178064", "#259F7D"] : v >= 45 ? ["#1E4FD1", "#3366E6"] : ["#CC7A16", "#E9A23B"];
   return (
     <div className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }} role="img" aria-label={`${v}%${label ? ` ${label}` : ""}`}>
       <svg ref={ref} width={size} height={size} className="-rotate-90">
@@ -33,7 +34,7 @@ export function ProgressRing({ value, size = 64, stroke = 7, label, sublabel }: 
         <span className="block font-extrabold text-slate-900" style={{ fontSize: size * 0.26 }}>
           <CountUp to={v} />%
         </span>
-        {sublabel && <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-wide text-slate-500">{sublabel}</span>}
+        {sublabel && <span className="mt-0.5 block text-[10px] font-medium text-slate-500">{sublabel}</span>}
       </span>
     </div>
   );
@@ -52,20 +53,14 @@ export function CountUp({ to, duration = 1 }: { to: number; duration?: number })
 }
 
 // Children slide up one after another as they appear.
-export function Stagger({ children, className, delay = 0.06 }: { children: ReactNode; className?: string; delay?: number }) {
-  return (
-    <motion.div className={className} initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: delay } } }}>
-      {children}
-    </motion.div>
-  );
+// Lists appear at once: entrance animations on every list read as decoration, not information.
+// The components stay so pages can keep using them.
+export function Stagger({ children, className }: { children: ReactNode; className?: string; delay?: number }) {
+  return <div className={className}>{children}</div>;
 }
 
 export function StaggerItem({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <motion.div className={`min-w-0 ${className ?? ""}`} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } }}>
-      {children}
-    </motion.div>
-  );
+  return <div className={`min-w-0 ${className ?? ""}`}>{children}</div>;
 }
 
 export function Skeleton({ className = "h-4 w-full" }: { className?: string }) {

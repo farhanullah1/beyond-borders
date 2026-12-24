@@ -33,11 +33,11 @@ function TypeIndex({ user }: { user: User }) {
       <div className="space-y-6">
         {Object.entries(groups).map(([group, list]) => (
           <section key={group}>
-            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-slate-500">{group}</h2>
+            <h2 className="mb-2 text-sm font-semibold text-slate-500">{group}</h2>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((t) => (
                 <li key={t.key}>
-                  <Link to={`/admin/content/${t.key}`} className="block h-full rounded-2xl border border-slate-200 bg-white p-4 hover:border-indigo-300">
+                  <Link to={`/admin/content/${t.key}`} className="block h-full rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="font-semibold text-slate-900">{t.label}</span>
                       <span className="text-sm text-slate-500">{t.count}</span>
@@ -132,9 +132,9 @@ function RecordList({ user, typeKey }: { user: User; typeKey: string }) {
       )}
 
       {!data && !error && <p className="py-10 text-center text-slate-500">Loading…</p>}
-      {data && data.items.length === 0 && <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">Nothing here yet.</p>}
+      {data && data.items.length === 0 && <p className="rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">Nothing here yet.</p>}
       {data && type && data.items.length > 0 && (
-        <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
           {data.items.map((r) => {
             const status = typeof r.verification_status === "string" ? r.verification_status : null;
             const overdue = typeof r.next_review_date === "string" && r.next_review_date < new Date().toISOString().slice(0, 10);

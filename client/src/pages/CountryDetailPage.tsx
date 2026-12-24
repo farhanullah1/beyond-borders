@@ -5,7 +5,7 @@ import { VerificationBadge } from "../components/VerificationBadge";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+    <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6">
       <h2 className="text-lg font-bold text-slate-900">{title}</h2>
       <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700">{children}</div>
     </section>
@@ -66,7 +66,7 @@ export function CountryDetailPage() {
     return (
       <div className="space-y-4">
         {back}
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
+        <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
           <p className="font-semibold text-slate-900">We couldn't find that country.</p>
         </div>
       </div>
@@ -88,9 +88,8 @@ export function CountryDetailPage() {
     <article className="space-y-5">
       {back}
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Study destination</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 md:text-4xl">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
+        <h1 className="text-2xl font-bold text-slate-900 md:text-4xl">
           <span className="mr-2" aria-hidden="true">{c.flag_emoji}</span>
           {c.name}
         </h1>
@@ -111,7 +110,7 @@ export function CountryDetailPage() {
           to={`/universities?country=${encodeURIComponent(c.name)}`}
           className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 sm:w-auto"
         >
-          See {c.universities_count} {c.universities_count === 1 ? "university" : "universities"} in {c.name} →
+          See {c.universities_count} {c.universities_count === 1 ? "university" : "universities"} in {c.name}
         </Link>
         <Link
           to={`/guides/${c.slug}`}

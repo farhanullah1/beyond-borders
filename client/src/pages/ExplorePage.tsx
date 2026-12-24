@@ -16,6 +16,8 @@ const SORT_OPTIONS = [
 const TUITION_OPTIONS = [0, 5000, 10000, 20000, 40000];
 const LIVING_OPTIONS = [500, 800, 1000, 1500, 2000];
 const usd = (n: number | null) => (n == null ? "?" : `$${n.toLocaleString("en-US")}`);
+// Short form for the ticket stub: $19.5k, $52k.
+const kusd = (n: number | null) => (n == null ? "?" : n < 1000 ? `$${n}` : `$${Number((n / 1000).toFixed(n % 1000 ? 1 : 0))}k`);
 
 type Tab = "all" | "countries" | "universities" | "professors";
 const TABS: { key: Tab; label: string }[] = [
@@ -83,19 +85,18 @@ export function ExplorePage() {
 
   return (
     <div className="space-y-6">
-      <header className="text-center md:text-left">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600">Explore</p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-5xl">
-          Where could <span className="bb-gradient-text">you</span> study?
-        </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600 md:mx-0 md:text-base">Countries, universities and professors in one place. Tap a glowing country on the map to dive in.</p>
+      <header className="max-w-3xl">
+        <h1 className="text-[2rem] font-bold leading-[1.05] text-slate-900 md:text-[3.25rem]">Where do you want to study?</h1>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600 md:text-base">
+          Compare {allCountries.length || "the"} destinations on tuition, living costs, scholarships, visas and work rights, with a link to the official source for every figure.
+        </p>
       </header>
 
       {/* Google-style search: icon inside the box, filter button beside it */}
-      <div className="sticky top-[72px] z-20">
+      <div className="sticky top-[68px] z-20 -mx-4 bg-paper/95 px-4 py-2 dark:bg-transparent">
         <form onSubmit={onSearch} className="flex items-center gap-2" role="search">
           <div className="group relative flex-1">
-            <Icon name="search" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition group-focus-within:text-indigo-600" />
+            <Icon name="search" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-600" />
             <label htmlFor="explore-q" className="sr-only">Search countries, universities and professors</label>
             <input
               id="explore-q"
@@ -103,7 +104,7 @@ export function ExplorePage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={typeof window !== "undefined" && window.innerWidth < 640 ? "Search Germany, AI, TUM…" : "Search countries, universities, professors…"}
-              className="h-14 w-full rounded-full border border-slate-200 bg-white pl-12 pr-12 text-base text-slate-900 shadow-lg shadow-slate-900/5 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-200"
+              className="h-[52px] w-full rounded-xl border border-slate-300 bg-white pl-12 pr-12 text-base text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100"
             />
             {search && (
               <button
@@ -112,7 +113,7 @@ export function ExplorePage() {
                   setSearch("");
                   set({ q: "" });
                 }}
-                className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100"
+                className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100"
                 aria-label="Clear search"
               >
                 <Icon name="x" className="h-4 w-4" />
@@ -128,13 +129,13 @@ export function ExplorePage() {
             aria-expanded={filtersOpen}
             aria-controls="explore-filters"
             aria-label="Filters"
-            className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border shadow-lg shadow-slate-900/5 transition ${
-              filtersOpen || activeFilters.length ? "border-indigo-500 bg-gradient-to-br from-indigo-600 to-violet-600 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
+            className={`relative flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-xl border transition-colors ${
+              filtersOpen || activeFilters.length ? "border-ink-900 bg-ink-900 text-white dark:border-avion-500 dark:bg-avion-600" : "border-slate-300 bg-white text-slate-700 hover:border-avion-400"
             }`}
           >
             <Icon name="filter" className="h-6 w-6" strokeWidth={2} />
             {activeFilters.length > 0 && !filtersOpen && (
-              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-fuchsia-500 text-[11px] font-bold text-white ring-2 ring-white">{activeFilters.length}</span>
+              <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-stamp-600 text-[11px] font-bold text-white ring-2 ring-white">{activeFilters.length}</span>
             )}
           </button>
         </form>
@@ -146,12 +147,12 @@ export function ExplorePage() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.2 }}
               className="overflow-hidden"
             >
               <div className="bb-card mt-3 grid gap-3 p-4 sm:grid-cols-3">
                 <div>
-                  <label htmlFor="f-tuition" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Tuition from</label>
+                  <label htmlFor="f-tuition" className="mb-1 block text-sm font-medium text-slate-700">Tuition</label>
                   <select id="f-tuition" value={draft.max_tuition} onChange={(e) => setDraft({ ...draft, max_tuition: e.target.value })} className={selectClass}>
                     <option value="">Any tuition</option>
                     {TUITION_OPTIONS.map((t) => (
@@ -160,7 +161,7 @@ export function ExplorePage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="f-living" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Living cost from</label>
+                  <label htmlFor="f-living" className="mb-1 block text-sm font-medium text-slate-700">Living costs</label>
                   <select id="f-living" value={draft.max_living} onChange={(e) => setDraft({ ...draft, max_living: e.target.value })} className={selectClass}>
                     <option value="">Any living cost</option>
                     {LIVING_OPTIONS.map((t) => (
@@ -169,7 +170,7 @@ export function ExplorePage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="f-sort" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Sort by</label>
+                  <label htmlFor="f-sort" className="mb-1 block text-sm font-medium text-slate-700">Sort by</label>
                   <select id="f-sort" value={draft.sort} onChange={(e) => setDraft({ ...draft, sort: e.target.value })} className={selectClass}>
                     {SORT_OPTIONS.map((s) => (
                       <option key={s.value} value={s.value}>{s.label}</option>
@@ -177,8 +178,8 @@ export function ExplorePage() {
                   </select>
                 </div>
                 <div className="flex gap-2 sm:col-span-3">
-                  <button type="button" onClick={applyFilters} className="min-h-[48px] flex-1 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25">
-                    Apply Filter
+                  <button type="button" onClick={applyFilters} className="min-h-[48px] flex-1 rounded-lg bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-700">
+                    Show results
                   </button>
                   <button
                     type="button"
@@ -188,9 +189,9 @@ export function ExplorePage() {
                       set(reset);
                       setFiltersOpen(false);
                     }}
-                    className="min-h-[48px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700"
+                    className="min-h-[48px] rounded-lg border border-slate-300 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                   >
-                    Reset
+                    Clear filters
                   </button>
                 </div>
               </div>
@@ -201,14 +202,14 @@ export function ExplorePage() {
         {activeFilters.length > 0 && !filtersOpen && (
           <div className="mt-2 flex flex-wrap gap-2">
             {activeFilters.map((f) => (
-              <span key={f} className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">{f}</span>
+              <span key={f} className="rounded-md border border-avion-200 bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-800">{f}</span>
             ))}
           </div>
         )}
       </div>
 
       {/* Result type switcher */}
-      <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Show">
+      <div className="flex gap-1 overflow-x-auto border-b border-slate-200" role="tablist" aria-label="Show">
         {TABS.map((t) => (
           <button
             key={t.key}
@@ -216,17 +217,17 @@ export function ExplorePage() {
             role="tab"
             aria-selected={tab === t.key}
             onClick={() => set({ tab: t.key })}
-            className={`relative min-h-[40px] shrink-0 rounded-full px-4 text-sm font-semibold transition ${tab === t.key ? "text-white" : "bg-white text-slate-600 hover:text-slate-900"}`}
+            className={`relative min-h-[44px] shrink-0 px-3 text-sm font-medium transition-colors ${tab === t.key ? "text-slate-900" : "text-slate-500 hover:text-slate-900"}`}
           >
-            {tab === t.key && <motion.span layoutId="explore-tab" className="absolute inset-0 -z-10 rounded-full bg-slate-900 dark:bg-indigo-600" />}
+            {tab === t.key && <motion.span layoutId="explore-tab" className="absolute inset-x-2 -bottom-px h-[3px] rounded-t bg-indigo-600" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
             {t.label}
-            {t.key !== "all" && <span className="ml-1.5 opacity-70">{counts[t.key]}</span>}
+            {t.key !== "all" && <span className="ml-1.5 tabular-nums text-slate-400">{counts[t.key]}</span>}
           </button>
         ))}
       </div>
 
       {show("countries") && !q && (
-        <Suspense fallback={<div className="bb-skeleton aspect-[960/470] w-full rounded-3xl" />}>
+        <Suspense fallback={<div className="bb-skeleton aspect-[960/470] w-full rounded-xl" />}>
           <WorldMap countries={allCountries} />
         </Suspense>
       )}
@@ -244,36 +245,42 @@ export function ExplorePage() {
                 const picked = compare.includes(c.slug);
                 return (
                   <StaggerItem key={c.id}>
-                    <article className="bb-card bb-lift group relative h-full overflow-hidden p-5">
-                      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br from-indigo-500/10 to-fuchsia-500/10 transition group-hover:scale-150" aria-hidden="true" />
-                      <div className="relative flex items-start justify-between gap-3">
-                        <Link to={`/countries/${c.slug}`} className="min-w-0">
-                          <span className="text-4xl leading-none">{c.flag_emoji}</span>
-                          <h3 className="mt-2 text-xl font-extrabold text-slate-900 group-hover:text-indigo-700">{c.name}</h3>
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => setCompare((list) => (picked ? list.filter((s) => s !== c.slug) : list.length >= 3 ? list : [...list, c.slug]))}
-                          aria-pressed={picked}
-                          className={`flex min-h-[36px] items-center gap-1 rounded-full border px-3 text-xs font-bold transition ${picked ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-300 text-slate-600 hover:border-indigo-400"}`}
-                        >
-                          <Icon name={picked ? "check" : "scale"} className="h-3.5 w-3.5" /> {picked ? "Added" : "Compare"}
-                        </button>
+                    <article className="bb-ticket group flex h-full flex-col shadow-ticket transition-colors hover:border-avion-300">
+                      <div className="flex flex-1 flex-col p-5 pb-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <Link to={`/countries/${c.slug}`} className="flex min-w-0 items-center gap-3">
+                            <span className="text-[34px] leading-none" aria-hidden="true">{c.flag_emoji}</span>
+                            <h3 className="text-[21px] font-bold leading-tight text-slate-900 group-hover:text-indigo-700">{c.name}</h3>
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => setCompare((list) => (picked ? list.filter((s) => s !== c.slug) : list.length >= 3 ? list : [...list, c.slug]))}
+                            aria-pressed={picked}
+                            aria-label={picked ? `Remove ${c.name} from comparison` : `Add ${c.name} to comparison`}
+                            className={`flex min-h-[34px] shrink-0 items-center gap-1 rounded-md border px-2.5 text-xs font-semibold transition-colors ${picked ? "border-ink-900 bg-ink-900 text-white dark:border-avion-500 dark:bg-avion-600" : "border-slate-300 text-slate-600 hover:border-avion-400"}`}
+                          >
+                            <Icon name={picked ? "check" : "scale"} className="h-3.5 w-3.5" /> {picked ? "Added" : "Compare"}
+                          </button>
+                        </div>
+                        {c.tagline && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">{c.tagline}</p>}
                       </div>
-                      {c.tagline && <p className="relative mt-1 text-sm text-slate-600">{c.tagline}</p>}
-                      <dl className="relative mt-4 grid grid-cols-2 gap-2 text-sm">
-                        <div className="rounded-xl bg-slate-50 p-3">
-                          <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Tuition / yr</dt>
-                          <dd className="mt-0.5 font-bold text-slate-900">{c.tuition_min_usd === 0 ? "Free" : usd(c.tuition_min_usd)}<span className="font-normal text-slate-500">–{usd(c.tuition_max_usd)}</span></dd>
+                      <div className="bb-ticket-cut" aria-hidden="true" />
+                      <div className="grid grid-cols-[1fr_1fr_auto] items-end gap-3 px-5 pb-4 pt-3">
+                        <div>
+                          <p className="text-xs text-slate-500">Tuition a year</p>
+                          <p className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900">{c.tuition_min_usd === 0 ? "Free" : kusd(c.tuition_min_usd)}–{kusd(c.tuition_max_usd)}</p>
                         </div>
-                        <div className="rounded-xl bg-slate-50 p-3">
-                          <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Living / mo</dt>
-                          <dd className="mt-0.5 font-bold text-slate-900">{usd(c.living_cost_monthly_min_usd)}<span className="font-normal text-slate-500">–{usd(c.living_cost_monthly_max_usd)}</span></dd>
+                        <div>
+                          <p className="text-xs text-slate-500">Living a month</p>
+                          <p className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900">{usd(c.living_cost_monthly_min_usd)}–{usd(c.living_cost_monthly_max_usd)}</p>
                         </div>
-                      </dl>
-                      <div className="relative mt-4 flex items-center justify-between">
+                        <p className="font-display text-right text-lg font-bold leading-none text-indigo-700" aria-label={`Pakistan to ${c.name}`}>
+                          <span className="text-slate-400">PK</span> <Icon name="plane" className="inline h-3.5 w-3.5 -translate-y-px text-slate-400" /> {c.code}
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3">
                         <VerificationBadge compact status={c.verification_status} needsReview={c.needs_review} lastVerifiedAt={c.last_verified_at} />
-                        <Link to={`/countries/${c.slug}`} className="text-sm font-semibold text-indigo-700">Explore →</Link>
+                        <Link to={`/countries/${c.slug}`} className="text-sm font-semibold text-indigo-700 hover:underline">Country guide</Link>
                       </div>
                     </article>
                   </StaggerItem>
@@ -295,8 +302,8 @@ export function ExplorePage() {
             <Stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {(tab === "all" ? unis.slice(0, 6) : unis).map((u) => (
                 <StaggerItem key={u.id}>
-                  <Link to={`/universities/${u.id}`} className="bb-card bb-lift flex h-full items-center gap-3 p-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-700 text-sm font-black text-white">{u.initials}</span>
+                  <Link to={`/universities/${u.id}`} className="bb-card bb-lift flex h-full items-center gap-3 p-3.5">
+                    <span className="font-display flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-ink-900 text-sm font-bold text-white dark:bg-avion-700">{u.initials}</span>
                     <span className="min-w-0">
                       <span className="block truncate font-semibold text-slate-900">{u.name}</span>
                       <span className="block truncate text-xs text-slate-500">{[u.city, u.country].filter(Boolean).join(", ")}</span>
@@ -322,10 +329,10 @@ export function ExplorePage() {
                 <StaggerItem key={p.id}>
                   <Link to={`/professors/${p.id}`} className="bb-card bb-lift block h-full p-4">
                     <p className="font-semibold text-slate-900">{p.name}</p>
-                    <p className="text-xs text-slate-500">{p.designation} · {p.department}{p.university ? ` · ${p.university.name}` : ""}</p>
+                    <p className="text-xs text-slate-500">{[p.designation, p.department, p.university?.name].filter(Boolean).join(", ")}</p>
                     <div className="mt-2 flex flex-wrap gap-1">
                       {p.research_areas.slice(0, 3).map((r) => (
-                        <span key={r.id} className="rounded-full bg-violet-50 px-2 py-0.5 text-[11px] font-semibold text-violet-700">{r.field_name}</span>
+                        <span key={r.id} className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-800">{r.field_name}</span>
                       ))}
                     </div>
                   </Link>
@@ -339,17 +346,17 @@ export function ExplorePage() {
       {/* Floating compare bar */}
       <AnimatePresence>
         {compare.length > 0 && (
-          <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} className="fixed inset-x-4 bottom-24 z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-slate-900 p-3 pl-5 text-white shadow-2xl lg:bottom-6">
-            <span className="text-sm font-semibold">{compare.length} selected <span className="text-white/60">(up to 3)</span></span>
+          <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} className="fixed inset-x-4 bottom-20 z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-xl bg-ink-900 p-3 pl-5 text-white shadow-float lg:bottom-6">
+            <span className="text-sm font-medium">{compare.length} of 3 chosen{compare.length < 2 && <span className="text-white/60">, pick one more</span>}</span>
             <span className="flex gap-2">
-              <button type="button" onClick={() => setCompare([])} className="min-h-[40px] rounded-xl px-3 text-sm text-white/70 hover:text-white">Clear</button>
+              <button type="button" onClick={() => setCompare([])} className="min-h-[40px] rounded-lg px-3 text-sm text-white/70 hover:text-white">Clear</button>
               <button
                 type="button"
                 disabled={compare.length < 2}
                 onClick={() => navigate(`/compare?c=${compare.join(",")}`)}
-                className="min-h-[40px] rounded-xl bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-4 text-sm font-bold disabled:opacity-40"
+                className="min-h-[40px] rounded-lg bg-avion-500 px-4 text-sm font-semibold hover:bg-avion-400 disabled:opacity-40"
               >
-                Compare →
+                Compare
               </button>
             </span>
           </motion.div>
@@ -362,14 +369,14 @@ export function ExplorePage() {
 function SectionTitle({ id, title, count, to }: { id: string; title: string; count?: number; to?: string }) {
   return (
     <div className="mb-3 flex items-end justify-between">
-      <h2 id={id} className="text-xl font-bold text-slate-900">
-        {title} {count != null && <span className="text-base font-semibold text-slate-400">{count}</span>}
+      <h2 id={id} className="text-2xl font-bold text-slate-900">
+        {title} {count != null && <span className="font-sans text-base font-medium tabular-nums text-slate-400">{count}</span>}
       </h2>
-      {to && <Link to={to} className="text-sm font-semibold text-indigo-700 hover:underline">See all →</Link>}
+      {to && <Link to={to} className="text-sm font-semibold text-indigo-700 hover:underline">See all {title.toLowerCase()}</Link>}
     </div>
   );
 }
 
 function Empty({ text }: { text: string }) {
-  return <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">{text}</p>;
+  return <p className="rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">{text}</p>;
 }

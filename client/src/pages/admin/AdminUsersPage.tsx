@@ -85,7 +85,7 @@ export function AdminUsersPage({ user }: { user: User }) {
           {data.items.map((u) => {
             const self = u.id === user.id;
             return (
-              <li key={u.id} className={`rounded-2xl border bg-white p-4 ${u.is_suspended ? "border-red-200" : "border-slate-200"}`}>
+              <li key={u.id} className={`rounded-xl border bg-white p-4 ${u.is_suspended ? "border-red-200" : "border-slate-200"}`}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="font-semibold text-slate-900">{u.full_name} {self && <span className="text-xs font-medium text-indigo-700">(you)</span>}</p>
@@ -108,7 +108,7 @@ export function AdminUsersPage({ user }: { user: User }) {
               </li>
             );
           })}
-          {data.items.length === 0 && <li className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">No users match.</li>}
+          {data.items.length === 0 && <li className="rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">No users match.</li>}
         </ul>
       )}
       {data && <Pager page={data.page} total={data.total} pageSize={data.page_size} onPage={(p) => update({ page: String(p) })} />}

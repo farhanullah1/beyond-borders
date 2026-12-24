@@ -49,7 +49,7 @@ function EmailDrafter({ prof, user }: { prof: Professor; user: User | null }) {
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6" aria-labelledby="draft-title">
+    <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="draft-title">
       <h2 id="draft-title" className="text-lg font-bold text-slate-900">Draft a first email</h2>
       <p className="mt-1 text-sm text-slate-600">
         We'll build a starting draft{user ? " from your profile" : ""}. Parts in [square brackets] are for you to write honestly.
@@ -182,7 +182,7 @@ export function ProfessorDetailPage({ user }: { user: User | null }) {
     return (
       <div className="space-y-4">
         {back}
-        <div className={`rounded-2xl border p-6 text-center ${status === "missing" ? "border-slate-200 bg-white" : "border-red-200 bg-red-50 text-red-700"}`} role={status === "error" ? "alert" : undefined}>
+        <div className={`rounded-xl border p-6 text-center ${status === "missing" ? "border-slate-200 bg-white" : "border-red-200 bg-red-50 text-red-700"}`} role={status === "error" ? "alert" : undefined}>
           {status === "missing" ? "We couldn't find that professor." : `Couldn't load this profile: ${error}`}
         </div>
       </div>
@@ -193,7 +193,7 @@ export function ProfessorDetailPage({ user }: { user: User | null }) {
     <article className="space-y-5">
       {back}
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
+      <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         {prof.is_demo && (
           <p className="mb-4 rounded-xl border border-fuchsia-200 bg-fuchsia-50 p-3 text-sm text-fuchsia-900" role="note">
             <strong>Demo profile:</strong> this person is fictional and exists only for testing.
@@ -203,7 +203,7 @@ export function ProfessorDetailPage({ user }: { user: User | null }) {
         <p className="mt-1 text-slate-600">{prof.designation} · {prof.department}</p>
         {prof.university && (
           <Link to={`/universities/${prof.university.id}`} className="mt-1 inline-flex min-h-[44px] items-center text-sm font-semibold text-indigo-700 hover:underline">
-            {prof.university.name}, {prof.university.country} →
+            {prof.university.name}, {prof.university.country}
           </Link>
         )}
 
@@ -244,12 +244,12 @@ export function ProfessorDetailPage({ user }: { user: User | null }) {
         </div>
         <aside className="space-y-5">
           {prof.bio && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section className="rounded-xl border border-slate-200 bg-white p-5">
               <h2 className="text-lg font-bold text-slate-900">About</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-700">{prof.bio}</p>
             </section>
           )}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-xl border border-slate-200 bg-white p-5">
             <h2 className="text-lg font-bold text-slate-900">Research areas</h2>
             <ul className="mt-3 space-y-2">
               {prof.research_areas.map((a) => (
@@ -261,7 +261,7 @@ export function ProfessorDetailPage({ user }: { user: User | null }) {
             </ul>
           </section>
           {prof.publications && prof.publications.length > 0 && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section className="rounded-xl border border-slate-200 bg-white p-5">
               <h2 className="text-lg font-bold text-slate-900">Recent publications</h2>
               <ul className="mt-3 space-y-3">
                 {prof.publications.map((p) => (

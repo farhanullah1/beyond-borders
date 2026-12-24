@@ -46,7 +46,7 @@ export function NewPostPage() {
 
   if (held) {
     return (
-      <div className="mx-auto max-w-xl space-y-4 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900">
+      <div className="mx-auto max-w-xl space-y-4 rounded-xl border border-amber-200 bg-amber-50 p-6 text-amber-900">
         <h1 className="text-xl font-bold">Sent for review</h1>
         <p className="text-sm">{held.message}</p>
         <div className="flex gap-3">
@@ -72,7 +72,7 @@ export function NewPostPage() {
         </ul>
       </div>
 
-      <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
         {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
         <div>
           <label htmlFor="p-title" className="mb-1 block text-xs font-medium text-slate-600">Title</label>

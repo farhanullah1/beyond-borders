@@ -15,6 +15,19 @@ COUNTRY_ALIASES = {
     "hungary": "Hungary", "hungarian": "Hungary",
     "china": "China", "chinese": "China",
     "united states": "United States", "usa": "United States", "us": "United States", "america": "United States",
+    "united kingdom": "United Kingdom", "uk": "United Kingdom", "britain": "United Kingdom", "england": "United Kingdom",
+    "scotland": "United Kingdom", "british": "United Kingdom",
+    "canada": "Canada", "canadian": "Canada",
+    "australia": "Australia", "australian": "Australia",
+    "türkiye": "Türkiye", "turkiye": "Türkiye", "turkey": "Türkiye", "turkish": "Türkiye",
+    "south korea": "South Korea", "korea": "South Korea", "korean": "South Korea",
+    "japan": "Japan", "japanese": "Japan",
+    "france": "France", "french": "France",
+    "netherlands": "Netherlands", "holland": "Netherlands", "dutch": "Netherlands",
+    "sweden": "Sweden", "swedish": "Sweden",
+    "ireland": "Ireland", "irish": "Ireland",
+    "finland": "Finland", "finnish": "Finland",
+    "malaysia": "Malaysia", "malaysian": "Malaysia",
 }
 
 
@@ -30,11 +43,16 @@ class Doc:
     meta: dict[str, Any] = field(default_factory=dict)
 
 
-def detect_countries(question: str) -> list[str]:
+def detect_countries(question: str, known: Iterable[str] = ()) -> list[str]:
+    """Countries named in the question: common names and adjectives first, then any other
+    destination the admins have added (`known` holds the names in the database)."""
     q = question.lower()
-    found = []
+    found: list[str] = []
     for alias, name in COUNTRY_ALIASES.items():
         if re.search(rf"\b{re.escape(alias)}\b", q) and name not in found:
+            found.append(name)
+    for name in known:
+        if name and name not in found and re.search(rf"\b{re.escape(name.lower())}\b", q):
             found.append(name)
     return found
 
@@ -45,7 +63,8 @@ def clean_question(question: str, max_len: int = 500) -> str:
     return re.sub(r"\s+", " ", q).strip()[:max_len]
 
 
-# Each source: SQL returning (title, text, link, source_url, verified, score, country).
+# Each source: SQL returning (title, text, link, source_url, verified, score, country, facts),
+# where facts is a small JSON object of key fields used for answers without an AI model.
 # %(q)s is the search text; %(countries)s the detected countries (may be empty).
 SOURCES: dict[str, str] = {
     "country": """
@@ -58,7 +77,9 @@ SOURCES: dict[str, str] = {
                  c.living_cost_summary, c.part_time_work, c.post_study_work, c.visa_summary, c.scholarship_summary)),
                  bb_query(%(q)s))
                  + CASE WHEN c.name = ANY(%(countries)s) THEN 0.5 ELSE 0 END,
-               c.name
+               c.name,
+               jsonb_build_object('Tuition', c.tuition_summary, 'Living costs', c.living_cost_summary,
+                 'Work while studying', left(c.part_time_work, 230), 'After graduation', left(c.post_study_work, 230))
         FROM countries c WHERE c.is_active
     """,
     "scholarship": """
@@ -75,7 +96,10 @@ SOURCES: dict[str, str] = {
                  bb_query(%(q)s))
                  + CASE WHEN s.country = ANY(%(countries)s) THEN 0.3 ELSE 0 END
                  - CASE WHEN s.closing_date < CURRENT_DATE THEN 1 ELSE 0 END,
-               s.country
+               s.country,
+               jsonb_build_object('Covers', left(s.financial_coverage_summary, 230), 'Level', s.degree_level,
+                 'Applications', to_char(s.opening_date, 'DD Mon YYYY') || ' to ' || to_char(s.closing_date, 'DD Mon YYYY'),
+                 'Minimum CGPA', e.min_cgpa::text)
         FROM scholarships s LEFT JOIN scholarship_eligibility e ON e.scholarship_id = s.id
     """,
     "visa": """
@@ -88,7 +112,9 @@ SOURCES: dict[str, str] = {
                  v.financial_details, v.processing_time, v.embassy_name, v.health_insurance, v.arrival_procedures)),
                  bb_query(%(q)s))
                  + CASE WHEN v.country = ANY(%(countries)s) THEN 0.5 ELSE 0 END,
-               v.country
+               v.country,
+               jsonb_build_object('Visa', v.visa_title, 'Money to show', v.financial_amount_formatted,
+                 'Processing time', v.processing_time, 'Where to apply', v.embassy_name, 'Work while studying', v.part_time_work)
         FROM visa_guides v
     """,
     "guide_step": """
@@ -98,7 +124,8 @@ SOURCES: dict[str, str] = {
                ts_rank(to_tsvector('english', concat_ws(' ', st.title, st.summary, st.details)),
                  bb_query(%(q)s))
                  + CASE WHEN c.name = ANY(%(countries)s) THEN 0.2 ELSE 0 END,
-               c.name
+               c.name,
+               jsonb_build_object('Time needed', st.estimated_time)
         FROM guide_steps st JOIN application_guides g ON g.id = st.guide_id
         LEFT JOIN countries c ON c.id = g.country_id
         WHERE g.is_active
@@ -109,7 +136,8 @@ SOURCES: dict[str, str] = {
                ts_rank(to_tsvector('english', concat_ws(' ', u.name, u.city, u.country)),
                  bb_query(%(q)s))
                  + CASE WHEN u.country = ANY(%(countries)s) THEN 0.1 ELSE 0 END,
-               u.country
+               u.country,
+               jsonb_build_object('City', u.city, 'Country', u.country, 'Website', u.official_website)
         FROM universities u
     """,
 }
@@ -143,14 +171,30 @@ def _text(v: Any) -> str | None:
     return str(v)
 
 
+def _facts(value: Any) -> dict[str, str]:
+    """Key fields as clean text, dropping empty ones. Accepts a dict or JSON text."""
+    if isinstance(value, (str, bytes, bytearray)):
+        import json
+
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return {}
+    if not isinstance(value, dict):
+        return {}
+    return {str(k): _text(v).strip() for k, v in value.items() if v is not None and _text(v).strip()}
+
+
 def rows_to_docs(kind: str, rows: Iterable[tuple]) -> list[Doc]:
     docs = []
-    for title, text, link, source_url, verified, score, country in rows:
+    for row in rows:
+        title, text, link, source_url, verified, score, country = row[:7]
         if score is None or score < MIN_SCORE:
             continue
+        facts = _facts(row[7]) if len(row) > 7 else {}
         docs.append(Doc(kind=kind, title=_text(title) or "", text=(_text(text) or "")[:1500], link=_text(link) or "/",
                         source_url=_text(source_url), verified=bool(verified), score=float(score),
-                        meta={"country": _text(country)}))
+                        meta={"country": _text(country), "facts": facts}))
     return docs
 
 
@@ -173,14 +217,16 @@ def retrieve(question: str, connect: Callable[[], Any], limit: int = 6) -> list[
     q = clean_question(question)
     if not q:
         return []
-    params = {"q": q, "countries": detect_countries(q)}
     intents = detect_intents(q)
     found: list[Doc] = []
     with connect() as conn:
         with conn.cursor() as cur:
+            cur.execute("SELECT name FROM countries WHERE is_active")
+            known = [_text(r[0]) or "" for r in cur.fetchall()]
+            params = {"q": q, "countries": detect_countries(q, known)}
             for kind, sql in SOURCES.items():
                 query = sql.replace("bb_query(%(q)s)", TSQUERY.format(p="%(q)s"))
-                cur.execute(f"SELECT * FROM ({query}) t(title, text, link, source_url, verified, score, country) "
+                cur.execute(f"SELECT * FROM ({query}) t(title, text, link, source_url, verified, score, country, facts) "
                             "ORDER BY score DESC LIMIT 5", params)
                 docs = rows_to_docs(kind, cur.fetchall())
                 if kind in intents:
@@ -188,3 +234,14 @@ def retrieve(question: str, connect: Callable[[], Any], limit: int = 6) -> list[
                         d.score += INTENT_BOOST
                 found.extend(docs)
     return rank(found, limit)
+
+
+def focus_docs(docs: list[Doc], question: str, limit: int = 3) -> list[Doc]:
+    """For answers without an AI model: if the question names a country, keep only records about
+    that country (when there are any), and show just the few best ones."""
+    wanted = set(detect_countries(question))
+    if wanted:
+        inside = [d for d in docs if (d.meta or {}).get("country") in wanted]
+        if inside:
+            docs = inside
+    return docs[:limit]

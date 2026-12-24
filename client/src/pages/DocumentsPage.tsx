@@ -44,7 +44,7 @@ function Drafter({ guide }: { guide: DocumentGuide }) {
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
 
   return (
-    <section className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm md:p-6" aria-labelledby="drafter-title">
+    <section className="rounded-xl border border-indigo-200 bg-white p-5 shadow-sm md:p-6" aria-labelledby="drafter-title">
       <h2 id="drafter-title" className="text-lg font-bold text-slate-900">Get help writing it</h2>
       <p className="mt-1 text-sm text-slate-600">
         Tell us real details: projects, results, why this programme. We'll shape them into a starting draft or outline. We never add
@@ -221,8 +221,7 @@ export function DocumentsPage({ user }: { user: User | null }) {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Document Assistant</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">Prepare your documents</h1>
+        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Prepare your documents</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
           What each document needs, what to avoid, and help writing the ones you write yourself.
           {user ? ` ${readyCount} of ${docs.length} ready.` : " Log in to track your progress."}
@@ -234,11 +233,11 @@ export function DocumentsPage({ user }: { user: User | null }) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_1fr]">
         <nav aria-label="Documents" className={`space-y-4 ${doc ? "hidden lg:block" : ""}`}>
           <div>
-            <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">You write these</h2>
+            <h2 className="mb-2 text-xs font-bold text-slate-500">You write these</h2>
             <ul className="space-y-2">{writable.map(card)}</ul>
           </div>
           <div>
-            <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Official documents</h2>
+            <h2 className="mb-2 text-xs font-bold text-slate-500">Official documents</h2>
             <ul className="space-y-2">{official.map(card)}</ul>
           </div>
         </nav>
@@ -248,8 +247,8 @@ export function DocumentsPage({ user }: { user: User | null }) {
             <button type="button" onClick={() => navigate("/documents")} className="inline-flex min-h-[44px] items-center text-sm font-semibold text-indigo-700 hover:underline lg:hidden">
               ← All documents
             </button>
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{doc.ai_supported ? "You write this" : "Official document"}</p>
+            <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6">
+              <p className="text-xs font-semibold text-slate-500">{doc.ai_supported ? "You write this" : "Official document"}</p>
               <h2 className="mt-1 text-xl font-bold text-slate-900 md:text-2xl">{doc.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-700">{doc.summary}</p>
 
@@ -338,7 +337,7 @@ export function DocumentsPage({ user }: { user: User | null }) {
               ))}
           </article>
         ) : (
-          <div className="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-600 lg:block">
+          <div className="hidden rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-600 lg:block">
             Choose a document on the left to see what it needs.
           </div>
         )}

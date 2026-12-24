@@ -119,7 +119,7 @@ export function CommunityPostPage({ user }: { user: User | null }) {
     return (
       <div className="space-y-4">
         {back}
-        <div className={`rounded-2xl border p-6 text-center ${status === "missing" ? "border-slate-200 bg-white" : "border-red-200 bg-red-50 text-red-700"}`}>
+        <div className={`rounded-xl border p-6 text-center ${status === "missing" ? "border-slate-200 bg-white" : "border-red-200 bg-red-50 text-red-700"}`}>
           {status === "missing" ? "This discussion isn't available. It may be under review or removed." : `Couldn't load it: ${error}`}
         </div>
       </div>
@@ -130,7 +130,7 @@ export function CommunityPostPage({ user }: { user: User | null }) {
     <article className="space-y-5">
       {back}
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
+      <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         {post.status_note && <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="status">{post.status_note}</p>}
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className={`rounded-full px-2.5 py-1 font-semibold ${post.category === "Scam Alerts" ? "bg-red-50 text-red-700" : "bg-slate-100 text-slate-700"}`}>{post.category}</span>
@@ -169,7 +169,7 @@ export function CommunityPostPage({ user }: { user: User | null }) {
           {post.replies.length} {post.replies.length === 1 ? "reply" : "replies"}
         </h2>
         {post.replies.map((r) => (
-          <div key={r.id} className={`rounded-2xl border bg-white p-4 shadow-sm ${r.status === "approved" ? "border-slate-200" : "border-amber-200"}`}>
+          <div key={r.id} className={`rounded-xl border bg-white p-4 shadow-sm ${r.status === "approved" ? "border-slate-200" : "border-amber-200"}`}>
             {r.status_note && <p className="mb-2 text-xs font-medium text-amber-800">{r.status_note}</p>}
             <div className="flex items-center gap-3 text-xs text-slate-500">
               <AuthorTag name={r.author_name} team={r.is_team} />
@@ -185,7 +185,7 @@ export function CommunityPostPage({ user }: { user: User | null }) {
 
         {post.status === "approved" &&
           (user ? (
-            <form onSubmit={sendReply} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <form onSubmit={sendReply} className="rounded-xl border border-slate-200 bg-white p-4">
               <label htmlFor="reply" className="text-sm font-semibold text-slate-900">Your reply</label>
               <textarea
                 id="reply"

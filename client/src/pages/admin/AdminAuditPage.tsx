@@ -48,7 +48,7 @@ export function AdminAuditPage({ user }: { user: User }) {
 
       {!data && !error && <p className="py-10 text-center text-slate-500">Loading…</p>}
       {data && (
-        <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
           {data.items.map((a) => {
             const bad = a.action === "auth.login_failed" || a.action === "auth.login_blocked" || a.action.endsWith("deleted") || a.action === "admin.user_suspended";
             return (

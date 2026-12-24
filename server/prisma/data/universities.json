@@ -62,5 +62,581 @@
     "city": "Pittsburgh, PA",
     "official_website": "https://www.cmu.edu",
     "logo_url": "https://upload.wikimedia.org/wikipedia/en/b/bb/Carnegie_Mellon_University_seal.svg"
+  },
+  {
+    "id": 9,
+    "name": "RWTH Aachen University",
+    "country": "Germany",
+    "city": "Aachen",
+    "official_website": "https://www.rwth-aachen.de/",
+    "logo_url": null
+  },
+  {
+    "id": 10,
+    "name": "Karlsruhe Institute of Technology (KIT)",
+    "country": "Germany",
+    "city": "Karlsruhe",
+    "official_website": "https://www.kit.edu/english/",
+    "logo_url": null
+  },
+  {
+    "id": 11,
+    "name": "Technische Universität Berlin",
+    "country": "Germany",
+    "city": "Berlin",
+    "official_website": "https://www.tu.berlin/en/",
+    "logo_url": null
+  },
+  {
+    "id": 12,
+    "name": "Ludwig Maximilian University of Munich (LMU)",
+    "country": "Germany",
+    "city": "Munich",
+    "official_website": "https://www.lmu.de/en/",
+    "logo_url": null
+  },
+  {
+    "id": 13,
+    "name": "Sapienza University of Rome",
+    "country": "Italy",
+    "city": "Rome",
+    "official_website": "https://www.uniroma1.it/en",
+    "logo_url": null
+  },
+  {
+    "id": 14,
+    "name": "University of Padua",
+    "country": "Italy",
+    "city": "Padua",
+    "official_website": "https://www.unipd.it/en/",
+    "logo_url": null
+  },
+  {
+    "id": 15,
+    "name": "Politecnico di Torino",
+    "country": "Italy",
+    "city": "Turin",
+    "official_website": "https://www.polito.it/en",
+    "logo_url": null
+  },
+  {
+    "id": 16,
+    "name": "Budapest University of Technology and Economics (BME)",
+    "country": "Hungary",
+    "city": "Budapest",
+    "official_website": "https://www.bme.hu/en",
+    "logo_url": null
+  },
+  {
+    "id": 17,
+    "name": "University of Debrecen",
+    "country": "Hungary",
+    "city": "Debrecen",
+    "official_website": "https://unideb.hu/en",
+    "logo_url": null
+  },
+  {
+    "id": 18,
+    "name": "University of Szeged",
+    "country": "Hungary",
+    "city": "Szeged",
+    "official_website": "https://u-szeged.hu/english",
+    "logo_url": null
+  },
+  {
+    "id": 19,
+    "name": "Peking University",
+    "country": "China",
+    "city": "Beijing",
+    "official_website": "https://english.pku.edu.cn/",
+    "logo_url": null
+  },
+  {
+    "id": 20,
+    "name": "Zhejiang University",
+    "country": "China",
+    "city": "Hangzhou",
+    "official_website": "https://www.zju.edu.cn/english/",
+    "logo_url": null
+  },
+  {
+    "id": 21,
+    "name": "Shanghai Jiao Tong University",
+    "country": "China",
+    "city": "Shanghai",
+    "official_website": "https://en.sjtu.edu.cn/",
+    "logo_url": null
+  },
+  {
+    "id": 22,
+    "name": "Massachusetts Institute of Technology (MIT)",
+    "country": "United States",
+    "city": "Cambridge, MA",
+    "official_website": "https://www.mit.edu/",
+    "logo_url": null
+  },
+  {
+    "id": 23,
+    "name": "University of California, Berkeley",
+    "country": "United States",
+    "city": "Berkeley",
+    "official_website": "https://www.berkeley.edu/",
+    "logo_url": null
+  },
+  {
+    "id": 24,
+    "name": "Arizona State University",
+    "country": "United States",
+    "city": "Tempe",
+    "official_website": "https://www.asu.edu/",
+    "logo_url": null
+  },
+  {
+    "id": 25,
+    "name": "University of Oxford",
+    "country": "United Kingdom",
+    "city": "Oxford",
+    "official_website": "https://www.ox.ac.uk/",
+    "logo_url": null
+  },
+  {
+    "id": 26,
+    "name": "University of Cambridge",
+    "country": "United Kingdom",
+    "city": "Cambridge",
+    "official_website": "https://www.cam.ac.uk/",
+    "logo_url": null
+  },
+  {
+    "id": 27,
+    "name": "Imperial College London",
+    "country": "United Kingdom",
+    "city": "London",
+    "official_website": "https://www.imperial.ac.uk/",
+    "logo_url": null
+  },
+  {
+    "id": 28,
+    "name": "University College London (UCL)",
+    "country": "United Kingdom",
+    "city": "London",
+    "official_website": "https://www.ucl.ac.uk/",
+    "logo_url": null
+  },
+  {
+    "id": 29,
+    "name": "University of Manchester",
+    "country": "United Kingdom",
+    "city": "Manchester",
+    "official_website": "https://www.manchester.ac.uk/",
+    "logo_url": null
+  },
+  {
+    "id": 30,
+    "name": "University of Edinburgh",
+    "country": "United Kingdom",
+    "city": "Edinburgh",
+    "official_website": "https://www.ed.ac.uk/",
+    "logo_url": null
+  },
+  {
+    "id": 31,
+    "name": "University of Toronto",
+    "country": "Canada",
+    "city": "Toronto",
+    "official_website": "https://www.utoronto.ca/",
+    "logo_url": null
+  },
+  {
+    "id": 32,
+    "name": "University of British Columbia",
+    "country": "Canada",
+    "city": "Vancouver",
+    "official_website": "https://www.ubc.ca/",
+    "logo_url": null
+  },
+  {
+    "id": 33,
+    "name": "McGill University",
+    "country": "Canada",
+    "city": "Montreal",
+    "official_website": "https://www.mcgill.ca/",
+    "logo_url": null
+  },
+  {
+    "id": 34,
+    "name": "University of Waterloo",
+    "country": "Canada",
+    "city": "Waterloo",
+    "official_website": "https://uwaterloo.ca/",
+    "logo_url": null
+  },
+  {
+    "id": 35,
+    "name": "University of Melbourne",
+    "country": "Australia",
+    "city": "Melbourne",
+    "official_website": "https://www.unimelb.edu.au/",
+    "logo_url": null
+  },
+  {
+    "id": 36,
+    "name": "University of Sydney",
+    "country": "Australia",
+    "city": "Sydney",
+    "official_website": "https://www.sydney.edu.au/",
+    "logo_url": null
+  },
+  {
+    "id": 37,
+    "name": "Australian National University (ANU)",
+    "country": "Australia",
+    "city": "Canberra",
+    "official_website": "https://www.anu.edu.au/",
+    "logo_url": null
+  },
+  {
+    "id": 38,
+    "name": "UNSW Sydney",
+    "country": "Australia",
+    "city": "Sydney",
+    "official_website": "https://www.unsw.edu.au/",
+    "logo_url": null
+  },
+  {
+    "id": 39,
+    "name": "Monash University",
+    "country": "Australia",
+    "city": "Melbourne",
+    "official_website": "https://www.monash.edu/",
+    "logo_url": null
+  },
+  {
+    "id": 40,
+    "name": "Middle East Technical University (METU)",
+    "country": "Türkiye",
+    "city": "Ankara",
+    "official_website": "https://www.metu.edu.tr/",
+    "logo_url": null
+  },
+  {
+    "id": 41,
+    "name": "Boğaziçi University",
+    "country": "Türkiye",
+    "city": "Istanbul",
+    "official_website": "https://bogazici.edu.tr/en",
+    "logo_url": null
+  },
+  {
+    "id": 42,
+    "name": "Istanbul Technical University (ITU)",
+    "country": "Türkiye",
+    "city": "Istanbul",
+    "official_website": "https://www.itu.edu.tr/en",
+    "logo_url": null
+  },
+  {
+    "id": 43,
+    "name": "Bilkent University",
+    "country": "Türkiye",
+    "city": "Ankara",
+    "official_website": "https://w3.bilkent.edu.tr/bilkent/",
+    "logo_url": null
+  },
+  {
+    "id": 44,
+    "name": "Koç University",
+    "country": "Türkiye",
+    "city": "Istanbul",
+    "official_website": "https://www.ku.edu.tr/en/",
+    "logo_url": null
+  },
+  {
+    "id": 45,
+    "name": "KAIST",
+    "country": "South Korea",
+    "city": "Daejeon",
+    "official_website": "https://www.kaist.ac.kr/en/",
+    "logo_url": null
+  },
+  {
+    "id": 46,
+    "name": "Seoul National University",
+    "country": "South Korea",
+    "city": "Seoul",
+    "official_website": "https://en.snu.ac.kr/",
+    "logo_url": null
+  },
+  {
+    "id": 47,
+    "name": "Yonsei University",
+    "country": "South Korea",
+    "city": "Seoul",
+    "official_website": "https://www.yonsei.ac.kr/en_sc/",
+    "logo_url": null
+  },
+  {
+    "id": 48,
+    "name": "Korea University",
+    "country": "South Korea",
+    "city": "Seoul",
+    "official_website": "https://www.korea.edu/",
+    "logo_url": null
+  },
+  {
+    "id": 49,
+    "name": "POSTECH",
+    "country": "South Korea",
+    "city": "Pohang",
+    "official_website": "https://www.postech.ac.kr/eng/",
+    "logo_url": null
+  },
+  {
+    "id": 50,
+    "name": "University of Tokyo",
+    "country": "Japan",
+    "city": "Tokyo",
+    "official_website": "https://www.u-tokyo.ac.jp/en/",
+    "logo_url": null
+  },
+  {
+    "id": 51,
+    "name": "Kyoto University",
+    "country": "Japan",
+    "city": "Kyoto",
+    "official_website": "https://www.kyoto-u.ac.jp/en",
+    "logo_url": null
+  },
+  {
+    "id": 52,
+    "name": "Osaka University",
+    "country": "Japan",
+    "city": "Osaka",
+    "official_website": "https://www.osaka-u.ac.jp/en",
+    "logo_url": null
+  },
+  {
+    "id": 53,
+    "name": "Tohoku University",
+    "country": "Japan",
+    "city": "Sendai",
+    "official_website": "https://www.tohoku.ac.jp/en/",
+    "logo_url": null
+  },
+  {
+    "id": 54,
+    "name": "Institute of Science Tokyo",
+    "country": "Japan",
+    "city": "Tokyo",
+    "official_website": "https://www.isct.ac.jp/en",
+    "logo_url": null
+  },
+  {
+    "id": 55,
+    "name": "Sorbonne University",
+    "country": "France",
+    "city": "Paris",
+    "official_website": "https://www.sorbonne-universite.fr/en",
+    "logo_url": null
+  },
+  {
+    "id": 56,
+    "name": "Université Paris-Saclay",
+    "country": "France",
+    "city": "Paris-Saclay",
+    "official_website": "https://www.universite-paris-saclay.fr/en",
+    "logo_url": null
+  },
+  {
+    "id": 57,
+    "name": "École Polytechnique",
+    "country": "France",
+    "city": "Palaiseau",
+    "official_website": "https://www.polytechnique.edu/en",
+    "logo_url": null
+  },
+  {
+    "id": 58,
+    "name": "Université Grenoble Alpes",
+    "country": "France",
+    "city": "Grenoble",
+    "official_website": "https://www.univ-grenoble-alpes.fr/english/",
+    "logo_url": null
+  },
+  {
+    "id": 59,
+    "name": "Delft University of Technology (TU Delft)",
+    "country": "Netherlands",
+    "city": "Delft",
+    "official_website": "https://www.tudelft.nl/en/",
+    "logo_url": null
+  },
+  {
+    "id": 60,
+    "name": "University of Amsterdam",
+    "country": "Netherlands",
+    "city": "Amsterdam",
+    "official_website": "https://www.uva.nl/en",
+    "logo_url": null
+  },
+  {
+    "id": 61,
+    "name": "Leiden University",
+    "country": "Netherlands",
+    "city": "Leiden",
+    "official_website": "https://www.universiteitleiden.nl/en",
+    "logo_url": null
+  },
+  {
+    "id": 62,
+    "name": "Eindhoven University of Technology (TU/e)",
+    "country": "Netherlands",
+    "city": "Eindhoven",
+    "official_website": "https://www.tue.nl/en/",
+    "logo_url": null
+  },
+  {
+    "id": 63,
+    "name": "Utrecht University",
+    "country": "Netherlands",
+    "city": "Utrecht",
+    "official_website": "https://www.uu.nl/en",
+    "logo_url": null
+  },
+  {
+    "id": 64,
+    "name": "KTH Royal Institute of Technology",
+    "country": "Sweden",
+    "city": "Stockholm",
+    "official_website": "https://www.kth.se/en",
+    "logo_url": null
+  },
+  {
+    "id": 65,
+    "name": "Lund University",
+    "country": "Sweden",
+    "city": "Lund",
+    "official_website": "https://www.lunduniversity.lu.se/",
+    "logo_url": null
+  },
+  {
+    "id": 66,
+    "name": "Uppsala University",
+    "country": "Sweden",
+    "city": "Uppsala",
+    "official_website": "https://www.uu.se/en",
+    "logo_url": null
+  },
+  {
+    "id": 67,
+    "name": "Chalmers University of Technology",
+    "country": "Sweden",
+    "city": "Gothenburg",
+    "official_website": "https://www.chalmers.se/en/",
+    "logo_url": null
+  },
+  {
+    "id": 68,
+    "name": "Trinity College Dublin",
+    "country": "Ireland",
+    "city": "Dublin",
+    "official_website": "https://www.tcd.ie/",
+    "logo_url": null
+  },
+  {
+    "id": 69,
+    "name": "University College Dublin",
+    "country": "Ireland",
+    "city": "Dublin",
+    "official_website": "https://www.ucd.ie/",
+    "logo_url": null
+  },
+  {
+    "id": 70,
+    "name": "University of Galway",
+    "country": "Ireland",
+    "city": "Galway",
+    "official_website": "https://www.universityofgalway.ie/",
+    "logo_url": null
+  },
+  {
+    "id": 71,
+    "name": "University College Cork",
+    "country": "Ireland",
+    "city": "Cork",
+    "official_website": "https://www.ucc.ie/en/",
+    "logo_url": null
+  },
+  {
+    "id": 72,
+    "name": "University of Helsinki",
+    "country": "Finland",
+    "city": "Helsinki",
+    "official_website": "https://www.helsinki.fi/en",
+    "logo_url": null
+  },
+  {
+    "id": 73,
+    "name": "Aalto University",
+    "country": "Finland",
+    "city": "Espoo",
+    "official_website": "https://www.aalto.fi/en",
+    "logo_url": null
+  },
+  {
+    "id": 74,
+    "name": "Tampere University",
+    "country": "Finland",
+    "city": "Tampere",
+    "official_website": "https://www.tuni.fi/en",
+    "logo_url": null
+  },
+  {
+    "id": 75,
+    "name": "University of Oulu",
+    "country": "Finland",
+    "city": "Oulu",
+    "official_website": "https://www.oulu.fi/en",
+    "logo_url": null
+  },
+  {
+    "id": 76,
+    "name": "Universiti Malaya (UM)",
+    "country": "Malaysia",
+    "city": "Kuala Lumpur",
+    "official_website": "https://www.um.edu.my/",
+    "logo_url": null
+  },
+  {
+    "id": 77,
+    "name": "Universiti Teknologi Malaysia (UTM)",
+    "country": "Malaysia",
+    "city": "Johor Bahru",
+    "official_website": "https://www.utm.my/",
+    "logo_url": null
+  },
+  {
+    "id": 78,
+    "name": "Universiti Kebangsaan Malaysia (UKM)",
+    "country": "Malaysia",
+    "city": "Bangi",
+    "official_website": "https://www.ukm.my/portal/",
+    "logo_url": null
+  },
+  {
+    "id": 79,
+    "name": "Universiti Putra Malaysia (UPM)",
+    "country": "Malaysia",
+    "city": "Serdang",
+    "official_website": "https://www.upm.edu.my/",
+    "logo_url": null
+  },
+  {
+    "id": 80,
+    "name": "Universiti Sains Malaysia (USM)",
+    "country": "Malaysia",
+    "city": "Penang",
+    "official_website": "https://www.usm.my/",
+    "logo_url": null
   }
 ]

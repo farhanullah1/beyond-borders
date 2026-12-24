@@ -1,51 +1,61 @@
-import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { BrandMark } from "./Layout";
 import { Icon } from "./ui/Icon";
 
 const POINTS = [
-  { icon: "globe" as const, text: "Countries, costs and visas on an interactive map" },
-  { icon: "sparkle" as const, text: "Scholarships matched to your profile" },
-  { icon: "list" as const, text: "Every application, deadline and document in one tracker" },
+  { icon: "globe" as const, text: "Compare countries on costs, visas and work rights" },
+  { icon: "wallet" as const, text: "Find scholarships that fit your grades and subject" },
+  { icon: "list" as const, text: "Track every application, deadline and document" },
 ];
 
-// Split layout for Login / Sign-up: brand panel on laptops, compact card on phones.
+/** A postmark, drawn the way a post office cancels a stamp: rings, place name and wavy lines. */
+function Postmark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 120" className={className} fill="none" stroke="currentColor" aria-hidden="true">
+      <defs>
+        <path id="bb-postmark-ring" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1 -84 0" />
+      </defs>
+      <circle cx="60" cy="60" r="54" strokeWidth="2.5" />
+      <circle cx="60" cy="60" r="34" strokeWidth="1.5" />
+      <text fontSize="10.5" fontWeight="700" letterSpacing="2.2" fill="currentColor" stroke="none">
+        <textPath href="#bb-postmark-ring">BEYOND BORDERS • STUDY ABROAD •</textPath>
+      </text>
+      <text x="60" y="64" textAnchor="middle" fontSize="13" fontWeight="700" fill="currentColor" stroke="none">PK</text>
+      {[30, 48, 66, 84].map((y) => (
+        <path key={y} d={`M124 ${y}c12-8 24 8 36 0s24 8 36 0`} strokeWidth="2.5" strokeLinecap="round" />
+      ))}
+    </svg>
+  );
+}
+
+// Login / sign-up: an airmail-edged card. On laptops a navy panel sits beside the form.
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
-    <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-indigo-500/10 lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-10 text-white lg:block">
-        <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
-        <div className="absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-cyan-300/20 blur-3xl" aria-hidden="true" />
-        <motion.svg
-          viewBox="0 0 24 24"
-          className="absolute -right-16 bottom-6 h-80 w-80 text-white/10"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="0.6"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 120, repeat: Infinity, ease: "linear" }}
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M2 12h20M12 2c3 3 4.5 6.5 4.5 10S15 19 12 22c-3-3-4.5-6.5-4.5-10S9 5 12 2Z" />
-          <path d="M4 7h16M4 17h16" />
-        </motion.svg>
-        <p className="relative text-sm font-bold uppercase tracking-[0.25em] text-white/70">Beyond Borders</p>
-        <h2 className="relative mt-6 text-4xl font-extrabold leading-tight">Your study-abroad journey, beautifully organised.</h2>
-        <ul className="relative mt-10 space-y-4">
-          {POINTS.map((p, i) => (
-            <motion.li key={p.text} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.12 }} className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
-                <Icon name={p.icon} className="h-5 w-5" />
-              </span>
-              <span className="text-sm font-medium text-white/90">{p.text}</span>
-            </motion.li>
-          ))}
-        </ul>
-      </div>
-      <div className="p-6 sm:p-10">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">{title}</h1>
-        <p className="mb-6 mt-1 text-sm text-slate-500">{subtitle}</p>
-        {children}
+    <div className="bb-airmail mx-auto max-w-5xl rounded-2xl p-[6px]">
+      <div className="grid overflow-hidden rounded-xl bg-white lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="relative hidden overflow-hidden bg-ink-900 p-10 text-white lg:flex lg:flex-col">
+          <div className="flex items-center gap-2.5">
+            <BrandMark className="h-9 w-9" />
+            <span className="font-display text-lg font-bold">Beyond Borders</span>
+          </div>
+          <h2 className="mt-12 text-[2.1rem] font-bold leading-[1.1]">Everything you need to study abroad, in one place.</h2>
+          <ul className="mt-8 space-y-4">
+            {POINTS.map((p) => (
+              <li key={p.text} className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10">
+                  <Icon name={p.icon} className="h-[18px] w-[18px]" />
+                </span>
+                <span className="text-[15px] text-white/85">{p.text}</span>
+              </li>
+            ))}
+          </ul>
+          <Postmark className="mt-auto w-56 -rotate-6 self-end pt-10 text-white/20" />
+        </div>
+        <div className="p-6 sm:p-10">
+          <h1 className="text-[2rem] font-bold leading-tight text-slate-900">{title}</h1>
+          <p className="mb-6 mt-1 text-[15px] text-slate-500">{subtitle}</p>
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -55,7 +65,7 @@ export function GoogleButton({ href }: { href: string }) {
   return (
     <a
       href={href}
-      className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white text-base font-semibold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md"
+      className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white text-base font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50"
     >
       <svg viewBox="0 0 48 48" className="h-5 w-5" aria-hidden="true">
         <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />

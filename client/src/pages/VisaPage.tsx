@@ -13,7 +13,7 @@ function money(amount: number, currency: string) {
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+    <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6">
       <h2 className="text-lg font-bold text-slate-900">{title}</h2>
       <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700">{children}</div>
     </section>
@@ -24,7 +24,7 @@ function FundsCalculator({ guide }: { guide: VisaGuide }) {
   const [months, setMonths] = useState(12);
   const total = Math.round(guide.financial_amount_num * months * 100) / 100;
   return (
-    <section className="rounded-2xl border border-indigo-200 bg-indigo-50 p-5 md:p-6" aria-labelledby="calc-title">
+    <section className="rounded-xl border border-indigo-200 bg-indigo-50 p-5 md:p-6" aria-labelledby="calc-title">
       <h2 id="calc-title" className="text-lg font-bold text-indigo-950">Proof of funds calculator</h2>
       <p className="mt-1 text-sm text-indigo-900">{guide.financial_type}</p>
 
@@ -155,8 +155,7 @@ export function VisaPage({ user }: { user: User | null }) {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Visa & Pre-Departure</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">Get your student visa sorted</h1>
+        <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Get your student visa sorted</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
           What each country asks for, how much money you need to show, and a checklist from application to arrival.
         </p>
@@ -186,7 +185,7 @@ export function VisaPage({ user }: { user: User | null }) {
 
       {guide && (
         <div className={`space-y-5 transition-opacity ${loading ? "opacity-60" : ""}`}>
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
             <h2 className="text-xl font-bold text-slate-900 md:text-2xl">
               <span className="mr-2" aria-hidden="true">{guide.flag_emoji}</span>
               {guide.visa_title}
@@ -224,7 +223,7 @@ export function VisaPage({ user }: { user: User | null }) {
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <div className="space-y-5 lg:col-span-2">
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6" aria-labelledby="checklist-title">
+              <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6" aria-labelledby="checklist-title">
                 <div className="flex flex-wrap items-end justify-between gap-2">
                   <h2 id="checklist-title" className="text-lg font-bold text-slate-900">Your visa checklist</h2>
                   {guide.progress && (
@@ -245,7 +244,7 @@ export function VisaPage({ user }: { user: User | null }) {
                 <div className="mt-4 space-y-5">
                   {guide.stages.map((s, i) => (
                     <div key={s.stage}>
-                      <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+                      <h3 className="mb-2 text-sm font-bold text-slate-500">
                         {i + 1}. {s.stage}
                       </h3>
                       <ul className="space-y-2">

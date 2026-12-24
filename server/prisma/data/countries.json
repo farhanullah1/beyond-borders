@@ -288,5 +288,725 @@
         "notes": "Limited availability and funding."
       }
     ]
+  },
+  {
+    "name": "United Kingdom",
+    "slug": "united-kingdom",
+    "code": "GB",
+    "flag_emoji": "🇬🇧",
+    "display_order": 6,
+    "tagline": "World-famous universities and one-year Master's degrees, with a graduate work route after study.",
+    "overview": "The UK is home to some of the world's oldest and best-known universities. Most taught Master's degrees take only one year, which keeps the total cost and time away from work down, and every programme is taught in English.",
+    "education_system": "Bachelor's degrees take three years in England, Wales and Northern Ireland and four in Scotland. Taught Master's degrees (MSc, MA) usually last 12 months; research degrees include the MRes, MPhil and PhD (normally 3-4 years). Undergraduate applications go through UCAS; postgraduate applications go directly to each university.",
+    "degree_programs": [
+      "Bachelor's (3-4 years)",
+      "Taught Master's (1 year)",
+      "Research Master's (MRes / MPhil)",
+      "PhD",
+      "Foundation year"
+    ],
+    "tuition_summary": "About £15,000-£40,000 a year for international students",
+    "tuition_min_usd": 19500,
+    "tuition_max_usd": 52000,
+    "tuition_notes": "International fees are set by each university and depend on the subject: classroom-based courses cost least, while laboratory, engineering and especially clinical medicine cost more (medicine can exceed £50,000 a year). USD figures are approximate conversions.",
+    "living_cost_summary": "About £1,100-£1,600 / month (London costs the most)",
+    "living_cost_monthly_min_usd": 1400,
+    "living_cost_monthly_max_usd": 2100,
+    "language_requirements": "All programmes are taught in English.",
+    "english_requirements": "Universities usually ask for IELTS Academic 6.0-7.0 or an equivalent test such as TOEFL iBT or PTE Academic. Some accept English-medium instruction at a Pakistani university instead; each university decides, so check before relying on it.",
+    "part_time_work": "Degree-level students on a Student visa can usually work up to 20 hours a week during term time and full-time in official vacations. Self-employment and some roles are not allowed.",
+    "post_study_work": "The Graduate route lets you stay and work after your degree: 2 years for Bachelor's and Master's graduates (3 years after a PhD). For applications from 1 January 2027 the UK is reducing it to 18 months for Bachelor's and Master's graduates, so check GOV.UK for the length that applies to you.",
+    "visa_summary": "Apply for a Student visa with a Confirmation of Acceptance for Studies (CAS) from a licensed university. You must show your unpaid first-year tuition plus living costs (£1,203 a month outside London or £1,570 in London, for up to 9 months, held for 28 days), pay the visa fee and Immigration Health Surcharge, and Pakistani applicants need a TB test certificate.",
+    "scholarship_summary": "The main fully funded options for Pakistani students are Chevening and Commonwealth Scholarships. Many universities also offer partial merit awards and international fee discounts.",
+    "scholarship_highlights": [
+      {
+        "name": "Chevening Scholarships",
+        "summary": "UK government awards for future leaders: tuition, living allowance, flights and visa for a one-year Master's.",
+        "url": "https://www.chevening.org/"
+      },
+      {
+        "name": "Commonwealth Scholarships",
+        "summary": "Master's and PhD awards for Commonwealth citizens; Pakistani applicants are nominated through HEC.",
+        "url": "https://cscuk.fcdo.gov.uk/"
+      },
+      {
+        "name": "GREAT Scholarships",
+        "summary": "£10,000 towards tuition for a one-year Master's at participating universities, for the countries listed each year.",
+        "url": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships"
+      }
+    ],
+    "official_source_url": "https://study-uk.britishcouncil.org/",
+    "visa_portal_url": "https://www.gov.uk/student-visa",
+    "intakes": [
+      {
+        "name": "September intake",
+        "study_start": "September / October",
+        "application_window": "UCAS undergraduate deadline in late January; most Master's open around October and fill up by spring",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "The main intake with the widest choice. Apply early for popular courses and scholarships."
+      },
+      {
+        "name": "January intake",
+        "study_start": "January / February",
+        "application_window": "Roughly June-October of the previous year",
+        "applies_to": "Selected Master's programmes",
+        "notes": "Fewer programmes; check each university."
+      }
+    ]
+  },
+  {
+    "name": "Canada",
+    "slug": "canada",
+    "code": "CA",
+    "flag_emoji": "🇨🇦",
+    "display_order": 7,
+    "tagline": "High-quality universities, a welcoming society and a clear route from study to work.",
+    "overview": "Canada's public universities and colleges are well respected and comparatively affordable for an English-speaking country. Study permits are now limited by a national cap, so most applicants need a provincial attestation letter, and planning early matters more than before.",
+    "education_system": "Universities award Bachelor's degrees (usually 4 years), Master's degrees (1-2 years, course-based or thesis-based) and PhDs. Colleges and polytechnics offer diplomas and applied degrees. Education is run by the provinces, so rules and fees vary, and Quebec adds its own immigration step (the CAQ).",
+    "degree_programs": [
+      "Bachelor's (4 years)",
+      "Master's (course-based or thesis)",
+      "PhD",
+      "College diplomas & postgraduate certificates"
+    ],
+    "tuition_summary": "About CAD 20,000-45,000 a year for international students",
+    "tuition_min_usd": 14500,
+    "tuition_max_usd": 33000,
+    "tuition_notes": "Undergraduate international fees are usually higher than graduate fees; engineering, business and medicine cost the most. Thesis-based Master's and PhD students are often funded by their supervisor or department through research and teaching assistantships. USD figures are approximate.",
+    "living_cost_summary": "About CAD 1,500-2,500 / month",
+    "living_cost_monthly_min_usd": 1100,
+    "living_cost_monthly_max_usd": 1800,
+    "language_requirements": "Programmes are taught in English across most of Canada; French-language universities in Quebec teach in French.",
+    "english_requirements": "Usually IELTS Academic 6.5 (no band below 6.0) or TOEFL iBT 86-100; competitive programmes may ask for more.",
+    "part_time_work": "Eligible full-time students can work off campus up to 24 hours a week during academic sessions and full-time during scheduled breaks. On-campus work has no weekly limit.",
+    "post_study_work": "Graduates of eligible programmes can apply for a Post-Graduation Work Permit (PGWP) of up to 3 years, depending on programme length. Language test results and, for some college programmes, field-of-study rules apply.",
+    "visa_summary": "Apply for a study permit with your letter of acceptance, a provincial or territorial attestation letter (PAL/TAL) unless you are exempt, and proof of funds: at least CAD 23,448 for one year's living costs (applications from 1 September 2026) plus first-year tuition and travel. The fee is CAD 150 plus CAD 85 for biometrics.",
+    "scholarship_summary": "Fully funded awards for international undergraduates are rare and very competitive, such as Toronto's Lester B. Pearson and UBC's International Leader of Tomorrow awards. Graduate students are usually funded through research and teaching assistantships arranged with their supervisor.",
+    "scholarship_highlights": [
+      {
+        "name": "Lester B. Pearson International Scholarship",
+        "summary": "University of Toronto's full award for outstanding international undergraduates.",
+        "url": "https://future.utoronto.ca/pearson/"
+      },
+      {
+        "name": "EduCanada scholarships",
+        "summary": "The Government of Canada's list of scholarships open to international students.",
+        "url": "https://www.educanada.ca/scholarships-bourses/index.aspx?lang=eng"
+      }
+    ],
+    "official_source_url": "https://www.educanada.ca/",
+    "visa_portal_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html",
+    "intakes": [
+      {
+        "name": "Fall intake",
+        "study_start": "September",
+        "application_window": "Roughly October-March; many deadlines January-February",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "The main intake. Graduate funding is mostly decided with fall admissions."
+      },
+      {
+        "name": "Winter intake",
+        "study_start": "January",
+        "application_window": "Roughly June-September",
+        "applies_to": "Selected programmes",
+        "notes": "Common at colleges and some Master's programmes."
+      },
+      {
+        "name": "Summer intake",
+        "study_start": "May",
+        "application_window": "Roughly September-January",
+        "applies_to": "Limited programmes",
+        "notes": "Mostly colleges."
+      }
+    ]
+  },
+  {
+    "name": "Australia",
+    "slug": "australia",
+    "code": "AU",
+    "flag_emoji": "🇦🇺",
+    "display_order": 8,
+    "tagline": "Top-ranked universities, generous work rights and two-to-three-year post-study work visas.",
+    "overview": "Australia has several universities in the global top 100 and a large international student community. Campuses are modern, degrees are relatively short, and graduates can stay on to work through the Temporary Graduate visa.",
+    "education_system": "Bachelor's degrees take 3 years (4 with Honours); coursework Master's take 1-2 years; research degrees are the MPhil and PhD (about 3-4 years). Qualifications follow the Australian Qualifications Framework (AQF), and courses for international students must be registered on CRICOS.",
+    "degree_programs": [
+      "Bachelor's (3-4 years)",
+      "Coursework Master's",
+      "Master's by Research / MPhil",
+      "PhD",
+      "Foundation & diploma pathways"
+    ],
+    "tuition_summary": "About AUD 30,000-55,000 a year for international students",
+    "tuition_min_usd": 19500,
+    "tuition_max_usd": 36000,
+    "tuition_notes": "Fees depend on the university and subject; medicine and veterinary science cost considerably more. Research students are often supported by Research Training Program (RTP) scholarships that cover tuition. USD figures are approximate.",
+    "living_cost_summary": "About AUD 2,000-3,000 / month",
+    "living_cost_monthly_min_usd": 1300,
+    "living_cost_monthly_max_usd": 2000,
+    "language_requirements": "All programmes are taught in English.",
+    "english_requirements": "Universities typically ask for IELTS Academic 6.5 (no band below 6.0) or an equivalent; the student visa also has minimum English test scores. Check the exact requirement for your course.",
+    "part_time_work": "Student visa holders can work up to 48 hours per fortnight while their course is in session and unlimited hours in scheduled course breaks. Research Master's and PhD students have no limit once their course starts.",
+    "post_study_work": "The Temporary Graduate visa (subclass 485) usually allows 2 years after a Bachelor's or coursework Master's and 3 years after a research Master's or PhD, with extra time for some regional study. Age and English requirements apply.",
+    "visa_summary": "Apply online for a Student visa (subclass 500) with a Confirmation of Enrolment (CoE). The application charge is AUD 2,500 (from 1 July 2026). You may need to show funds for tuition, travel and living costs (AUD 29,710 a year for a single student), must hold Overseas Student Health Cover (OSHC) and meet the Genuine Student requirement.",
+    "scholarship_summary": "Funding is mostly university-based: merit scholarships that cut tuition for coursework students, and Research Training Program (RTP) scholarships that pay tuition and a living stipend for research students.",
+    "scholarship_highlights": [
+      {
+        "name": "Research Training Program (RTP)",
+        "summary": "Australian Government funding, offered through universities, for research Master's and PhD students.",
+        "url": "https://www.education.gov.au/research-block-grants/research-training-program"
+      },
+      {
+        "name": "Study Australia scholarships",
+        "summary": "Official search for scholarships at Australian institutions.",
+        "url": "https://www.studyaustralia.gov.au/en/plan-your-studies/scholarships"
+      }
+    ],
+    "official_source_url": "https://www.studyaustralia.gov.au/",
+    "visa_portal_url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "intakes": [
+      {
+        "name": "Semester 1",
+        "study_start": "February / March",
+        "application_window": "Roughly August-November of the previous year",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "The main intake."
+      },
+      {
+        "name": "Semester 2",
+        "study_start": "July",
+        "application_window": "Roughly February-May",
+        "applies_to": "Most programmes",
+        "notes": "Many programmes admit twice a year; some universities also run trimesters."
+      }
+    ]
+  },
+  {
+    "name": "Türkiye",
+    "slug": "turkiye",
+    "code": "TR",
+    "flag_emoji": "🇹🇷",
+    "display_order": 9,
+    "tagline": "Affordable degrees in Turkey's historic cities, plus the fully funded Türkiye Scholarships.",
+    "overview": "Türkiye offers low living costs, a growing number of English-taught programmes and close cultural ties with Pakistan. The government's Türkiye Scholarships (Türkiye Bursları) programme funds thousands of international students every year at Bachelor's, Master's and PhD level.",
+    "education_system": "Higher education is overseen by the Council of Higher Education (YÖK). Bachelor's degrees take 4 years (medicine 6), Master's 2 years (with or without a thesis) and PhDs about 4 years. Both state and private (foundation) universities admit international students, often through their own exams (YÖS) or SAT scores for Bachelor's places.",
+    "degree_programs": [
+      "Bachelor's (4 years)",
+      "Master's (thesis / non-thesis)",
+      "PhD",
+      "Turkish language preparatory year (TÖMER)"
+    ],
+    "tuition_summary": "Low at state universities; private universities about USD 5,000-20,000 a year",
+    "tuition_min_usd": 500,
+    "tuition_max_usd": 20000,
+    "tuition_notes": "State universities set their own fees for international students, which are generally low, though medicine and English-taught programmes cost more. Private (foundation) universities charge higher fees but often give 25-100% scholarships. Fees in Turkish lira can change with inflation, so check each university's current fee page.",
+    "living_cost_summary": "About USD 450-800 / month (Istanbul costs the most)",
+    "living_cost_monthly_min_usd": 450,
+    "living_cost_monthly_max_usd": 800,
+    "language_requirements": "Many programmes are taught in Turkish, with a one-year Turkish preparatory course for those who need it. English-taught programmes are common at universities such as METU, Boğaziçi, Bilkent and ITU.",
+    "english_requirements": "English-taught programmes usually ask for TOEFL iBT 72-80, IELTS 6.0-6.5 or the university's own proficiency exam; students who don't meet it can take a one-year English preparatory programme.",
+    "part_time_work": "International students need a work permit. Associate and Bachelor's students can usually work part-time only after their first year; Master's and PhD students can apply from the start. Jobs are limited if you don't speak Turkish.",
+    "post_study_work": "There is no dedicated post-study work visa. Graduates of Turkish universities can apply once for a short-term residence permit (usually up to a year) to look for work, and need a work permit once they have a job.",
+    "visa_summary": "Apply for a student visa at the Turkish Embassy in Islamabad or the consulates in Karachi and Lahore with your acceptance letter. After arriving, apply online (e-İkamet) for a student residence permit within the time your visa allows, normally within a month.",
+    "scholarship_summary": "Türkiye Scholarships is the main government programme: tuition, a monthly stipend, accommodation, health insurance, a return flight and a Turkish language year. Private universities also offer large merit-based fee discounts.",
+    "scholarship_highlights": [
+      {
+        "name": "Türkiye Scholarships (Türkiye Bursları)",
+        "summary": "Fully funded government scholarship for all degree levels; applications every year from 10 January to 20 February.",
+        "url": "https://www.turkiyeburslari.gov.tr/"
+      },
+      {
+        "name": "Study in Türkiye",
+        "summary": "The official guide to Turkish universities and programmes.",
+        "url": "https://www.studyinturkiye.gov.tr/"
+      }
+    ],
+    "official_source_url": "https://www.studyinturkiye.gov.tr/",
+    "visa_portal_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+    "intakes": [
+      {
+        "name": "Fall semester",
+        "study_start": "September / October",
+        "application_window": "University applications roughly February-July; Türkiye Scholarships 10 January-20 February",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "The main intake."
+      },
+      {
+        "name": "Spring semester",
+        "study_start": "February",
+        "application_window": "Roughly October-December",
+        "applies_to": "Selected graduate programmes",
+        "notes": "Fewer places."
+      }
+    ]
+  },
+  {
+    "name": "South Korea",
+    "slug": "south-korea",
+    "code": "KR",
+    "flag_emoji": "🇰🇷",
+    "display_order": 10,
+    "tagline": "Cutting-edge technology universities, the fully funded GKS scholarship and safe, modern cities.",
+    "overview": "South Korea combines globally ranked science and engineering universities with close links to companies such as Samsung, Hyundai and LG. Many graduate programmes are taught in English, and the Global Korea Scholarship (GKS) funds international students at every level.",
+    "education_system": "Bachelor's degrees take 4 years, Master's 2 years and PhDs 3-4 years; combined MS-PhD tracks are common. Universities include national, public and private institutions, plus specialised science and technology institutes such as KAIST and POSTECH. The academic year has two semesters, starting in March and September.",
+    "degree_programs": [
+      "Bachelor's (4 years)",
+      "Master's (2 years)",
+      "PhD",
+      "Integrated MS-PhD",
+      "Korean language programmes"
+    ],
+    "tuition_summary": "About USD 3,000-10,000 a year (national universities cost least)",
+    "tuition_min_usd": 3000,
+    "tuition_max_usd": 10000,
+    "tuition_notes": "Tuition depends on the university and field; national universities are cheaper than private ones, and science and engineering cost more than the humanities. Many graduate students in science institutes receive tuition waivers and monthly stipends from their lab. USD figures are approximate.",
+    "living_cost_summary": "About KRW 1,000,000-1,500,000 / month (about USD 750-1,100)",
+    "living_cost_monthly_min_usd": 750,
+    "living_cost_monthly_max_usd": 1100,
+    "language_requirements": "Undergraduate programmes are mostly taught in Korean (TOPIK level 3-4 is often required). Many graduate programmes, especially in science and engineering, are taught in English. Korean helps with daily life and part-time work.",
+    "english_requirements": "English-taught programmes usually ask for TOEFL iBT 80 or IELTS 6.0-6.5; some accept an English-medium degree instead.",
+    "part_time_work": "D-2 students need permission from immigration, through their university, before working, usually after 6 months in Korea. Weekly limits depend on degree level, grades and Korean (TOPIK) level, roughly 10-35 hours in term, with more allowed in vacations for those who qualify.",
+    "post_study_work": "Graduates can switch to a D-10 job-seeking visa while they look for work, then to an E-7 or similar work visa once they have a job offer.",
+    "visa_summary": "Apply for a D-2 student visa at the Korean Embassy in Islamabad with your admission letter, proof of funds (often a bank balance of about KRW 20 million for degree students, unless funded by a scholarship) and apostilled academic documents. Register for a residence card within 90 days of arrival.",
+    "scholarship_summary": "The Global Korea Scholarship (GKS) is the main government scholarship: tuition, a monthly allowance, airfare and a year of Korean language study. Most universities also give tuition waivers, and graduate labs often pay stipends.",
+    "scholarship_highlights": [
+      {
+        "name": "Global Korea Scholarship (GKS)",
+        "summary": "Korean government scholarship for Bachelor's, Master's and PhD study; graduate applications open around February.",
+        "url": "https://www.studyinkorea.go.kr/"
+      },
+      {
+        "name": "KAIST international admissions",
+        "summary": "Admitted international students at KAIST are typically considered for tuition and stipend support.",
+        "url": "https://admission.kaist.ac.kr/intl-graduate/"
+      }
+    ],
+    "official_source_url": "https://www.studyinkorea.go.kr/",
+    "visa_portal_url": "https://overseas.mofa.go.kr/pk-en/index.do",
+    "intakes": [
+      {
+        "name": "Spring semester",
+        "study_start": "March",
+        "application_window": "Roughly September-November of the previous year",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "GKS scholars usually start with a year of Korean language study."
+      },
+      {
+        "name": "Fall semester",
+        "study_start": "September",
+        "application_window": "Roughly March-May",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "Popular for graduate programmes taught in English."
+      }
+    ]
+  },
+  {
+    "name": "Japan",
+    "slug": "japan",
+    "code": "JP",
+    "flag_emoji": "🇯🇵",
+    "display_order": 11,
+    "tagline": "World-class research, very safe cities and the fully funded MEXT scholarship.",
+    "overview": "Japan offers top research universities, excellent laboratories and a very safe place to live. A growing number of degree programmes are taught in English, especially at graduate level, and the Japanese government's MEXT scholarship is among the most generous in the world.",
+    "education_system": "Bachelor's degrees take 4 years (medicine 6), Master's 2 years and doctorates 3 years. Many international graduate students start as research students (kenkyusei) before entering a Master's. The academic year starts in April, but many English programmes start in September or October.",
+    "degree_programs": [
+      "Bachelor's (4 years)",
+      "Master's (2 years)",
+      "Doctorate (3 years)",
+      "Research student (pre-Master's)",
+      "Japanese language schools"
+    ],
+    "tuition_summary": "About JPY 535,800 a year at most national universities; private universities cost more",
+    "tuition_min_usd": 3600,
+    "tuition_max_usd": 12000,
+    "tuition_notes": "National universities generally charge a standard tuition of JPY 535,800 a year plus a one-time admission fee of about JPY 282,000, though some (such as the University of Tokyo) have raised fees for new students. Private universities set their own, higher fees. Many universities reduce tuition for international students. USD figures are approximate.",
+    "living_cost_summary": "About JPY 100,000-180,000 / month (Tokyo costs the most)",
+    "living_cost_monthly_min_usd": 700,
+    "living_cost_monthly_max_usd": 1200,
+    "language_requirements": "Most Bachelor's programmes are taught in Japanese (JLPT N2-N1 and the EJU exam are often required). English-taught programmes are available at many top universities, mainly for Master's and PhD.",
+    "english_requirements": "English-taught programmes usually ask for TOEFL iBT 79-90 or IELTS 6.0-6.5; requirements vary by programme.",
+    "part_time_work": "With permission to engage in activity other than that permitted (shikakugai katsudo), students can work up to 28 hours a week, and up to 8 hours a day during long school vacations. Some jobs, such as nightlife work, are never allowed.",
+    "post_study_work": "Graduates can stay to look for work under a Designated Activities status (usually 6 months, extendable to about a year), then change to a work visa such as Engineer/Specialist in Humanities/International Services.",
+    "visa_summary": "Your university applies for a Certificate of Eligibility (CoE) for you. With the CoE you apply for a student visa at the Embassy of Japan in Islamabad or the Consulate-General in Karachi. You receive your residence card at the airport and register your address at the city or ward office within 14 days.",
+    "scholarship_summary": "The MEXT (Monbukagakusho) scholarship pays tuition, a monthly allowance and return airfare; Pakistani students apply through the Embassy of Japan or through a Japanese university. JASSO and many universities offer smaller monthly grants.",
+    "scholarship_highlights": [
+      {
+        "name": "MEXT Japanese Government Scholarship",
+        "summary": "Fully funded scholarship for research, Master's, PhD and undergraduate study; embassy applications open around April.",
+        "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-scholarships.html"
+      },
+      {
+        "name": "JASSO",
+        "summary": "Japan Student Services Organization: honours scholarships and student support.",
+        "url": "https://www.jasso.go.jp/en/"
+      }
+    ],
+    "official_source_url": "https://www.studyinjapan.go.jp/en/",
+    "visa_portal_url": "https://www.pk.emb-japan.go.jp/",
+    "intakes": [
+      {
+        "name": "April intake",
+        "study_start": "April",
+        "application_window": "Roughly July-December of the previous year",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "Japan's main academic start."
+      },
+      {
+        "name": "September / October intake",
+        "study_start": "September / October",
+        "application_window": "Roughly October-March",
+        "applies_to": "Mostly English-taught programmes",
+        "notes": "Most English graduate programmes admit for autumn."
+      }
+    ]
+  },
+  {
+    "name": "France",
+    "slug": "france",
+    "code": "FR",
+    "flag_emoji": "🇫🇷",
+    "display_order": 12,
+    "tagline": "Low public tuition, prestigious grandes écoles and a central European base.",
+    "overview": "France has excellent public universities with fees well below those in the UK or US, plus elite grandes écoles in engineering and business. More than a thousand programmes are taught in English, and Campus France guides international students through admission and the visa.",
+    "education_system": "Degrees follow the LMD system: Licence (Bachelor's, 3 years), Master (2 years) and Doctorat (3 years). Public universities sit alongside selective grandes écoles (engineering, business, political science) with their own admission processes. Applicants from Pakistan use the Campus France 'Études en France' platform for most programmes.",
+    "degree_programs": [
+      "Licence (Bachelor's, 3 years)",
+      "Master (2 years)",
+      "Doctorat (PhD)",
+      "Grande école programmes",
+      "MBA / specialised Master's"
+    ],
+    "tuition_summary": "Public universities about EUR 2,900-4,000 a year for non-EU students (often reduced); grandes écoles cost more",
+    "tuition_min_usd": 400,
+    "tuition_max_usd": 25000,
+    "tuition_notes": "Public universities charge non-EU students differentiated fees of roughly EUR 2,900 a year for a Licence and EUR 3,950 for a Master, but many universities waive part or all of the difference. Doctoral fees are the same as for French students (a few hundred euros). Private business and engineering schools charge EUR 10,000-25,000 or more. Everyone also pays the CVEC campus fee (about EUR 105). USD figures are approximate.",
+    "living_cost_summary": "About EUR 800-1,300 / month (Paris costs the most)",
+    "living_cost_monthly_min_usd": 900,
+    "living_cost_monthly_max_usd": 1450,
+    "language_requirements": "Most Licence programmes are taught in French (DELF/DALF B2 is commonly required). Many Master's programmes and grande école degrees are taught entirely in English.",
+    "english_requirements": "English-taught programmes typically ask for IELTS 6.0-6.5 or TOEFL iBT 80-90.",
+    "part_time_work": "Students with a long-stay student visa (VLS-TS) can work up to 964 hours a year, about 60% of full-time, which is roughly 20 hours a week.",
+    "post_study_work": "Master's graduates can get a temporary residence permit (APS) of up to 12 months to look for work or start a business, then switch to a work or talent passport permit.",
+    "visa_summary": "After admission through Campus France, apply for a long-stay student visa (VLS-TS). You must show at least EUR 615 a month for living costs, plus accommodation details and health cover, and validate the visa online within 3 months of arriving.",
+    "scholarship_summary": "The French government's Eiffel Excellence Scholarship funds Master's and PhD students nominated by French institutions. Many universities and grandes écoles also offer fee waivers and their own excellence scholarships.",
+    "scholarship_highlights": [
+      {
+        "name": "Eiffel Excellence Scholarship",
+        "summary": "French government award for Master's and PhD students, applied for through the French institution.",
+        "url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence"
+      },
+      {
+        "name": "Campus France scholarship search",
+        "summary": "Search hundreds of scholarships for study in France.",
+        "url": "https://campusbourses.campusfrance.org/"
+      }
+    ],
+    "official_source_url": "https://www.campusfrance.org/en",
+    "visa_portal_url": "https://france-visas.gouv.fr/en/",
+    "intakes": [
+      {
+        "name": "September intake",
+        "study_start": "September",
+        "application_window": "Études en France roughly October-February; many English Master's have rolling deadlines until spring",
+        "applies_to": "Licence, Master, Doctorat",
+        "notes": "The main intake."
+      },
+      {
+        "name": "January intake",
+        "study_start": "January / February",
+        "application_window": "Roughly June-September",
+        "applies_to": "Some Master's and business school programmes",
+        "notes": "Limited."
+      }
+    ]
+  },
+  {
+    "name": "Netherlands",
+    "slug": "netherlands",
+    "code": "NL",
+    "flag_emoji": "🇳🇱",
+    "display_order": 13,
+    "tagline": "English-taught degrees everywhere, practical teaching and a one-year search period after graduation.",
+    "overview": "The Netherlands has one of the largest selections of English-taught programmes in continental Europe, with universities known for engineering, water management, AI and business. Universities apply for your residence permit for you, which keeps the visa process simple.",
+    "education_system": "Research universities (WO) offer 3-year Bachelor's, 1-2 year Master's and 4-year PhDs, where PhD candidates are usually paid employees. Universities of applied sciences (HBO) offer practical 4-year Bachelor's degrees. Applications go through Studielink plus each university's own portal.",
+    "degree_programs": [
+      "Bachelor's (WO 3 years / HBO 4 years)",
+      "Master's (1-2 years)",
+      "PhD (salaried position)",
+      "Pre-Master's"
+    ],
+    "tuition_summary": "About EUR 8,000-20,000+ a year for non-EU students",
+    "tuition_min_usd": 9000,
+    "tuition_max_usd": 25000,
+    "tuition_notes": "Non-EU students pay an institutional fee set by each university: often EUR 8,000-15,000 for a Bachelor's and EUR 12,000-25,000 for a Master's, with some programmes higher. PhD candidates are employed on a salary and pay no tuition. USD figures are approximate.",
+    "living_cost_summary": "About EUR 1,000-1,500 / month",
+    "living_cost_monthly_min_usd": 1100,
+    "living_cost_monthly_max_usd": 1700,
+    "language_requirements": "Almost all Master's and many Bachelor's programmes are taught in English. Dutch is not needed for study but helps with part-time jobs.",
+    "english_requirements": "Usually IELTS 6.5 (no band below 6.0) or TOEFL iBT 90; some programmes ask for more.",
+    "part_time_work": "Non-EU students can work up to 16 hours a week during the academic year, or full-time in June, July and August, once their employer has a work permit (TWV) for them.",
+    "post_study_work": "Graduates can apply for the one-year orientation year (zoekjaar hoogopgeleiden) residence permit to find a job, with free access to the labour market.",
+    "visa_summary": "Your university applies to the IND for your entry visa (MVV) and residence permit. You must show enough money for living costs (EUR 1,130.77 a month in 2026; the amount changes every 1 January), usually by transferring a year's amount to the university, and pay the IND fee.",
+    "scholarship_summary": "The Holland Scholarship gives EUR 5,000 in the first year to non-EEA students, and most universities run excellence scholarships for strong Master's applicants.",
+    "scholarship_highlights": [
+      {
+        "name": "Holland Scholarship",
+        "summary": "EUR 5,000 in the first year for non-EEA students at participating universities.",
+        "url": "https://www.studyinnl.org/finances/holland-scholarship"
+      },
+      {
+        "name": "Study in NL scholarships",
+        "summary": "Official overview of scholarships for international students.",
+        "url": "https://www.studyinnl.org/finances/scholarships"
+      }
+    ],
+    "official_source_url": "https://www.studyinnl.org/",
+    "visa_portal_url": "https://ind.nl/en/study",
+    "intakes": [
+      {
+        "name": "September intake",
+        "study_start": "September",
+        "application_window": "Studielink opens around October; non-EU deadlines are often 1 February-1 May",
+        "applies_to": "Bachelor's, Master's",
+        "notes": "Apply early: housing and the residence permit take time."
+      },
+      {
+        "name": "February intake",
+        "study_start": "February",
+        "application_window": "Roughly August-October",
+        "applies_to": "Some Master's programmes",
+        "notes": "Limited."
+      }
+    ]
+  },
+  {
+    "name": "Sweden",
+    "slug": "sweden",
+    "code": "SE",
+    "flag_emoji": "🇸🇪",
+    "display_order": 14,
+    "tagline": "Innovative, student-centred education and no limit on working hours while you study.",
+    "overview": "Sweden is known for innovation, sustainability and an informal, student-centred style of teaching. Hundreds of Master's programmes are taught in English, students have no fixed limit on working hours, and the Swedish Institute funds talented professionals from countries including Pakistan.",
+    "education_system": "Bachelor's degrees take 3 years and Master's 1 or 2 years, measured in credits (60 credits = one year). PhD students are normally employed by the university with a salary. All Bachelor's and Master's applications go through the national portal, University Admissions in Sweden.",
+    "degree_programs": [
+      "Bachelor's (3 years)",
+      "Master's (1 or 2 years)",
+      "PhD (salaried position)"
+    ],
+    "tuition_summary": "About SEK 80,000-300,000 a year for non-EU students",
+    "tuition_min_usd": 7500,
+    "tuition_max_usd": 28000,
+    "tuition_notes": "Non-EU students pay tuition set by each university and programme; technology, design and medicine cost the most. University Admissions also charges an application fee of SEK 900. PhD positions are salaried and tuition-free. USD figures are approximate.",
+    "living_cost_summary": "About SEK 10,000-14,000 / month",
+    "living_cost_monthly_min_usd": 950,
+    "living_cost_monthly_max_usd": 1350,
+    "language_requirements": "Most Master's programmes are taught in English; most Bachelor's programmes are in Swedish.",
+    "english_requirements": "Master's programmes usually require English 6, about IELTS 6.5 (no band below 5.5) or TOEFL iBT 90.",
+    "part_time_work": "There is no fixed limit on working hours for students with a residence permit for studies, as long as your studies remain your main activity.",
+    "post_study_work": "After graduating you can apply for a residence permit to look for work or start a business for up to 12 months.",
+    "visa_summary": "Apply online to the Swedish Migration Agency (Migrationsverket) for a residence permit for higher education. You must have paid your first tuition instalment, show a set monthly amount for living costs for the whole permit period, and have comprehensive health insurance if your studies last less than a year.",
+    "scholarship_summary": "The Swedish Institute Scholarships for Global Professionals (SISGP) cover tuition, living costs, travel and insurance for Master's students from eligible countries, which include Pakistan. Universities also offer tuition fee waivers.",
+    "scholarship_highlights": [
+      {
+        "name": "SI Scholarships for Global Professionals",
+        "summary": "Full tuition, SEK 12,000 a month, a travel grant and insurance for Master's students with work experience.",
+        "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+      },
+      {
+        "name": "Study in Sweden scholarships",
+        "summary": "University tuition waivers and other funding.",
+        "url": "https://studyinsweden.se/scholarships/"
+      }
+    ],
+    "official_source_url": "https://studyinsweden.se/",
+    "visa_portal_url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html",
+    "intakes": [
+      {
+        "name": "Autumn semester",
+        "study_start": "August / September",
+        "application_window": "University Admissions opens mid-October; main deadline mid-January",
+        "applies_to": "Bachelor's, Master's",
+        "notes": "Apply in the first round to leave time for the residence permit."
+      },
+      {
+        "name": "Spring semester",
+        "study_start": "January",
+        "application_window": "Roughly June-August",
+        "applies_to": "Some programmes",
+        "notes": "Limited for international applicants."
+      }
+    ]
+  },
+  {
+    "name": "Ireland",
+    "slug": "ireland",
+    "code": "IE",
+    "flag_emoji": "🇮🇪",
+    "display_order": 15,
+    "tagline": "English-speaking universities in Europe's tech hub, with up to two years to work after a Master's.",
+    "overview": "Ireland is an English-speaking EU country with strong universities and the European headquarters of companies such as Google, Meta, Microsoft and Pfizer. One-year Master's degrees are common, and graduates can stay to work under the Third Level Graduate Programme.",
+    "education_system": "Honours Bachelor's degrees (Level 8) usually take 3-4 years, taught Master's (Level 9) 1 year and PhDs (Level 10) 3-4 years under the National Framework of Qualifications. Non-EU applicants usually apply directly to each university.",
+    "degree_programs": [
+      "Honours Bachelor's (Level 8)",
+      "Taught Master's (Level 9, 1 year)",
+      "Research Master's",
+      "PhD (Level 10)"
+    ],
+    "tuition_summary": "About EUR 10,000-30,000 a year for non-EU students",
+    "tuition_min_usd": 11000,
+    "tuition_max_usd": 33000,
+    "tuition_notes": "Fees depend on the university and subject; medicine costs much more (often EUR 50,000 or more). Visa-required students are expected to have paid a large part of their first-year fees before applying for the visa. USD figures are approximate.",
+    "living_cost_summary": "About EUR 1,000-1,600 / month (Dublin costs the most)",
+    "living_cost_monthly_min_usd": 1100,
+    "living_cost_monthly_max_usd": 1800,
+    "language_requirements": "All programmes are taught in English.",
+    "english_requirements": "Usually IELTS Academic 6.5 (no band below 6.0) or TOEFL iBT 90.",
+    "part_time_work": "Students with Stamp 2 permission can work up to 20 hours a week during term and up to 40 hours a week in June-September and from 15 December to 15 January.",
+    "post_study_work": "Under the Third Level Graduate Programme (Stamp 1G) you can stay to work for 12 months after a Level 8 degree, or up to 2 years after a Level 9 Master's or higher.",
+    "visa_summary": "Apply online for a long-stay D study visa with your letter of acceptance, proof of fees paid and proof of immediate access to at least EUR 10,000 for living costs for each year. After arriving you register with immigration to receive an Irish Residence Permit (Stamp 2).",
+    "scholarship_summary": "The Government of Ireland International Education Scholarship gives a EUR 10,000 stipend and a full fee waiver for one year. Many universities also offer merit scholarships that reduce non-EU fees.",
+    "scholarship_highlights": [
+      {
+        "name": "Government of Ireland International Education Scholarship",
+        "summary": "EUR 10,000 stipend and full tuition waiver for one year of study.",
+        "url": "https://hea.ie/policy/internationalisation/goi-ies/"
+      },
+      {
+        "name": "Education in Ireland scholarships",
+        "summary": "Official list of scholarships at Irish institutions.",
+        "url": "https://www.educationinireland.com/en/how-do-i-apply-/scholarships/"
+      }
+    ],
+    "official_source_url": "https://www.educationinireland.com/",
+    "visa_portal_url": "https://www.irishimmigration.ie/",
+    "intakes": [
+      {
+        "name": "September intake",
+        "study_start": "September",
+        "application_window": "Roughly November-June; popular courses fill early",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "The main intake."
+      },
+      {
+        "name": "January intake",
+        "study_start": "January",
+        "application_window": "Roughly June-October",
+        "applies_to": "A few Master's programmes",
+        "notes": "Limited."
+      }
+    ]
+  },
+  {
+    "name": "Finland",
+    "slug": "finland",
+    "code": "FI",
+    "flag_emoji": "🇫🇮",
+    "display_order": 16,
+    "tagline": "A world-leading education system, calm and safe cities, and two years to find work after graduating.",
+    "overview": "Finland is famous for the quality of its education and for innovation in technology and design. Universities offer many English-taught Bachelor's and Master's programmes, often with generous tuition scholarships for international students.",
+    "education_system": "Research universities offer 3-year Bachelor's and 2-year Master's degrees; universities of applied sciences offer practical Bachelor's (3.5-4.5 years) and Master's (1-1.5 years) degrees. Doctorates take about 4 years. Most English-taught programmes are applied for through the national joint application on Studyinfo.",
+    "degree_programs": [
+      "Bachelor's (3-4.5 years)",
+      "Master's (1-2 years)",
+      "Doctorate",
+      "Universities of applied sciences degrees"
+    ],
+    "tuition_summary": "About EUR 8,000-18,000 a year for non-EU students (scholarships common)",
+    "tuition_min_usd": 9000,
+    "tuition_max_usd": 20000,
+    "tuition_notes": "Non-EU students pay tuition in English-taught Bachelor's and Master's programmes; almost every university offers scholarships covering 50-100% of the fee for strong applicants. Doctoral studies are tuition-free. USD figures are approximate.",
+    "living_cost_summary": "About EUR 800-1,200 / month",
+    "living_cost_monthly_min_usd": 900,
+    "living_cost_monthly_max_usd": 1350,
+    "language_requirements": "Many Bachelor's and Master's programmes are taught in English; Finnish or Swedish helps with jobs.",
+    "english_requirements": "Usually IELTS Academic 6.5 (no band below 5.5) or TOEFL iBT 92; some universities of applied sciences use their own entrance tests.",
+    "part_time_work": "Students with a residence permit can work part-time up to an average of 30 hours a week during term, and full-time during official holidays.",
+    "post_study_work": "After graduating you can apply for an extended permit to look for work or start a business for up to 2 years.",
+    "visa_summary": "Apply online for a residence permit for studies with the Finnish Immigration Service (Migri) and prove your identity at an embassy or visa centre. You need your admission letter, private health insurance and EUR 800 a month for living costs (EUR 9,600 in your account for studies of a year or more), plus your tuition if no scholarship covers it.",
+    "scholarship_summary": "Funding is mainly through university tuition scholarships (50-100% of fees), applied for together with your admission application.",
+    "scholarship_highlights": [
+      {
+        "name": "Study in Finland scholarships",
+        "summary": "Overview of tuition scholarships at Finnish universities.",
+        "url": "https://www.studyinfinland.fi/scholarships"
+      },
+      {
+        "name": "Studyinfo",
+        "summary": "The national application service for Finnish programmes.",
+        "url": "https://opintopolku.fi/konfo/en/"
+      }
+    ],
+    "official_source_url": "https://www.studyinfinland.fi/",
+    "visa_portal_url": "https://migri.fi/en/studying-in-finland",
+    "intakes": [
+      {
+        "name": "Autumn intake",
+        "study_start": "August / September",
+        "application_window": "Joint application for English programmes mainly in January",
+        "applies_to": "Bachelor's, Master's",
+        "notes": "The main intake."
+      },
+      {
+        "name": "Spring intake",
+        "study_start": "January",
+        "application_window": "Roughly August-September",
+        "applies_to": "A few programmes (mostly universities of applied sciences)",
+        "notes": "Limited."
+      }
+    ]
+  },
+  {
+    "name": "Malaysia",
+    "slug": "malaysia",
+    "code": "MY",
+    "flag_emoji": "🇲🇾",
+    "display_order": 17,
+    "tagline": "Affordable, English-taught degrees close to home, including branch campuses of UK and Australian universities.",
+    "overview": "Malaysia is one of the most affordable places to earn an English-taught degree, with halal food, a familiar culture and direct flights from Pakistan. Alongside strong public universities, international branch campuses such as Monash, Nottingham and Heriot-Watt award the same degrees as their home campuses.",
+    "education_system": "Bachelor's degrees take 3-4 years, Master's 1-2 years (by coursework, research or mixed mode) and PhDs about 3 years. International students are admitted by public universities, private universities and foreign branch campuses, and every international student's visa goes through Education Malaysia Global Services (EMGS).",
+    "degree_programs": [
+      "Foundation (1 year)",
+      "Bachelor's (3-4 years)",
+      "Master's (coursework / research)",
+      "PhD",
+      "Branch-campus degrees (UK / Australian)"
+    ],
+    "tuition_summary": "About MYR 15,000-50,000 a year (about USD 3,300-11,000)",
+    "tuition_min_usd": 3300,
+    "tuition_max_usd": 11000,
+    "tuition_notes": "Public universities charge international students more than locals but stay affordable; private universities and foreign branch campuses cost more. Research Master's and PhDs at public universities are among the cheapest options. USD figures are approximate.",
+    "living_cost_summary": "About MYR 1,500-2,500 / month (about USD 330-550)",
+    "living_cost_monthly_min_usd": 330,
+    "living_cost_monthly_max_usd": 550,
+    "language_requirements": "Most programmes at private universities and many at public universities are taught in English.",
+    "english_requirements": "Usually IELTS 5.5-6.5 or TOEFL iBT 60-90 depending on the university and level; some accept English-medium degrees.",
+    "part_time_work": "Students may work only during semester breaks or holidays of more than seven days, up to 20 hours a week, in approved sectors and with permission arranged through the university.",
+    "post_study_work": "Malaysia has no general post-study work visa; graduates need a job offer and an employer-sponsored Employment Pass to stay and work.",
+    "visa_summary": "Your university applies to EMGS for a Visa Approval Letter (VAL). You may need a single-entry visa to travel, must complete a medical screening soon after arrival, and then receive your Student Pass endorsement in your passport.",
+    "scholarship_summary": "Funding options include university merit scholarships and fee discounts, plus graduate research assistantships at public research universities.",
+    "scholarship_highlights": [
+      {
+        "name": "Study in Malaysia (EMGS)",
+        "summary": "The official guide to institutions, costs and the student visa.",
+        "url": "https://educationmalaysia.gov.my/"
+      }
+    ],
+    "official_source_url": "https://educationmalaysia.gov.my/",
+    "visa_portal_url": "https://visa.educationmalaysia.gov.my/",
+    "intakes": [
+      {
+        "name": "September / October intake",
+        "study_start": "September / October",
+        "application_window": "Roughly March-July",
+        "applies_to": "Bachelor's, Master's, PhD",
+        "notes": "The main intake at most public universities."
+      },
+      {
+        "name": "February / March intake",
+        "study_start": "February / March",
+        "application_window": "Roughly August-December",
+        "applies_to": "Most programmes",
+        "notes": "Private universities often also admit in July."
+      }
+    ]
   }
 ]

@@ -119,8 +119,8 @@ describe("Module 4: list filters and timeline", () => {
   it("shows Master/PhD scholarships for Master but not for Bachelor (old-app bug)", () => {
     const master = buildScholarshipWhere({ q: "", country: "", degree: "Master", category: "", includeClosed: true });
     const bachelor = buildScholarshipWhere({ q: "", country: "", degree: "Bachelor", category: "", includeClosed: true });
-    expect(master).toEqual({ AND: [{ degree_level: { in: ["Master", "Master/PhD"] } }] });
-    expect(bachelor).toEqual({ AND: [{ degree_level: { in: ["Bachelor"] } }] });
+    expect(master).toEqual({ AND: [{ degree_level: { in: ["Master", "Master/PhD", "Bachelor/Master", "All levels"] } }] });
+    expect(bachelor).toEqual({ AND: [{ degree_level: { in: ["Bachelor", "Bachelor/Master", "All levels"] } }] });
   });
 
   it("works out Upcoming / Open / Closed, counting the closing day as open", () => {

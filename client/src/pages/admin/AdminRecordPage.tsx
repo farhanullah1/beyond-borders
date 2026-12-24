@@ -184,14 +184,14 @@ export function AdminRecordPage({ user }: { user: User }) {
         <div className="flex flex-wrap gap-2">
           {children.map((c) => (
             <Link key={c.key} to={`/admin/content/${c.key}?parent=${item.id}`} className="inline-flex min-h-[40px] items-center rounded-full border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:border-indigo-300">
-              {c.label} →
+              {c.label}
             </Link>
           ))}
         </div>
       )}
 
       {(isNew || item) && (
-        <form onSubmit={save} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 md:p-6" noValidate>
+        <form onSubmit={save} className="space-y-5 rounded-xl border border-slate-200 bg-white p-4 md:p-6" noValidate>
           <div className="grid gap-4 md:grid-cols-2">
             {type.fields.map((f) => (
               <FieldInput
@@ -218,7 +218,7 @@ export function AdminRecordPage({ user }: { user: User }) {
       )}
 
       {!isNew && item && (
-        <section className="rounded-2xl border border-red-200 bg-white p-4 md:p-6">
+        <section className="rounded-xl border border-red-200 bg-white p-4 md:p-6">
           <h2 className="font-semibold text-red-800">Delete this {type.singular.toLowerCase()}</h2>
           <p className="mt-1 text-sm text-slate-600">Removes it from the site straight away. Linked records may be removed too. A full copy is kept in the audit log.</p>
           <button type="button" disabled={busy} onClick={remove} className="mt-3 min-h-[44px] rounded-xl border border-red-300 px-4 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50">

@@ -2160,5 +2160,4061 @@
         ]
       }
     ]
+  },
+  {
+    "country": "United Kingdom",
+    "slug": "united-kingdom",
+    "title": "United Kingdom Application Guide",
+    "summary": "From UCAS or direct Master's applications to the CAS, proof of funds, TB test and Student visa.",
+    "estimated_timeline": "Start 10-12 months before a September start; scholarships close earlier",
+    "official_source_url": "https://study-uk.britishcouncil.org/",
+    "display_order": 6,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "The UK suits students who want a recognised one-year Master's taught in English. Total cost is high, so compare scholarships and the length of the Graduate route before deciding.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study UK (British Council)",
+            "url": "https://study-uk.britishcouncil.org/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "UK universities compare Pakistani degrees using their own country guides; a four-year Bachelor's (16 years of education) is usually needed for a Master's, and some ask for a 2:1 equivalent (often around CGPA 3.0-3.3).",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "Chevening and Commonwealth Scholarships fund full Master's degrees; many universities offer smaller international merit awards. Chevening applications close in early October, a year before you would start.",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Chevening",
+            "url": "https://www.chevening.org/"
+          },
+          {
+            "label": "Commonwealth Scholarships",
+            "url": "https://cscuk.fcdo.gov.uk/"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Get a TB test certificate from an approved clinic before your visa appointment, and keep bank statements that show the full amount for 28 days.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "TB test for UK visa",
+            "url": "https://www.gov.uk/tb-test-visa"
+          },
+          {
+            "label": "HEC Pakistan (degree attestation)",
+            "url": "https://hec.gov.pk/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": null,
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "Undergraduate applications go through UCAS (up to five choices); postgraduate applications are made on each university's own portal.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "UCAS",
+            "url": "https://www.ucas.com/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "UCAS charges a fee per application; many universities charge no fee for Master's applications, but some do (often £50-£100).",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": "UCAS's main undergraduate deadline is in late January; Oxford, Cambridge and medicine close in mid-October. Master's programmes often fill on a rolling basis, so apply early.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "Once you have your CAS, apply for the Student visa with your funds, TB certificate and Immigration Health Surcharge payment.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Student visa (GOV.UK)",
+            "url": "https://www.gov.uk/student-visa"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "Canada",
+    "slug": "canada",
+    "title": "Canada Application Guide",
+    "summary": "Choosing a DLI, getting the provincial attestation letter, proving funds with a GIC and applying for the study permit.",
+    "estimated_timeline": "Start 12 months before a September start",
+    "official_source_url": "https://www.educanada.ca/",
+    "display_order": 7,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "Canada offers strong universities and a clear path to work after study, but study permits are capped. Check whether your programme needs a PAL and leave plenty of time.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "EduCanada",
+            "url": "https://www.educanada.ca/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "Canadian universities usually want 16 years of education for a Master's and assess your grades on their own scale; thesis-based programmes also need a supervisor who agrees to take you.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "For Master's and PhD students, funding usually comes as a research or teaching assistantship from your department; ask supervisors about funding when you contact them.",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "EduCanada scholarships",
+            "url": "https://www.educanada.ca/scholarships-bourses/index.aspx?lang=eng"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "You will need proof of funds (often a GIC), a medical exam and police certificates if requested. Keep 4 months of bank history for any account you use.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "HEC Pakistan (degree attestation)",
+            "url": "https://hec.gov.pk/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": null,
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "Most universities use their own portals; Ontario undergraduate applications go through OUAC.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "OUAC (Ontario)",
+            "url": "https://www.ouac.on.ca/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "Application fees are usually CAD 100-150 per programme.",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": "Graduate deadlines for fall are often December-February, especially for funded places; undergraduate deadlines are usually January-March.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "Apply for the study permit as soon as you have your acceptance letter and PAL. Your temporary resident visa is issued with the permit approval.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study permit (IRCC)",
+            "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "Australia",
+    "slug": "australia",
+    "title": "Australia Application Guide",
+    "summary": "Shortlisting CRICOS courses, getting your CoE and OSHC, and the subclass 500 Student visa with the Genuine Student requirement.",
+    "estimated_timeline": "Start 8-10 months before a February or July start",
+    "official_source_url": "https://www.studyaustralia.gov.au/",
+    "display_order": 8,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "Australia suits students who want strong universities, good part-time work rights and a post-study work visa. Costs are high, so plan tuition and the AUD 29,710 living-cost amount early.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study Australia",
+            "url": "https://www.studyaustralia.gov.au/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "Australian universities usually accept a four-year Pakistani Bachelor's for Master's entry; research degrees also need a supervisor's support and sometimes research experience.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "Research students apply for RTP and university research scholarships, often with the admission application; coursework students usually receive partial merit awards.",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Research Training Program",
+            "url": "https://www.education.gov.au/research-block-grants/research-training-program"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Prepare an English test report, certified academic documents and evidence of funds. Your Genuine Student answers should match your study history.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "HEC Pakistan (degree attestation)",
+            "url": "https://hec.gov.pk/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": null,
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "Each university has its own online application; many also accept applications through authorised education agents, which is optional.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "Many Australian universities waive application fees for international students; some charge around AUD 100-150.",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": "For a February start, apply by roughly October-November; research scholarship rounds often close earlier (August-October).",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "With your CoE and OSHC, lodge the subclass 500 visa in ImmiAccount and complete biometrics and health checks when asked.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Student visa (subclass 500)",
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "Türkiye",
+    "slug": "turkiye",
+    "title": "Türkiye Application Guide",
+    "summary": "Türkiye Scholarships or direct applications, the student visa, and the residence permit after arrival.",
+    "estimated_timeline": "Start by December for Türkiye Scholarships (10 Jan-20 Feb); direct applications February-July",
+    "official_source_url": "https://www.studyinturkiye.gov.tr/",
+    "display_order": 9,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "Türkiye suits students looking for low costs, a familiar culture and a strong scholarship programme. Check whether your programme is taught in English or needs Turkish.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study in Türkiye",
+            "url": "https://www.studyinturkiye.gov.tr/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "Bachelor's places often need YÖS or SAT scores plus your intermediate results; Master's applicants usually need 16 years of education and sometimes ALES/GRE scores.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "Türkiye Scholarships opens every year on 10 January and closes on 20 February. Age limits apply (under 21 for Bachelor's, under 30 for Master's, under 35 for PhD).",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Türkiye Scholarships",
+            "url": "https://www.turkiyeburslari.gov.tr/"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Have your degree and transcripts attested by HEC and MOFA (or apostilled). Many universities also want a passport copy, photo and statement of purpose.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "HEC Pakistan (degree attestation)",
+            "url": "https://hec.gov.pk/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": null,
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "Türkiye Scholarships uses its own online system and places you at a university. Direct applicants use each university's international admissions portal.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Türkiye Scholarships application system",
+            "url": "https://tbbs.turkiyeburslari.gov.tr/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "Türkiye Scholarships is free to apply for; some universities charge a small application fee.",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": "Scholarship interviews usually take place between April and July, with results in summer.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "Apply for the student visa with your acceptance letter, then apply for your residence permit after arrival.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Visa information (MFA)",
+            "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "South Korea",
+    "slug": "south-korea",
+    "title": "South Korea Application Guide",
+    "summary": "GKS or direct admission, contacting labs for graduate study, and the D-2 student visa.",
+    "estimated_timeline": "Start 8-10 months ahead; GKS graduate applications usually open in February",
+    "official_source_url": "https://www.studyinkorea.go.kr/",
+    "display_order": 10,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "South Korea suits students in science, engineering and technology who want funded graduate study and industry links. Check whether your programme is taught in English.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study in Korea",
+            "url": "https://www.studyinkorea.go.kr/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "Graduate admissions usually need 16 years of education and an English test; KAIST, POSTECH and other institutes look closely at research fit.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "GKS graduate applications usually open around February through Korean embassies and universities; university tuition waivers are often decided with admission.",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "GKS (Study in Korea)",
+            "url": "https://www.studyinkorea.go.kr/"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Apostille your degree and transcripts through MOFA Pakistan; Korean universities and the embassy usually require it.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "MOFA Pakistan (apostille)",
+            "url": "https://mofa.gov.pk/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": "For Master's and PhD study, email professors whose labs match your interests before applying; an interested professor greatly improves your chances of funding.",
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "Most universities have their own online application; GKS has its own forms and guidelines.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "Application fees are usually around USD 50-150; KAIST and some others waive them in certain rounds.",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": null,
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "Apply for the D-2 visa with your admission letter, financial proof and apostilled documents.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Korea Visa Portal",
+            "url": "https://www.visa.go.kr/"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "Japan",
+    "slug": "japan",
+    "title": "Japan Application Guide",
+    "summary": "MEXT or direct admission, finding a supervisor, the Certificate of Eligibility and the student visa.",
+    "estimated_timeline": "Start 10-12 months ahead; MEXT embassy applications usually open around April",
+    "official_source_url": "https://www.studyinjapan.go.jp/en/",
+    "display_order": 11,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "Japan suits students who want strong research labs, a very safe environment and the MEXT scholarship. Check whether your programme is taught in English or Japanese.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study in Japan",
+            "url": "https://www.studyinjapan.go.jp/en/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "Graduate programmes usually require 16 years of education; many ask you to find a supervisor first, and research students may take an entrance exam later.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "MEXT embassy-recommended applications in Pakistan usually open around April for study starting the following year; university-recommended MEXT places are decided by the universities.",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "MEXT scholarships",
+            "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-scholarships.html"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Prepare attested transcripts, a research plan for graduate study and recommendation letters. MEXT has its own forms.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Embassy of Japan in Pakistan",
+            "url": "https://www.pk.emb-japan.go.jp/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": "For graduate study, email a professor with a short research plan and ask whether they accept international students; a letter of acceptance is often needed.",
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "Each university has its own application system; English programmes often have separate portals.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "Application and exam fees at national universities are around JPY 30,000; some English programmes waive them.",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": null,
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "Your university applies for the CoE; you then apply for the visa at the embassy with the CoE.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Immigration Services Agency",
+            "url": "https://www.isa.go.jp/en/"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "France",
+    "slug": "france",
+    "title": "France Application Guide",
+    "summary": "Campus France's Études en France process, choosing between universities and grandes écoles, and the VLS-TS visa.",
+    "estimated_timeline": "Start 9-12 months before a September start; Eiffel nominations close in early January",
+    "official_source_url": "https://www.campusfrance.org/en",
+    "display_order": 12,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "France suits students who want low public tuition or top grande école programmes. Check whether your programme is taught in English or French.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Campus France",
+            "url": "https://www.campusfrance.org/en"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "French universities check that your previous degree fits the programme; grandes écoles often add interviews, tests or portfolio reviews.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "Eiffel scholarships are requested by the French institution, so ask your programme about its internal deadline (usually November-December).",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Eiffel Excellence Scholarship",
+            "url": "https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Prepare attested transcripts, a CV and statement of purpose in English or French, and your English or French test.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "HEC Pakistan (degree attestation)",
+            "url": "https://hec.gov.pk/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": null,
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "For most programmes you apply through Campus France's Études en France platform; some schools use their own portals in addition.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Études en France",
+            "url": "https://pastel.diplomatie.gouv.fr/etudesenfrance/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "Campus France charges a processing fee for the Études en France procedure; some schools charge their own application fee.",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": "Études en France deadlines for September are usually between December and February.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "After acceptance, apply for the VLS-TS student visa on France-Visas and validate it online after you arrive.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "France-Visas",
+            "url": "https://france-visas.gouv.fr/en/"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "Netherlands",
+    "slug": "netherlands",
+    "title": "Netherlands Application Guide",
+    "summary": "Studielink applications, the IND residence permit arranged by your university, and the money you transfer in advance.",
+    "estimated_timeline": "Start 9-12 months ahead; many non-EU deadlines are 1 February-1 May",
+    "official_source_url": "https://www.studyinnl.org/",
+    "display_order": 13,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "The Netherlands suits students who want English-taught, practical programmes and a simple permit process. Budget for tuition and the living-cost transfer.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study in NL",
+            "url": "https://www.studyinnl.org/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "Universities assess Pakistani degrees themselves; for some Master's you may first need a pre-Master's if your Bachelor's doesn't fully match.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "Apply for the Holland Scholarship and university excellence scholarships at the same time as your admission; deadlines are often 1 February.",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Holland Scholarship",
+            "url": "https://www.studyinnl.org/finances/holland-scholarship"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Prepare transcripts, a CV, a motivation letter and your English test; some programmes also want a writing sample.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "HEC Pakistan (degree attestation)",
+            "url": "https://hec.gov.pk/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": null,
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "Register in Studielink first, then complete the university's own application portal.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Studielink",
+            "url": "https://www.studielink.nl/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "Some universities charge an application fee of about EUR 50-100 for non-EU applicants.",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": "Non-EU deadlines are often 1 February to 1 April for September; numerus fixus Bachelor's close on 15 January.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "Your university applies for the MVV and residence permit once you have transferred the required amounts.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "IND: study",
+            "url": "https://ind.nl/en/study"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "Sweden",
+    "slug": "sweden",
+    "title": "Sweden Application Guide",
+    "summary": "One national application on University Admissions, the SI scholarship, and the student residence permit.",
+    "estimated_timeline": "Apply by mid-January for an August start; SI scholarship applications follow in February",
+    "official_source_url": "https://studyinsweden.se/",
+    "display_order": 14,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "Sweden suits students who want English-taught Master's programmes, open teaching and full work rights. Fees are high unless you win a scholarship.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study in Sweden",
+            "url": "https://studyinsweden.se/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "Master's programmes need a Bachelor's degree equivalent to a Swedish one (180 credits) and English 6; check specific course requirements carefully.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "SISGP requires you to apply to Master's programmes on University Admissions by mid-January, then apply for the scholarship in February. Work and leadership experience is required.",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "SI Scholarships for Global Professionals",
+            "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Upload transcripts, degree certificate and a passport copy to University Admissions; Pakistani applicants send documents electronically, and some programmes ask for a CV or letter of intent.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "University Admissions document guide",
+            "url": "https://www.universityadmissions.se/en/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": null,
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "All Bachelor's and Master's applications go through University Admissions in Sweden; you can rank up to four Master's programmes.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "University Admissions in Sweden",
+            "url": "https://www.universityadmissions.se/en/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "The application fee is SEK 900 per application round, paid on University Admissions.",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": "The first-round deadline is in mid-January (documents by early February), with results in early April.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "After paying your first instalment, apply for the residence permit online and book the embassy visit.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Migrationsverket: higher education",
+            "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "Ireland",
+    "slug": "ireland",
+    "title": "Ireland Application Guide",
+    "summary": "Direct university applications, fee deposits, the D study visa and Stamp 2 registration.",
+    "estimated_timeline": "Start 9-12 months before a September start; the government scholarship closes in spring",
+    "official_source_url": "https://www.educationinireland.com/",
+    "display_order": 15,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "Ireland suits students who want one-year, English-taught Master's degrees and up to 2 years of post-study work in an EU tech hub.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Education in Ireland",
+            "url": "https://www.educationinireland.com/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "Irish universities usually ask for a second-class honours (2.1) equivalent for Master's entry, often around 60-65% or CGPA 3.0.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "Apply for the Government of Ireland International Education Scholarship and university merit scholarships early in the year.",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "GOI-IES",
+            "url": "https://hea.ie/policy/internationalisation/goi-ies/"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Prepare transcripts, degree certificate, CV, statement of purpose, references and your English test.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "HEC Pakistan (degree attestation)",
+            "url": "https://hec.gov.pk/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": null,
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "Apply on each university's own postgraduate portal; some use the Postgraduate Applications Centre (PAC).",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Postgraduate Applications Centre",
+            "url": "https://www.pac.ie/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "Application fees are usually EUR 35-75 per programme.",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": "Many Master's programmes accept applications until they are full; aim to apply by March for September.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "Pay your fee deposit, then apply for the D study visa through AVATS with your funds and insurance.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Irish Immigration Service",
+            "url": "https://www.irishimmigration.ie/"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "Finland",
+    "slug": "finland",
+    "title": "Finland Application Guide",
+    "summary": "The national joint application, tuition scholarships and the Migri residence permit.",
+    "estimated_timeline": "Apply in the January joint application for an August start",
+    "official_source_url": "https://www.studyinfinland.fi/",
+    "display_order": 16,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "Finland suits students who want high-quality, English-taught programmes with good chances of a tuition scholarship and 2 years to find work after graduating.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study in Finland",
+            "url": "https://www.studyinfinland.fi/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "Master's programmes need a relevant Bachelor's degree; universities of applied sciences usually also ask for work experience for Master's entry.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "Tuition scholarships are usually applied for in the same application as admission, so tick the scholarship option when you apply.",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study in Finland scholarships",
+            "url": "https://www.studyinfinland.fi/scholarships"
+          }
+        ],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Upload transcripts, degree certificate, English test and any programme-specific documents such as a motivation letter.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "HEC Pakistan (degree attestation)",
+            "url": "https://hec.gov.pk/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": null,
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "Apply through Studyinfo in the joint application; a few programmes use their own systems.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Studyinfo",
+            "url": "https://opintopolku.fi/konfo/en/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "From recent rounds, many Finnish universities charge non-EU applicants an application fee (around EUR 100).",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": "The main joint application for English-taught programmes runs for about two weeks in January.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "After accepting your place and paying or securing your fee, apply for the residence permit in Enter Finland.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Migri: studying in Finland",
+            "url": "https://migri.fi/en/studying-in-finland"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "country": "Malaysia",
+    "slug": "malaysia",
+    "title": "Malaysia Application Guide",
+    "summary": "Choosing between public universities and branch campuses, the EMGS visa process and arrival steps.",
+    "estimated_timeline": "Start 6-8 months before a September or February start",
+    "official_source_url": "https://educationmalaysia.gov.my/",
+    "display_order": 17,
+    "steps": [
+      {
+        "step_number": 1,
+        "title": "Choose a country",
+        "summary": "Decide where to study by comparing cost, language, work rights, funding and intakes. Your budget, subject and English level decide which countries are realistic.",
+        "details": "Malaysia suits students who want an affordable English-taught degree close to home, including UK or Australian degrees at branch campuses.",
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "Study in Malaysia",
+            "url": "https://educationmalaysia.gov.my/"
+          }
+        ],
+        "linked_path": "/countries",
+        "linked_label": "Compare countries",
+        "documents": []
+      },
+      {
+        "step_number": 2,
+        "title": "Select a university",
+        "summary": "Build a shortlist of 5-8 universities that mix ambitious, realistic and safer options. Look at programme fit, language, location and cost, not just rankings.",
+        "details": null,
+        "estimated_time": "2-3 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/universities",
+        "linked_label": "Browse universities",
+        "documents": []
+      },
+      {
+        "step_number": 3,
+        "title": "Select a degree program",
+        "summary": "Choose a specific programme, not just a university. Check its duration, language of instruction, curriculum and whether it is coursework-based or research-based.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Ask the AI Advisor about programmes",
+        "documents": []
+      },
+      {
+        "step_number": 4,
+        "title": "Review admission requirements",
+        "summary": "Read the official admission page of each programme: minimum CGPA, required subjects, English score, entrance tests and deadlines. Note anything specific to applicants with Pakistani degrees.",
+        "details": "Public universities usually need 16 years of education and a minimum CGPA for Master's entry; research degrees also need a supervisor's agreement.",
+        "estimated_time": "About 1 week",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Check my eligibility with the AI Advisor",
+        "documents": []
+      },
+      {
+        "step_number": 5,
+        "title": "Check available scholarships",
+        "summary": "Look for scholarships and fee waivers early, because their deadlines often fall before the admission deadline. Read the eligibility rules carefully and use only official application pages.",
+        "details": "Ask universities about merit scholarships and graduate research assistantships; many are decided at admission.",
+        "estimated_time": "2-4 weeks (deadlines are often earlier than admission)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/scholarships",
+        "linked_label": "Find scholarships",
+        "documents": [
+          {
+            "name": "Scholarship application documents",
+            "description": "Usually the same as your admission documents plus a study plan or extra reference letters. Check each call.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 6,
+        "title": "Prepare required documents",
+        "summary": "Collect and prepare the core documents once, then reuse them across applications. Start tests and attestations early because they can take weeks. Never exaggerate or invent achievements.",
+        "details": "Prepare attested transcripts, passport scans, photos and your English test. EMGS checks the passport pages carefully.",
+        "estimated_time": "4-8 weeks (tests and attestations take longest)",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "HEC Pakistan (degree attestation)",
+            "url": "https://hec.gov.pk/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Passport",
+            "description": "Check the minimum validity the country and university require.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Academic transcripts",
+            "description": "Official transcripts for every degree you hold.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Degree certificate or provisional certificate",
+            "description": "Provisional certificates are often accepted at application stage.",
+            "is_mandatory": true
+          },
+          {
+            "name": "CV / resume",
+            "description": "Concise and accurate; match it to the dates on your transcripts.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Statement of purpose / motivation letter",
+            "description": "Written by you, specific to each programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Letters of recommendation (2-3)",
+            "description": "From professors or supervisors who know your work. Ask at least a month ahead.",
+            "is_mandatory": true
+          },
+          {
+            "name": "English proficiency certificate",
+            "description": "IELTS, TOEFL or an accepted equivalent.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport-size photographs",
+            "description": "Follow the size rules of each portal.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Degree attestation (HEC / MOFA)",
+            "description": "Required for some countries, embassies or scholarships. Check before paying.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 7,
+        "title": "Contact professors if necessary",
+        "summary": "For PhD and research-based Master's programmes, a short, honest email to a suitable professor can help. Read their recent papers first and send each email only after you have reviewed it yourself.",
+        "details": null,
+        "estimated_time": "2-4 weeks",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": "/professors",
+        "linked_label": "Find professors and draft an email",
+        "documents": [
+          {
+            "name": "Short introduction email with CV attached",
+            "description": "Mention specific papers and your relevant background. Never claim experience you do not have.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 8,
+        "title": "Create an account on the official university portal",
+        "summary": "Register on the university's own application portal (or the official national portal it uses). Use an email address you check often and write your name exactly as in your passport.",
+        "details": "Apply on each university's own portal; once you accept your offer, the university starts your EMGS visa application.",
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "EMGS",
+            "url": "https://visa.educationmalaysia.gov.my/"
+          }
+        ],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Personal email address",
+            "description": "Use one you will keep for years; admission decisions arrive here.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Passport details",
+            "description": "Name spelling must match your passport exactly.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 9,
+        "title": "Complete the application form",
+        "summary": "Fill in the form carefully and save drafts as you go. Tailor your statement of purpose to the programme and keep your answers consistent with your CV and transcripts.",
+        "details": null,
+        "estimated_time": "1-2 weeks",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/ai-assistant",
+        "linked_label": "Get writing guidance from the AI Advisor",
+        "documents": [
+          {
+            "name": "Final statement of purpose / motivation letter",
+            "description": "Proofread and specific to this programme.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Final CV",
+            "description": "Same dates and details as your transcripts.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 10,
+        "title": "Upload required documents",
+        "summary": "Upload clear PDF scans in the formats the portal asks for. Check file sizes, file names and whether certified or translated copies are required.",
+        "details": null,
+        "estimated_time": "2-3 days",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Scanned documents in the required format",
+            "description": "Clear, complete, readable PDFs; check size limits.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Certified translations",
+            "description": "Needed when documents are not in the language the university accepts.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 11,
+        "title": "Pay the application fee, if applicable",
+        "summary": "Some universities or application services charge a fee. Pay only through the official portal, never through links sent by agents or on social media, and keep the receipt.",
+        "details": "Application fees are usually small (around MYR 100-300); EMGS charges its own processing and medical fees.",
+        "estimated_time": "1 day",
+        "is_optional": true,
+        "official_links": [],
+        "linked_path": null,
+        "linked_label": null,
+        "documents": [
+          {
+            "name": "Payment receipt",
+            "description": "Keep a copy with your application ID.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 12,
+        "title": "Submit the application",
+        "summary": "Review every section, then submit before the deadline, ideally days early. Save the confirmation email and application ID, and add the application to your tracker.",
+        "details": null,
+        "estimated_time": "1 day",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Add to Application Tracker",
+        "documents": [
+          {
+            "name": "Submission confirmation / application ID",
+            "description": "Keep a screenshot and the confirmation email.",
+            "is_mandatory": true
+          }
+        ]
+      },
+      {
+        "step_number": 13,
+        "title": "Track the admission decision",
+        "summary": "Check your email and the portal regularly, including spam folders. Respond quickly to requests for extra documents or interviews. A decision is never guaranteed.",
+        "details": null,
+        "estimated_time": "4-16 weeks (varies widely)",
+        "is_optional": false,
+        "official_links": [],
+        "linked_path": "/tracker",
+        "linked_label": "Update my application status",
+        "documents": [
+          {
+            "name": "Admission / offer letter (when received)",
+            "description": "Needed for the visa step.",
+            "is_mandatory": false
+          },
+          {
+            "name": "Scholarship decision letter (if applicable)",
+            "description": "Keep it with your visa documents.",
+            "is_mandatory": false
+          }
+        ]
+      },
+      {
+        "step_number": 14,
+        "title": "Follow visa and pre-departure procedures",
+        "summary": "After you accept an offer, prepare your visa: proof of funds, health insurance, accommodation and travel. Rules and processing times change, so use the official embassy pages.",
+        "details": "Your university handles the EMGS application; travel with your Visa Approval Letter and complete the medical screening after arrival.",
+        "estimated_time": "6-12 weeks",
+        "is_optional": false,
+        "official_links": [
+          {
+            "label": "EMGS visa portal",
+            "url": "https://visa.educationmalaysia.gov.my/"
+          }
+        ],
+        "linked_path": "/visa",
+        "linked_label": "Open the Visa & Pre-Departure Guide",
+        "documents": [
+          {
+            "name": "Admission letter",
+            "description": "Original or digital copy as the embassy requires.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Proof of funds",
+            "description": "Format depends on the country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Health insurance",
+            "description": "Requirements differ by country.",
+            "is_mandatory": true
+          },
+          {
+            "name": "Visa application form and photographs",
+            "description": "Use the official embassy or visa-centre form.",
+            "is_mandatory": true
+          }
+        ]
+      }
+    ]
   }
 ]

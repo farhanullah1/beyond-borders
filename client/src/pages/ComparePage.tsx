@@ -5,8 +5,9 @@ import { api, type Country } from "../api/client";
 import { Icon } from "../components/ui/Icon";
 import { CardSkeleton } from "../components/ui/Motion";
 
-const COLORS = ["from-indigo-500 to-violet-500", "from-fuchsia-500 to-pink-500", "from-emerald-500 to-teal-500"];
-const DOT = ["bg-indigo-500", "bg-fuchsia-500", "bg-emerald-500"];
+// One colour per country being compared: airmail blue, scholarship gold, verified green.
+const COLORS = ["bg-indigo-600", "bg-gold-500", "bg-emerald-600"];
+const DOT = ["bg-indigo-600", "bg-gold-500", "bg-emerald-600"];
 
 // The rate changes daily, so the student sets it; we only remember it on this device.
 function initialRate() {
@@ -84,7 +85,7 @@ export function ComparePage() {
 
       {picked.length < 2 ? (
         <div className="bb-card flex flex-col items-center p-10 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-white shadow-lg">
+          <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg">
             <Icon name="scale" className="h-6 w-6" />
           </span>
           <p className="mt-3 font-semibold text-slate-900">Choose at least two countries above</p>
@@ -115,8 +116,8 @@ export function ComparePage() {
                       </p>
                     </div>
                     <div className="flex h-5 w-full overflow-hidden rounded-full bg-slate-100">
-                      <motion.div className={`h-full bg-gradient-to-r ${COLORS[i]}`} initial={{ width: 0 }} animate={{ width: `${(y.tuition / maxTotal) * 100}%` }} transition={{ duration: 1, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }} />
-                      <motion.div className={`h-full bg-gradient-to-r ${COLORS[i]} opacity-40`} initial={{ width: 0 }} animate={{ width: `${(y.living / maxTotal) * 100}%` }} transition={{ duration: 1, delay: 0.2 + i * 0.15, ease: [0.22, 1, 0.36, 1] }} />
+                      <motion.div className={`h-full ${COLORS[i]}`} initial={{ width: 0 }} animate={{ width: `${(y.tuition / maxTotal) * 100}%` }} transition={{ duration: 1, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }} />
+                      <motion.div className={`h-full ${COLORS[i]} opacity-40`} initial={{ width: 0 }} animate={{ width: `${(y.living / maxTotal) * 100}%` }} transition={{ duration: 1, delay: 0.2 + i * 0.15, ease: [0.22, 1, 0.36, 1] }} />
                     </div>
                     <p className="mt-1.5 text-xs text-slate-500">Tuition {fmtUsd(y.tuition)} · Living {fmtUsd(y.living)}</p>
                   </div>
@@ -133,7 +134,7 @@ export function ComparePage() {
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200">
-                  <th className="p-4 text-xs font-semibold uppercase tracking-wide text-slate-500">&nbsp;</th>
+                  <th className="p-4 text-xs font-semibold text-slate-500">&nbsp;</th>
                   {picked.map((c, i) => (
                     <th key={c.id} className="p-4">
                       <span className="flex items-center gap-2 font-bold text-slate-900"><span className={`h-2.5 w-2.5 rounded-full ${DOT[i]}`} />{c.flag_emoji} {c.name}</span>
@@ -151,7 +152,7 @@ export function ComparePage() {
                   ["Visa", (c: Country) => c.visa_summary],
                 ].map(([label, get]) => (
                   <tr key={label as string} className="align-top">
-                    <th className="w-36 p-4 text-xs font-semibold uppercase tracking-wide text-slate-500">{label as string}</th>
+                    <th className="w-36 p-4 text-xs font-semibold text-slate-500">{label as string}</th>
                     {picked.map((c) => (
                       <td key={c.id} className="p-4 text-slate-700">{(get as (c: Country) => string | null)(c) ?? "—"}</td>
                     ))}
@@ -161,7 +162,7 @@ export function ComparePage() {
                   <th className="p-4" />
                   {picked.map((c) => (
                     <td key={c.id} className="p-4">
-                      <Link to={`/countries/${c.slug}`} className="text-sm font-semibold text-indigo-700">Full guide →</Link>
+                      <Link to={`/countries/${c.slug}`} className="text-sm font-semibold text-indigo-700">Full guide</Link>
                     </td>
                   ))}
                 </tr>

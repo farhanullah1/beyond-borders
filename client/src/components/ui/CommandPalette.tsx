@@ -85,7 +85,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-[80] flex items-start justify-center px-4 pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <button type="button" aria-label="Close search" className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onClick={onClose} />
+          <button type="button" aria-label="Close search" className="absolute inset-0 bg-slate-900/50" onClick={onClose} />
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -94,7 +94,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 32 }}
-            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            className="relative w-full max-w-xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl"
           >
             <div className="flex items-center gap-3 border-b border-slate-100 px-4">
               <Icon name="search" className="h-5 w-5 text-slate-400" />
@@ -139,7 +139,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                       <span className="block truncate text-sm font-semibold text-slate-900">{r.label}</span>
                       <span className="block truncate text-xs text-slate-500">{r.hint}</span>
                     </span>
-                    <span className="hidden text-[11px] font-medium uppercase tracking-wide text-slate-400 sm:block">{r.group}</span>
+                    <span className="hidden text-[11px] font-medium text-slate-400 sm:block">{r.group}</span>
                   </button>
                 </li>
               ))}
