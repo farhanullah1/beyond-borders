@@ -135,7 +135,7 @@ export function RegisterPage({ onAuth }: RegisterPageProps) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-base transition disabled:opacity-50"
+          className="w-full min-h-[52px] px-4 py-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-base transition disabled:opacity-50"
         >
           {loading ? "Creating your account…" : "Create account"}
         </button>

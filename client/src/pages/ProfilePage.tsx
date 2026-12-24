@@ -217,7 +217,7 @@ function ProfileSection({ onCompletion }: { onCompletion: (p: number, celebrateN
           <p className="text-sm text-slate-500">Used for scholarship matches and suggestions. Only you can see it.</p>
         </div>
         {!editing && (
-          <button type="button" onClick={() => setEditing(true)} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 text-sm font-semibold text-white">
+          <button type="button" onClick={() => setEditing(true)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-600 hover:bg-indigo-700 px-4 text-sm font-semibold text-white">
             View / Edit Profile
           </button>
         )}
@@ -286,7 +286,7 @@ function ProfileSection({ onCompletion }: { onCompletion: (p: number, celebrateN
             )}
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="submit" disabled={saving} className="min-h-[48px] rounded-xl bg-indigo-600 hover:bg-indigo-700 px-8 text-base font-semibold text-white disabled:opacity-60">
+            <button type="submit" disabled={saving} className="min-h-[48px] rounded-full bg-indigo-600 hover:bg-indigo-700 px-8 text-base font-semibold text-white disabled:opacity-60">
               {saving ? "Saving…" : "Save profile"}
             </button>
             <button type="button" onClick={() => setEditing(false)} className="min-h-[48px] rounded-xl border border-slate-300 px-6 text-base font-semibold text-slate-700">

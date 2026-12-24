@@ -161,7 +161,7 @@ export function TrackerPage() {
           type="button"
           onClick={() => setEditing("new")}
           disabled={!options}
-          className="min-h-[48px] rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="min-h-[48px] rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
         >
           + Add application
         </button>
@@ -193,7 +193,7 @@ export function TrackerPage() {
         <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
           <p className="font-semibold text-slate-800">No applications yet.</p>
           <p className="mt-1 text-sm text-slate-500">Add the universities you're applying to and we'll keep track of deadlines and documents.</p>
-          <button type="button" onClick={() => setEditing("new")} className="mt-4 min-h-[48px] rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white">
+          <button type="button" onClick={() => setEditing("new")} className="mt-4 min-h-[48px] rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white">
             Add your first application
           </button>
         </div>

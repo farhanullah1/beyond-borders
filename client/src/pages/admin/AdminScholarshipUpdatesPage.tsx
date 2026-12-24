@@ -106,7 +106,7 @@ export function AdminScholarshipUpdatesPage({ user }: { user: User }) {
           type="button"
           onClick={checkNow}
           disabled={!ready || starting || data?.running}
-          className="min-h-[44px] rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+          className="min-h-[44px] rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
         >
           {data?.running ? "Checking…" : "Check now"}
         </button>
@@ -238,7 +238,7 @@ export function AdminScholarshipUpdatesPage({ user }: { user: User }) {
               />
             </label>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button type="button" onClick={save} disabled={!changed || saving} className="min-h-[44px] rounded-xl bg-ink-900 px-5 text-sm font-semibold text-white disabled:opacity-40 dark:bg-avion-600">
+              <button type="button" onClick={save} disabled={!changed || saving} className="min-h-[44px] rounded-full bg-ink-900 px-5 text-sm font-semibold text-white disabled:opacity-40 dark:bg-avion-600">
                 {saving ? "Saving…" : "Save settings"}
               </button>
               {saved && <p className="text-sm text-emerald-700" role="status">{saved}</p>}

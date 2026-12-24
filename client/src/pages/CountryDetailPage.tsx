@@ -2,13 +2,14 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, type Country } from "../api/client";
 import { Icon } from "../components/ui/Icon";
-import { ORIGIN, airportFor } from "../lib/travel";
+import { CountryShape } from "../components/CountryShape";
+import { toneFor } from "../lib/countryMeta";
 import { VerificationBadge } from "../components/VerificationBadge";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-6">
-      <h2 className="text-lg font-bold text-slate-900">{title}</h2>
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 md:p-6">
+      <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
       <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700">{children}</div>
     </section>
   );
@@ -86,42 +87,24 @@ export function CountryDetailPage() {
   }
 
   const c = country;
-  const air = airportFor(c.code, c.name);
+  const tone = toneFor(c.code);
   return (
     <article className="space-y-5">
       {back}
 
-      <header className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_40px_-28px_rgba(15,39,66,0.55)]">
-        <div
-          className="relative overflow-hidden px-5 pb-7 pt-5 md:px-8 md:pb-9 md:pt-6"
-          style={{ background: `linear-gradient(120deg, ${air.accent} 0%, color-mix(in srgb, ${air.accent} 62%, #0F2742) 100%)`, color: air.ink }}
-        >
-          <div className="flex items-center justify-between text-xs font-medium opacity-80">
-            <span>Boarding pass</span>
-            <span>Beyond Borders</span>
+      <header className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div className="relative overflow-hidden px-5 pb-8 pt-7 md:px-9 md:pb-10 md:pt-9" style={{ background: `color-mix(in srgb, ${tone} 10%, transparent)` }}>
+          <CountryShape
+            code={c.code}
+            color={tone}
+            className="pointer-events-none absolute -right-10 top-4 h-44 w-44 opacity-25 md:right-8 md:top-1/2 md:h-56 md:w-56 md:-translate-y-1/2 md:opacity-80"
+          />
+          <div className="relative max-w-[36rem]">
+            <span className="text-4xl leading-none" aria-hidden="true">{c.flag_emoji}</span>
+            <h1 className="mt-3 text-[2.6rem] font-semibold leading-[1.02] text-slate-900 md:text-[3.6rem]">{c.name}</h1>
+            {c.tagline && <p className="mt-3 text-[16px] leading-relaxed text-slate-700 md:text-lg">{c.tagline}</p>}
           </div>
-          <div className="mt-4 flex items-center gap-3 sm:gap-5" aria-label={`From ${ORIGIN.city} to ${air.city}`}>
-            <span>
-              <span className="font-display block text-[2.4rem] font-extrabold leading-none sm:text-5xl">{ORIGIN.code}</span>
-              <span className="block text-xs opacity-80">{ORIGIN.city}</span>
-            </span>
-            <span className="flex flex-1 items-center gap-2 opacity-80" aria-hidden="true">
-              <span className="h-0 flex-1 border-t-2 border-dotted border-current" />
-              <Icon name="plane" className="h-6 w-6" />
-              <span className="h-0 flex-1 border-t-2 border-dotted border-current" />
-            </span>
-            <span className="text-right">
-              <span className="font-display block text-[2.4rem] font-extrabold leading-none sm:text-5xl">{air.code}</span>
-              <span className="block text-xs opacity-80">{air.city}</span>
-            </span>
-          </div>
-          <h1 className="mt-6 text-[2rem] font-extrabold leading-tight md:text-[2.9rem]">
-            <span className="mr-2" aria-hidden="true">{c.flag_emoji}</span>
-            {c.name}
-          </h1>
-          {c.tagline && <p className="mt-2 max-w-3xl text-[15px] opacity-90 md:text-lg">{c.tagline}</p>}
         </div>
-        <div className="bb-ticket-cut" aria-hidden="true" />
         <div className="p-5 md:p-8">
         <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
@@ -140,19 +123,19 @@ export function CountryDetailPage() {
 
         <Link
           to={`/universities?country=${encodeURIComponent(c.name)}`}
-          className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-ink-900 px-6 text-sm font-semibold text-white hover:bg-avion-700 dark:bg-avion-600 sm:w-auto"
+          className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-ink-900 px-6 text-sm font-semibold text-white hover:bg-avion-700 dark:bg-avion-600 sm:w-auto"
         >
           See {c.universities_count} {c.universities_count === 1 ? "university" : "universities"} in {c.name}
         </Link>
         <Link
           to={`/guides/${c.slug}`}
-          className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-slate-300 px-6 text-sm font-semibold text-slate-800 hover:border-indigo-400 sm:ml-3 sm:w-auto"
+          className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-slate-300 px-6 text-sm font-semibold text-slate-800 hover:border-indigo-400 sm:ml-3 sm:w-auto"
         >
           Step-by-step guide for {c.name}
         </Link>
         <Link
           to={`/visa/${c.code.toLowerCase()}`}
-          className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-slate-300 px-6 text-sm font-semibold text-slate-800 hover:border-indigo-400 sm:ml-3 sm:w-auto"
+          className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-slate-300 px-6 text-sm font-semibold text-slate-800 hover:border-indigo-400 sm:ml-3 sm:w-auto"
         >
           Visa guide
         </Link>

@@ -113,7 +113,7 @@ export function ScholarshipDetailPage({ user }: { user: User | null }) {
             href={s.official_application_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700"
           >
             Official scholarship page ↗
           </a>

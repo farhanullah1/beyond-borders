@@ -99,7 +99,7 @@ function RecordList({ user, typeKey }: { user: User; typeKey: string }) {
       role={user.role}
       title={type?.label ?? "Content"}
       subtitle={type?.description}
-      actions={type && <Link to={newLink} className="inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700">+ Add {type.singular.toLowerCase()}</Link>}
+      actions={type && <Link to={newLink} className="inline-flex min-h-[44px] items-center rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700">+ Add {type.singular.toLowerCase()}</Link>}
     >
       <Link to="/admin/content" className="text-sm font-medium text-indigo-700">← All content</Link>
       {error && <ErrorBox message={error} />}

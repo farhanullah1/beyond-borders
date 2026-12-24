@@ -51,14 +51,13 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
     [matches]
   );
 
-  // Where the student is on the way abroad: profile, shortlist, apply, visa, fly.
+  // Where the student is on the way abroad: profile, shortlist, apply, visa, depart.
   const stage = completionPercent < 100 ? 0 : !apps || apps.metrics.total === 0 ? 1 : apps.metrics.accepted > 0 ? 3 : 2;
-  const stampDate = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 
   const stats: { label: string; value: number; icon: IconName; to: string }[] = [
     { label: "Applications", value: apps?.metrics.total ?? 0, icon: "list", to: "/tracker" },
     { label: "Submitted", value: apps?.metrics.submitted ?? 0, icon: "check", to: "/tracker" },
-    { label: "Saved funding", value: saved?.length ?? 0, icon: "wallet", to: "/scholarships" },
+    { label: "Saved scholarships", value: saved?.length ?? 0, icon: "wallet", to: "/scholarships" },
     { label: "Due in 14 days", value: deadlines.filter((d) => d.days <= 14).length, icon: "clock", to: "/tracker" },
   ];
 
@@ -66,37 +65,36 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
     <Stagger className="space-y-6">
       {/* Hero: only the dashboard label, no greeting or email (feedback spec). */}
       <StaggerItem>
-        <section className="overflow-hidden rounded-2xl border border-slate-200 shadow-[0_18px_40px_-28px_rgba(15,39,66,0.6)]">
-          <div className="flex items-center justify-between gap-4 bg-ink-900 px-5 py-3.5 text-white dark:bg-[#0d1f36] md:px-7">
-            <div className="flex items-center gap-3">
-              <Emblem />
-              <div>
-                <p className="text-[11px] text-white/55">Beyond Borders</p>
-                <h1 className="text-xl font-bold leading-tight md:text-2xl">Student dashboard</h1>
-              </div>
-            </div>
-            <Link to="/explore" className="hidden items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-sm text-white/85 hover:bg-white/10 sm:inline-flex">
-              <Icon name="compass" className="h-4 w-4" /> Explore destinations
-            </Link>
+        <section className="flex flex-wrap items-end justify-between gap-4 pt-2">
+          <div>
+            <h1 className="text-[2.4rem] font-semibold leading-[1.05] text-slate-900 md:text-[3rem]">Student dashboard</h1>
+            <p className="mt-2 text-[16px] text-slate-600">Your plan, your deadlines and the scholarships that fit you.</p>
           </div>
-          <div className="bb-visa-page px-4 pb-6 pt-7 md:px-8">
-            <div className="grid grid-cols-2 place-items-center gap-x-4 gap-y-7 sm:grid-cols-4">
-              {stats.map((s, i) => (
-                <Link
-                  key={s.label}
-                  to={s.to}
-                  className={`bb-ink ${STAMP_STYLE[i].shape} ${STAMP_STYLE[i].color}`}
-                  style={{ transform: `rotate(${STAMP_STYLE[i].rotate}deg)` }}
-                >
-                  <span className="text-[11px] font-semibold leading-tight">{s.label}</span>
-                  <span className="font-display text-[2.1rem] font-extrabold leading-none tabular-nums">
-                    <CountUp to={s.value} />
-                  </span>
-                  <span className="text-[10px] font-medium opacity-80">{stampDate}</span>
-                </Link>
-              ))}
-            </div>
-            <JourneyRoute stage={stage} />
+          <Link to="/explore" className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-avion-400">
+            <Icon name="compass" className="h-4 w-4 text-avion-600" /> Explore destinations
+          </Link>
+        </section>
+      </StaggerItem>
+
+      <StaggerItem>
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 md:p-7" aria-labelledby="h-plan">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="h-plan" className="text-xl font-semibold text-slate-900">Your plan</h2>
+            <p className="text-sm text-slate-500">Step {stage + 1} of {STEPS.length}: {STEPS[stage].label}</p>
+          </div>
+          <PlanSteps stage={stage} />
+          <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5 md:grid-cols-4">
+            {stats.map((s, i) => (
+              <Link key={s.label} to={s.to} className="group rounded-xl p-3 transition-colors hover:bg-slate-50">
+                <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${STAT_TONES[i]}`}>
+                  <Icon name={s.icon} className="h-[18px] w-[18px]" />
+                </span>
+                <span className="mt-3 block font-display text-[2.2rem] font-semibold leading-none tabular-nums text-slate-900">
+                  <CountUp to={s.value} />
+                </span>
+                <span className="mt-1 block text-sm text-slate-600">{s.label}</span>
+              </Link>
+            ))}
           </div>
         </section>
       </StaggerItem>
@@ -104,13 +102,13 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
       {/* Profile completion: hidden once complete (feedback spec). */}
       {completionPercent < 100 && (
         <StaggerItem>
-          <section className="flex flex-col gap-5 rounded-xl border border-avion-200 bg-[linear-gradient(100deg,#ffffff_0%,#eef4ff_100%)] p-6 dark:bg-[linear-gradient(100deg,#102238_0%,#13304f_100%)] sm:flex-row sm:items-center md:p-7">
+          <section className="flex flex-col gap-5 rounded-2xl border border-avion-200 bg-avion-50/60 p-6 sm:flex-row sm:items-center md:p-7">
             <ProgressRing value={completionPercent} size={92} stroke={9} sublabel="done" />
             <div className="flex-1">
-              <h2 className="text-lg font-bold text-slate-900">Finish your profile</h2>
+              <h2 className="text-xl font-semibold text-slate-900">Finish your profile</h2>
               <p className="mt-1 text-sm text-slate-600">Fill in the 10 academic and preference fields so scholarship matches can check your grades, subject and English score.</p>
             </div>
-            <Link to="/profile" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700">
+            <Link to="/profile" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-indigo-700">
               Complete profile
             </Link>
           </section>
@@ -122,9 +120,7 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
         <StaggerItem className="lg:col-span-3">
           <section className="bb-card h-full p-6">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-                <Icon name="clock" className="h-5 w-5 text-indigo-600" /> Upcoming deadlines
-              </h2>
+              <h2 className="text-xl font-semibold text-slate-900">Upcoming deadlines</h2>
               <Link to="/tracker" className="text-sm font-semibold text-indigo-700 hover:underline">Open tracker</Link>
             </div>
             {apps === null || saved === null ? (
@@ -135,7 +131,7 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
             ) : deadlines.length === 0 ? (
               <EmptyHint icon="clock" text="No deadlines yet. Add an application in the Tracker or save a scholarship, and countdowns will appear here." to="/tracker" cta="Open Tracker" />
             ) : (
-              <ol className="relative mt-5 space-y-4 border-l-2 border-dashed border-slate-200 pl-6">
+              <ol className="relative mt-5 space-y-4 border-l-2 border-slate-100 pl-6">
                 {deadlines.map((d) => (
                   <li key={d.key} className="relative">
                     <span className={`absolute -left-[33px] top-1.5 h-4 w-4 rounded-full border-4 border-white shadow ${d.days <= 7 ? "bg-red-500" : d.days <= 30 ? "bg-amber-500" : "bg-emerald-500"}`} aria-hidden="true" />
@@ -157,9 +153,7 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
         <StaggerItem className="lg:col-span-2">
           <section className="bb-card h-full p-6">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-                <Icon name="wallet" className="h-5 w-5 text-gold-600" /> Scholarships that fit you
-              </h2>
+              <h2 className="text-xl font-semibold text-slate-900">Scholarships that fit you</h2>
               <Link to="/scholarships?view=matches" className="text-sm font-semibold text-indigo-700 hover:underline">See all</Link>
             </div>
             {matches === null ? (
@@ -191,10 +185,10 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
       <StaggerItem>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {[
-            { to: "/explore", icon: "compass" as IconName, title: "Explore", text: "17 destinations on a map", tone: "bg-indigo-50 text-indigo-700" },
+            { to: "/explore", icon: "compass" as IconName, title: "Explore", text: "17 destinations to compare", tone: "bg-indigo-50 text-indigo-700" },
             { to: "/guides", icon: "book" as IconName, title: "Application guide", text: "Step by step", tone: "bg-sky-50 text-sky-800" },
             { to: "/compare", icon: "scale" as IconName, title: "Compare", text: "Costs side by side", tone: "bg-emerald-50 text-emerald-800" },
-            { to: "/visa", icon: "plane" as IconName, title: "Visa", text: "Checklists and money", tone: "bg-red-50 text-red-700" },
+            { to: "/visa", icon: "shield" as IconName, title: "Visa", text: "Checklists and money", tone: "bg-red-50 text-red-700" },
           ].map((q) => (
             <Link key={q.to} to={q.to} className="bb-card bb-lift group p-4">
               <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${q.tone}`}>
@@ -222,55 +216,39 @@ function EmptyHint({ icon, text, to, cta }: { icon: IconName; text: string; to: 
   );
 }
 
-// Each number is an ink stamp: its own colour, shape and tilt, like entries in a passport.
-const STAMP_STYLE = [
-  { color: "text-avion-700", shape: "h-[104px] w-[132px] rounded-lg px-2", rotate: -6 },
-  { color: "text-emerald-700", shape: "h-[118px] w-[118px] rounded-full", rotate: 7 },
-  { color: "text-gold-700", shape: "h-[100px] w-[140px] rounded-[50%] px-3", rotate: -3 },
-  { color: "text-red-600", shape: "h-[104px] w-[128px] rounded-md px-2", rotate: 5 },
+const STAT_TONES = ["bg-avion-50 text-avion-700", "bg-pine-50 text-pine-700", "bg-gold-50 text-gold-700", "bg-coral-50 text-coral-700"];
+
+const STEPS = [
+  { label: "Profile", text: "Your grades and plans" },
+  { label: "Shortlist", text: "Countries and scholarships" },
+  { label: "Apply", text: "Track every application" },
+  { label: "Visa", text: "Documents and money" },
+  { label: "Depart", text: "Ready to start" },
 ];
 
-/** The passport crest: a globe in gold line on navy. */
-function Emblem() {
+/** Five steps from profile to departure, with the student's current step marked. */
+function PlanSteps({ stage }: { stage: number }) {
   return (
-    <svg viewBox="0 0 48 48" className="h-11 w-11 shrink-0" aria-hidden="true">
-      <circle cx="24" cy="24" r="22" fill="none" stroke="#E9A23B" strokeWidth="1.5" />
-      <circle cx="24" cy="24" r="14" fill="none" stroke="#E9A23B" strokeWidth="1.6" />
-      <path d="M10 24h28M24 10c4.5 4 6.5 8.7 6.5 14s-2 10-6.5 14c-4.5-4-6.5-8.7-6.5-14s2-10 6.5-14Z" fill="none" stroke="#E9A23B" strokeWidth="1.6" />
-      <path d="M12.5 17h23M12.5 31h23" fill="none" stroke="#E9A23B" strokeWidth="1" opacity="0.7" />
-    </svg>
-  );
-}
-
-const STOPS = ["Profile", "Shortlist", "Apply", "Visa", "Fly"];
-
-/** A flight route with five stops and a plane at the student's current stage. */
-function JourneyRoute({ stage }: { stage: number }) {
-  return (
-    <div className="mt-8" aria-label={`Your route: now at ${STOPS[stage]}`}>
-      <p className="mb-3 text-center text-sm font-semibold text-slate-700">Your route abroad</p>
-      <ol className="relative mx-auto flex max-w-2xl items-start justify-between">
-        <span className="absolute left-[10%] right-[10%] top-[13px] border-t-2 border-dashed border-avion-300" aria-hidden="true" />
-        <span
-          className="absolute left-[10%] top-[12px] h-[3px] rounded bg-avion-600 transition-all duration-700"
-          style={{ width: `${(stage / (STOPS.length - 1)) * 80}%` }}
-          aria-hidden="true"
-        />
-        {STOPS.map((label, i) => (
-          <li key={label} className="relative z-10 flex w-1/5 flex-col items-center gap-1.5">
-            {i === stage ? (
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gold-500 text-ink-900 ring-4 ring-gold-200">
-                <Icon name="plane" className="h-4 w-4" />
-              </span>
-            ) : (
-              <span className={`flex h-7 w-7 items-center justify-center rounded-full border-2 ${i < stage ? "border-avion-600 bg-avion-600 text-white" : "border-slate-300 bg-white text-slate-400"}`}>
-                {i < stage ? <Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} /> : <span className="text-[11px] font-semibold">{i + 1}</span>}
-              </span>
-            )}
-            <span className={`text-xs ${i === stage ? "font-semibold text-slate-900" : "text-slate-500"}`}>{label}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol className="mt-5 grid grid-cols-5 gap-1.5" aria-label={`Your plan: now at ${STEPS[stage].label}`}>
+      {STEPS.map((step, i) => (
+        <li key={step.label} aria-current={i === stage ? "step" : undefined}>
+          <span
+            className={`block h-1.5 rounded-full ${i < stage ? "bg-avion-600" : i === stage ? "bg-gold-400" : "bg-slate-200"}`}
+            aria-hidden="true"
+          />
+          <span className="mt-2.5 flex items-center gap-1.5">
+            <span
+              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                i < stage ? "bg-avion-600 text-white" : i === stage ? "bg-gold-400 text-ink-900" : "bg-slate-100 text-slate-500"
+              }`}
+            >
+              {i < stage ? <Icon name="check" className="h-3 w-3" strokeWidth={3} /> : i + 1}
+            </span>
+            <span className={`hidden truncate text-sm sm:inline ${i === stage ? "font-semibold text-slate-900" : "text-slate-600"}`}>{step.label}</span>
+          </span>
+          <span className="mt-0.5 hidden text-xs text-slate-500 md:block">{step.text}</span>
+        </li>
+      ))}
+    </ol>
   );
 }

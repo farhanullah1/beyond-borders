@@ -101,7 +101,7 @@ function Drafter({ guide }: { guide: DocumentGuide }) {
           <p className="mt-1 text-xs text-slate-500">Your saved profile (degree, grades, English score) is added automatically.</p>
         </div>
         {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
-        <button type="submit" disabled={busy} className="min-h-[48px] w-full rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:w-auto">
+        <button type="submit" disabled={busy} className="min-h-[48px] w-full rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:w-auto">
           {busy ? "Working on it…" : "Create draft"}
         </button>
       </form>

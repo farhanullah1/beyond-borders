@@ -90,7 +90,7 @@ export function CommunityPage({ user }: { user: User | null }) {
         </div>
         <Link
           to={user ? "/community/new" : "/login"}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700"
         >
           {user ? "+ Start a discussion" : "Log in to post"}
         </Link>
@@ -107,7 +107,7 @@ export function CommunityPage({ user }: { user: User | null }) {
             placeholder="Search discussions"
             className="min-h-[48px] min-w-0 flex-1 rounded-xl border border-slate-300 px-4 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
           />
-          <button type="submit" className="min-h-[48px] rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700">Search</button>
+          <button type="submit" className="min-h-[48px] rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700">Search</button>
         </form>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>

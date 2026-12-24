@@ -1,10 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 
-// Beyond Borders colours: travel-document blues with airmail red and scholarship gold.
-// The old indigo/violet/fuchsia names are remapped here so no purple can slip back in.
+// Beyond Borders colours: Oxford navy for text, scholar blue for actions, laurel gold for
+// highlights, teal for good news and coral for deadlines. The old indigo/violet/fuchsia names
+// are remapped here so no purple can slip back in.
 const ink = {
   50: "#F5F7FA", 100: "#EDF1F6", 200: "#DCE3EC", 300: "#C3CDDA", 400: "#93A1B5",
-  500: "#66758C", 600: "#4B5A71", 700: "#34435A", 800: "#1F3049", 900: "#0F2742", 950: "#091A2E",
+  500: "#66758C", 600: "#4B5A71", 700: "#33445E", 800: "#1E3150", 900: "#0F2547", 950: "#0A1A33",
 };
 const avion = {
   50: "#EEF3FF", 100: "#DCE6FE", 200: "#BFD0FC", 300: "#93B0F8", 400: "#5F88F0",
@@ -23,7 +24,7 @@ const stamp = {
   500: "#DF5443", 600: "#D33A2C", 700: "#AD2D21", 800: "#8F291F", 900: "#772820", 950: "#40110C",
 };
 const gold = {
-  50: "#FEF8EC", 100: "#FCEDCB", 200: "#F8D993", 300: "#F3C05A", 400: "#EFAA36", 500: "#E9A23B",
+  50: "#FEF8EC", 100: "#FCEDCB", 200: "#F8D993", 300: "#F3C05A", 400: "#EDB043", 500: "#E3A12F",
   600: "#CC7A16", 700: "#A95815", 800: "#894518", 900: "#713917", 950: "#411C08",
 };
 const pine = {
@@ -49,16 +50,17 @@ export default {
         red: stamp,
         amber: gold,
         emerald: pine,
-        paper: "#F5F7FA",
+        paper: "#F6F8FC",
+        coral: stamp,
       },
       fontFamily: {
-        sans: ['"Inter Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ['"Bricolage Grotesque Variable"', '"Inter Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ['"Figtree Variable"', "ui-sans-serif", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
+        display: ['"Fraunces Variable"', "Georgia", '"Times New Roman"', "serif"],
       },
       boxShadow: {
         // One soft, slightly blue shadow for things that float (menus, dialogs); cards use borders.
         float: "0 12px 32px -12px rgba(15, 39, 66, 0.25), 0 2px 6px -2px rgba(15, 39, 66, 0.08)",
-        ticket: "0 1px 0 rgba(15, 39, 66, 0.04), 0 8px 20px -14px rgba(15, 39, 66, 0.35)",
+        card: "0 1px 0 rgba(15, 37, 71, 0.03), 0 10px 24px -18px rgba(15, 37, 71, 0.35)",
       },
     },
   },

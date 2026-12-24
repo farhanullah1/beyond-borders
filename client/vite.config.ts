@@ -15,7 +15,7 @@ export default defineConfig({
         name: "Beyond Borders: Study Abroad",
         short_name: "Beyond Borders",
         description: "Countries, scholarships, universities, applications and visas in one place.",
-        theme_color: "#0F2742",
+        theme_color: "#0F2547",
         background_color: "#0A1626",
         display: "standalone",
         orientation: "portrait",

@@ -205,7 +205,7 @@ export function VisaPage({ user }: { user: User | null }) {
               </div>
             </dl>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <a href={guide.embassy_portal_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700">
+              <a href={guide.embassy_portal_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700">
                 Official visa portal ↗
               </a>
             </div>

@@ -267,7 +267,7 @@ export function ApplicationEditor({ options, universities, existing, onClose, on
               <button type="button" onClick={onClose} className="min-h-[48px] flex-1 rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-800 sm:flex-none">
                 Cancel
               </button>
-              <button type="submit" disabled={busy} className="min-h-[48px] flex-1 rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:flex-none">
+              <button type="submit" disabled={busy} className="min-h-[48px] flex-1 rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:flex-none">
                 {busy ? "Saving…" : existing ? "Save changes" : "Add application"}
               </button>
             </div>

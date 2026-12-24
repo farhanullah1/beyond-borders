@@ -1,14 +1,14 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { lazy, Suspense, useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { api, type Country, type Professor, type University } from "../api/client";
-import { DepartureBoard } from "../components/DepartureBoard";
+import { api, type Country, type Professor, type Scholarship, type University } from "../api/client";
+import { CountryShape } from "../components/CountryShape";
 import { Icon } from "../components/ui/Icon";
-import { ORIGIN, airportFor } from "../lib/travel";
+import { FLAGS, kusd, shortMonth, toneFor } from "../lib/countryMeta";
 import { CardSkeleton, Stagger, StaggerItem } from "../components/ui/Motion";
 import { VerificationBadge } from "../components/VerificationBadge";
 
-const WorldMap = lazy(() => import("../components/WorldMap").then((m) => ({ default: m.WorldMap })));
+const Globe = lazy(() => import("../components/Globe").then((m) => ({ default: m.Globe })));
 
 const SORT_OPTIONS = [
   { value: "name", label: "Recommended" },
@@ -18,10 +18,6 @@ const SORT_OPTIONS = [
 const TUITION_OPTIONS = [0, 5000, 10000, 20000, 40000];
 const LIVING_OPTIONS = [500, 800, 1000, 1500, 2000];
 const usd = (n: number | null) => (n == null ? "?" : `$${n.toLocaleString("en-US")}`);
-// Short form for the ticket: $19.5k, $52k.
-const kusd = (n: number | null) => (n == null ? "?" : n < 1000 ? `$${n}` : `$${Number((n / 1000).toFixed(n % 1000 ? 1 : 0))}k`);
-// "September / October" -> "Sep"; keeps the ticket compact.
-const shortMonth = (s?: string | null) => (s ? s.split(/[ /,]/)[0].slice(0, 3) : "Any");
 
 type Tab = "all" | "countries" | "universities" | "professors";
 const TABS: { key: Tab; label: string }[] = [
@@ -46,7 +42,7 @@ export function ExplorePage() {
   const [unis, setUnis] = useState<University[] | null>(null);
   const [profs, setProfs] = useState<Professor[] | null>(null);
   const [compare, setCompare] = useState<string[]>([]);
-  const [routeFor, setRouteFor] = useState<string | null>(null);
+  const [closing, setClosing] = useState<Scholarship[] | null>(null);
 
   const key = params.toString();
   useEffect(() => {
@@ -60,6 +56,11 @@ export function ExplorePage() {
   }, [key]);
   useEffect(() => {
     api.listCountries({}).then((r) => setAllCountries(r.data)).catch(() => undefined);
+    // Scholarships closing soonest (the list already leaves out closed ones).
+    api
+      .listScholarships({})
+      .then((r) => setClosing(r.data.filter((x) => x.timeline_status === "Open").slice(0, 10)))
+      .catch(() => setClosing([]));
   }, []);
 
   function set(next: Record<string, string>) {
@@ -90,21 +91,13 @@ export function ExplorePage() {
 
   return (
     <div className="space-y-6">
-      <section className="bb-hero relative overflow-hidden rounded-3xl p-5 sm:p-8 lg:p-10">
-        {/* A dotted flight path drawn across the hero, ending in a small plane. */}
-        <svg className="pointer-events-none absolute -right-10 top-6 hidden h-40 w-[520px] text-avion-400/50 lg:block" viewBox="0 0 520 160" fill="none" aria-hidden="true">
-          <path d="M10 150C120 40 300 10 500 40" stroke="currentColor" strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" />
-        </svg>
-        <div className="relative grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-avion-200 bg-white/80 px-3 py-1 text-sm font-medium text-avion-800 dark:bg-white/5">
-              <Icon name="plane" className="h-4 w-4 text-stamp-600" /> Your trip starts in {ORIGIN.country}
-            </p>
-            <h1 className="mt-4 text-[2.35rem] font-extrabold leading-[1.02] text-slate-900 sm:text-[3.1rem] lg:text-[3.6rem]">
-              Where do you want to study?
+      <section className="relative grid items-center gap-6 pt-2 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:pt-6">
+          <div className="relative z-10">
+            <h1 className="max-w-[15ch] text-[2.55rem] font-semibold leading-[1.02] text-slate-900 sm:text-[3.3rem] lg:text-[4.1rem]">
+              Choose a country, find the funding, apply with confidence.
             </h1>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-slate-600 md:text-[17px]">
-              Compare {allCountries.length || "the"} destinations on tuition, living costs, scholarships, visas and work rights, with a link to the official source for every figure.
+            <p className="mt-5 max-w-[34rem] text-[16px] leading-relaxed text-slate-600 md:text-[18px]">
+              Compare {allCountries.length || "the"} destinations, see the scholarships you qualify for, and keep every deadline in one place. Made for students in Pakistan, with the official source behind every figure.
             </p>
             <div className="mt-6">
         <form onSubmit={onSearch} className="flex items-center gap-2" role="search">
@@ -191,7 +184,7 @@ export function ExplorePage() {
                   </select>
                 </div>
                 <div className="flex gap-2 sm:col-span-3">
-                  <button type="button" onClick={applyFilters} className="min-h-[48px] flex-1 rounded-lg bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-700">
+                  <button type="button" onClick={applyFilters} className="min-h-[48px] flex-1 rounded-full bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-700">
                     Show results
                   </button>
                   <button
@@ -220,21 +213,29 @@ export function ExplorePage() {
           </div>
         )}
             </div>
-            <div className="mt-6 flex flex-wrap gap-2 text-sm">
-              <button type="button" onClick={() => set({ tab: "countries" })} className="inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-3.5 py-1.5 font-medium text-white hover:bg-avion-700 dark:bg-avion-600">
+            <div className="mt-5 flex flex-wrap gap-2 text-sm">
+              <button type="button" onClick={() => set({ tab: "countries" })} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-ink-900 px-4 font-semibold text-white hover:bg-avion-700 dark:bg-avion-600">
                 <Icon name="globe" className="h-4 w-4" /> {allCountries.length || ""} countries
               </button>
-              <button type="button" onClick={() => set({ tab: "universities" })} className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 font-medium text-slate-700 hover:border-avion-400">
-                <Icon name="building" className="h-4 w-4 text-avion-600" /> Universities
-              </button>
-              <Link to="/scholarships" className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 font-medium text-slate-700 hover:border-gold-400">
+              <Link to="/scholarships" className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 font-semibold text-slate-700 hover:border-gold-400">
                 <Icon name="wallet" className="h-4 w-4 text-gold-600" /> Scholarships
               </Link>
+              <button type="button" onClick={() => set({ tab: "universities" })} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 font-semibold text-slate-700 hover:border-avion-400">
+                <Icon name="building" className="h-4 w-4 text-avion-600" /> Universities
+              </button>
             </div>
           </div>
-          <DepartureBoard countries={allCountries} />
-        </div>
+
+          <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[500px]">
+            <div className="bb-globe-glow pointer-events-none absolute -inset-[12%] rounded-full" aria-hidden="true" />
+            <Suspense fallback={<div className="aspect-square w-full rounded-full bg-avion-50" />}>
+              <Globe countries={allCountries} size={500} className="relative mx-auto" />
+            </Suspense>
+            <p className="relative mt-2 text-center text-xs text-slate-500">Drag to turn the globe. Select a country to open its guide.</p>
+          </div>
       </section>
+
+      <ClosingSoon items={closing} />
 
       {/* Result type switcher */}
       <div className="flex gap-1 overflow-x-auto border-b border-slate-200" role="tablist" aria-label="Show">
@@ -254,95 +255,27 @@ export function ExplorePage() {
         ))}
       </div>
 
-      {show("countries") && !q && (
-        <Suspense fallback={<div className="bb-flightmap aspect-[960/510] w-full rounded-2xl" />}>
-          <WorldMap countries={allCountries} highlight={routeFor} />
-        </Suspense>
-      )}
-
       {show("countries") && (
         <section aria-labelledby="h-countries">
-          <SectionTitle id="h-countries" title="Countries" count={countries?.length} />
+          <SectionTitle id="h-countries" title="Destinations" count={countries?.length} />
           {countries === null ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map((i) => <CardSkeleton key={i} />)}</div>
           ) : countries.length === 0 ? (
             <Empty text="No countries match. Try a different search or reset the filters." />
           ) : (
             <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {countries.map((c, idx) => {
-                const picked = compare.includes(c.slug);
-                const air = airportFor(c.code, c.name, idx);
-                return (
-                  <StaggerItem key={c.id}>
-                    <article
-                      className="bb-pass group h-full"
-                      onMouseEnter={() => setRouteFor(c.slug)}
-                      onMouseLeave={() => setRouteFor(null)}
-                    >
-                      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
-                        <div className="flex items-center justify-between text-[11px] font-medium text-slate-400">
-                          <span>Boarding pass</span>
-                          <span className="tabular-nums">Flight BB{101 + idx}</span>
-                        </div>
-                        <Link to={`/countries/${c.slug}`} className="mt-3 flex items-end justify-between gap-2" aria-label={`${c.name}: open country guide`}>
-                          <span>
-                            <span className="block text-[11px] text-slate-400">From</span>
-                            <span className="font-display block text-[1.9rem] font-extrabold leading-none text-slate-900">{ORIGIN.code}</span>
-                            <span className="block text-xs text-slate-500">{ORIGIN.city}</span>
-                          </span>
-                          <span className="relative mb-4 flex flex-1 items-center" aria-hidden="true">
-                            <span className="h-0 flex-1 border-t-2 border-dotted border-slate-300" />
-                            <Icon name="plane" className="mx-1 h-4 w-4 shrink-0 transition-transform duration-500 group-hover:translate-x-1" style={{ color: air.accent }} />
-                            <span className="h-0 flex-1 border-t-2 border-dotted border-slate-300" />
-                          </span>
-                          <span className="text-right">
-                            <span className="block text-[11px] text-slate-400">To</span>
-                            <span className="font-display block text-[1.9rem] font-extrabold leading-none" style={{ color: air.accent === "#0F2742" ? undefined : air.accent }}>
-                              {air.code}
-                            </span>
-                            <span className="block truncate text-xs text-slate-500">{c.flag_emoji} {c.name}</span>
-                          </span>
-                        </Link>
-                        {c.tagline && <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-600">{c.tagline}</p>}
-                        <dl className="mt-auto grid grid-cols-3 gap-2 border-t border-dashed border-slate-200 pt-3 text-sm">
-                          <div>
-                            <dt className="text-[11px] text-slate-400">Tuition</dt>
-                            <dd className="font-semibold tabular-nums text-slate-900">{c.tuition_min_usd === 0 ? "Free" : kusd(c.tuition_min_usd)}+</dd>
-                          </div>
-                          <div>
-                            <dt className="text-[11px] text-slate-400">Living</dt>
-                            <dd className="font-semibold tabular-nums text-slate-900">{kusd(c.living_cost_monthly_min_usd)}/mo</dd>
-                          </div>
-                          <div>
-                            <dt className="text-[11px] text-slate-400">Intake</dt>
-                            <dd className="font-semibold text-slate-900">{shortMonth(c.intakes?.[0]?.study_start)}</dd>
-                          </div>
-                        </dl>
-                        <div className="mt-3 flex items-center justify-between gap-2">
-                          <VerificationBadge compact status={c.verification_status} needsReview={c.needs_review} lastVerifiedAt={c.last_verified_at} />
-                          <Link to={`/countries/${c.slug}`} className="whitespace-nowrap text-sm font-semibold text-indigo-700 hover:underline">Open guide</Link>
-                        </div>
-                      </div>
-                      <div className="bb-pass-stub" style={{ backgroundColor: air.accent, color: air.ink }}>
-                        <span className="bb-pass-perf" aria-hidden="true" />
-                        <button
-                          type="button"
-                          onClick={() => setCompare((list) => (picked ? list.filter((s) => s !== c.slug) : list.length >= 3 ? list : [...list, c.slug]))}
-                          aria-pressed={picked}
-                          aria-label={picked ? `Remove ${c.name} from comparison` : `Add ${c.name} to comparison`}
-                          title={picked ? "Remove from comparison" : "Compare"}
-                          className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-colors ${picked ? "border-white bg-white text-ink-900" : "border-current/60 bg-white/10 hover:bg-white/25"}`}
-                          style={{ borderColor: picked ? undefined : "currentColor" }}
-                        >
-                          <Icon name={picked ? "check" : "scale"} className="h-[18px] w-[18px]" />
-                        </button>
-                        <span className="font-display text-lg font-extrabold leading-none tracking-wide [writing-mode:vertical-rl]">{c.code}</span>
-                        <span className="bb-barcode" aria-hidden="true" />
-                      </div>
-                    </article>
-                  </StaggerItem>
-                );
-              })}
+              {countries.map((c, idx) => (
+                <StaggerItem key={c.id}>
+                  <CountryCard
+                    c={c}
+                    tone={toneFor(c.code, idx)}
+                    picked={compare.includes(c.slug)}
+                    onCompare={() =>
+                      setCompare((list) => (list.includes(c.slug) ? list.filter((x) => x !== c.slug) : list.length >= 3 ? list : [...list, c.slug]))
+                    }
+                  />
+                </StaggerItem>
+              ))}
             </Stagger>
           )}
         </section>
@@ -436,4 +369,94 @@ function SectionTitle({ id, title, count, to }: { id: string; title: string; cou
 
 function Empty({ text }: { text: string }) {
   return <p className="rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">{text}</p>;
+}
+
+/** One destination, like an entry in an atlas: its outline, the essentials, and a link to its guide. */
+function CountryCard({ c, tone, picked, onCompare }: { c: Country; tone: string; picked: boolean; onCompare: () => void }) {
+  return (
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-[border-color,box-shadow] duration-200 hover:shadow-card" style={{ ["--tone" as string]: tone }}>
+      <Link to={`/countries/${c.slug}`} className="relative block h-40 overflow-hidden" aria-label={`${c.name}: open country guide`} style={{ background: `color-mix(in srgb, ${tone} 9%, transparent)` }}>
+        <CountryShape
+          code={c.code}
+          color={tone}
+          className="absolute -right-1 top-1/2 h-36 w-36 -translate-y-1/2 opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+        />
+        <span className="absolute left-5 top-5 text-3xl leading-none" aria-hidden="true">{c.flag_emoji}</span>
+        <span className="absolute bottom-4 left-5 max-w-[58%] font-display text-[1.7rem] font-semibold leading-[1.05] text-slate-900">{c.name}</span>
+      </Link>
+      <div className="flex flex-1 flex-col p-5 pt-4">
+        {c.tagline && <p className="line-clamp-2 text-[15px] leading-relaxed text-slate-600">{c.tagline}</p>}
+        <dl className="mt-4 grid grid-cols-3 gap-3 border-y border-slate-100 py-3 text-sm">
+          <div>
+            <dt className="text-xs text-slate-500">Tuition from</dt>
+            <dd className="mt-0.5 font-semibold tabular-nums text-slate-900">{c.tuition_min_usd === 0 ? "Free" : `${kusd(c.tuition_min_usd)}/yr`}</dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Living from</dt>
+            <dd className="mt-0.5 font-semibold tabular-nums text-slate-900">{kusd(c.living_cost_monthly_min_usd)}/mo</dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Main intake</dt>
+            <dd className="mt-0.5 font-semibold text-slate-900">{shortMonth(c.intakes?.[0]?.study_start)}</dd>
+          </div>
+        </dl>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-4">
+          <VerificationBadge compact status={c.verification_status} needsReview={c.needs_review} lastVerifiedAt={c.last_verified_at} />
+          <span className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={onCompare}
+              aria-pressed={picked}
+              aria-label={picked ? `Remove ${c.name} from comparison` : `Add ${c.name} to comparison`}
+              title={picked ? "Remove from comparison" : "Compare"}
+              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+                picked ? "border-ink-900 bg-ink-900 text-white dark:border-avion-500 dark:bg-avion-600" : "border-slate-300 text-slate-600 hover:border-avion-400 hover:text-avion-700"
+              }`}
+            >
+              <Icon name={picked ? "check" : "scale"} className="h-[18px] w-[18px]" />
+            </button>
+            <Link to={`/countries/${c.slug}`} className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-avion-700 hover:bg-avion-50">
+              Open guide
+            </Link>
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+const dayOf = (iso: string) => new Date(`${iso}T00:00:00`).getDate();
+const monthOf = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString("en-GB", { month: "short" });
+
+/** The open scholarships whose deadlines come first, as a row of dates. */
+function ClosingSoon({ items }: { items: Scholarship[] | null }) {
+  if (items && items.length === 0) return null;
+  return (
+    <section aria-labelledby="h-closing" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+      <div className="flex items-end justify-between gap-3">
+        <h2 id="h-closing" className="text-lg font-semibold text-slate-900 sm:text-xl">Scholarships closing soon</h2>
+        <Link to="/scholarships" className="whitespace-nowrap text-sm font-semibold text-avion-700 hover:underline">All scholarships</Link>
+      </div>
+      <ol className="-mx-1 mt-3 flex snap-x gap-3 overflow-x-auto px-1 pb-1">
+        {(items ?? Array.from({ length: 4 }, () => null)).map((s, i) => (
+          <li key={s?.id ?? i} className="w-[15.5rem] shrink-0 snap-start">
+            {s ? (
+              <Link to={`/scholarships/${s.id}`} className="flex h-full items-start gap-3 rounded-xl border border-slate-200 p-3 transition-colors hover:border-gold-400 hover:bg-gold-50/40">
+                <span className={`flex w-12 shrink-0 flex-col items-center rounded-lg py-1.5 ${(s.days_until_close ?? 99) <= 14 ? "bg-coral-50 text-coral-700" : "bg-avion-50 text-avion-800"}`}>
+                  <span className="font-display text-xl font-semibold leading-none">{dayOf(s.closing_date)}</span>
+                  <span className="mt-0.5 text-[11px] font-semibold">{monthOf(s.closing_date)}</span>
+                </span>
+                <span className="min-w-0">
+                  <span className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{s.name}</span>
+                  <span className="mt-1 block truncate text-xs text-slate-500">{FLAGS[s.country] ?? "🌍"} {s.country}</span>
+                </span>
+              </Link>
+            ) : (
+              <div className="bb-skeleton h-[74px] rounded-xl" />
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
 }

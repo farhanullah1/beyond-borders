@@ -2,19 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Beyond Borders: travel-document look. Cool paper, passport-navy ink, airmail blue and red.
-   Colours live in tailwind.config.js; this file holds the few things utilities can't express. */
+/* Beyond Borders: an academic, editorial look. Fraunces (a warm serif) for headings, Figtree
+   for reading, scholar blue for actions and laurel gold for highlights. Colours live in
+   tailwind.config.js; this file holds what utilities can't express. */
 
 :root {
-  --bb-bg: #f5f7fa;
-  --bb-ink: #0f2742;
-  --bb-line: #dce3ec;
+  --bb-bg: #f6f8fc;
+  --bb-ink: #0f2547;
+  --bb-line: #dfe6f1;
   --bb-avion: #1e4fd1;
-  --bb-stamp: #d33a2c;
   color-scheme: light;
 }
 html.dark {
-  --bb-bg: #0a1626;
+  --bb-bg: #0a1628;
   --bb-ink: #eaf0f8;
   --bb-line: rgba(147, 170, 200, 0.18);
   --bb-avion: #7fa2ff;
@@ -24,28 +24,25 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 body {
-  font-family: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-feature-settings: "cv11", "ss03";
+  font-family: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bb-bg) !important;
-  background-image: radial-gradient(rgba(30, 79, 209, 0.09) 1px, transparent 1.2px);
-  background-size: 22px 22px;
   color: var(--bb-ink);
-}
-html.dark body {
-  background-image: radial-gradient(rgba(147, 170, 200, 0.07) 1px, transparent 1.2px);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 ::selection {
-  background: rgba(30, 79, 209, 0.2);
+  background: rgba(30, 79, 209, 0.18);
 }
 
 @layer base {
   h1, h2, h3, .font-display {
-    font-family: "Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
     font-optical-sizing: auto;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
   h1 {
-    letter-spacing: -0.025em;
+    letter-spacing: -0.022em;
   }
   :focus-visible {
     outline: 2px solid var(--bb-avion);
@@ -62,10 +59,10 @@ html.dark body {
     @apply text-ink-900;
   }
   .bb-card {
-    @apply rounded-xl border border-ink-200 bg-white;
+    @apply rounded-2xl border border-ink-200 bg-white;
   }
   .bb-lift {
-    @apply transition-colors duration-150 hover:border-avion-300;
+    @apply transition-[border-color,box-shadow] duration-200 hover:border-avion-300 hover:shadow-card;
   }
   .bb-glass {
     @apply border-ink-200 bg-white;
@@ -82,270 +79,101 @@ html.dark body {
     animation: bb-shimmer 1.4s infinite;
   }
 
-  /* The airmail edge: the one decorative motif, used on the header and the sign-in card. */
-  .bb-airmail {
-    background: repeating-linear-gradient(-45deg,
-      #d33a2c 0 10px, #ffffff 10px 16px, #1e4fd1 16px 26px, #ffffff 26px 32px);
-  }
-
-  /* Boarding-pass card: a stub separated by a perforated edge with two punched notches. */
-  .bb-ticket {
-    @apply relative rounded-xl border border-ink-200 bg-white;
-  }
-  .bb-ticket-cut {
-    position: relative;
-    height: 2px;
-    padding: 0 18px;
-    background-image: linear-gradient(to right, var(--bb-line) 60%, transparent 0);
-    background-size: 9px 2px;
-    background-repeat: repeat-x;
-    background-origin: content-box;
-    background-clip: content-box;
-  }
-  .bb-ticket-cut::before,
-  .bb-ticket-cut::after {
-    content: "";
-    position: absolute;
-    top: -8px;
-    width: 18px;
-    height: 18px;
-    border-radius: 9999px;
-    background: var(--bb-bg);
-    border: 1px solid var(--bb-line);
-  }
-  .bb-ticket-cut::before { left: -10px; clip-path: inset(0 0 0 50%); }
-  .bb-ticket-cut::after { right: -10px; clip-path: inset(0 50% 0 0); }
-
-  /* Ink-stamp badge, slightly rotated like a passport entry stamp. */
+  /* Small status pill in the colour of its text (deadlines, levels). */
   .bb-stamp {
-    @apply inline-flex items-center rounded-md border-2 px-2 py-0.5 text-[11px] font-bold leading-none;
-    transform: rotate(-4deg);
-    border-color: currentColor;
-  }
-}
-
-/* ------------------------------------------------------------------ travel pieces */
-@layer components {
-  /* Explore hero: morning sky over the dot grid. */
-  .bb-hero {
-    background:
-      radial-gradient(90% 120% at 100% 0%, rgba(45, 140, 240, 0.18), transparent 60%),
-      radial-gradient(70% 90% at 0% 100%, rgba(233, 162, 59, 0.14), transparent 60%),
-      linear-gradient(180deg, #ffffff 0%, #eef4ff 100%);
-    border: 1px solid #dce6f7;
-  }
-  html.dark .bb-hero {
-    background:
-      radial-gradient(90% 120% at 100% 0%, rgba(51, 102, 230, 0.28), transparent 60%),
-      radial-gradient(70% 90% at 0% 100%, rgba(233, 162, 59, 0.12), transparent 60%),
-      linear-gradient(180deg, #0f2440 0%, #0b1a2f 100%);
-    border-color: rgba(147, 170, 200, 0.16);
-  }
-
-  /* Split-flap departures board. */
-  .bb-board {
-    @apply rounded-2xl;
-    background: linear-gradient(180deg, #121c28 0%, #0b131c 100%);
-    border: 1px solid #253445;
-    box-shadow: 0 24px 48px -24px rgba(9, 26, 46, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    color: #f3efe4;
-  }
-  .bb-flap {
-    position: relative;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 1.05em;
-    height: 1.55em;
-    border-radius: 3px;
-    font-family: "Inter Variable", ui-sans-serif, sans-serif;
-    font-weight: 700;
-    font-size: 12.5px;
-    line-height: 1;
-    color: #f3efe4;
-    background: linear-gradient(180deg, #212d3a 0%, #1b2632 49%, #141d27 51%, #18222d 100%);
-    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.03);
-    transform-origin: 50% 50%;
-    animation: bb-flip 0.5s cubic-bezier(0.3, 0.7, 0.3, 1) both;
-  }
-  .bb-flap::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 1px;
-    background: rgba(0, 0, 0, 0.65);
-  }
-  @media (min-width: 640px) {
-    .bb-flap { font-size: 15px; }
-  }
-  .bb-flap-amber { color: #ffc24a; }
-  .bb-flap-green { color: #6fe3a8; }
-  .bb-flap-blue { color: #8fb4ff; }
-
-  /* In-flight map: the world at night. */
-  .bb-flightmap {
-    background: radial-gradient(120% 90% at 50% 0%, #15427a 0%, #0b2140 55%, #081a33 100%);
-    box-shadow: 0 24px 48px -28px rgba(9, 26, 46, 0.7);
-  }
-  .bb-route {
-    fill: none;
-    stroke: #ffc24a;
-    stroke-width: 1.1;
-    stroke-opacity: 0.5;
-    stroke-dasharray: 2 5;
-    stroke-linecap: round;
-    animation: bb-dash 1.8s linear infinite;
-  }
-  .bb-route-active {
-    stroke-opacity: 1;
-    stroke-width: 2.2;
-    stroke-dasharray: 6 4;
-  }
-  .bb-origin-pulse {
-    transform-origin: center;
-    transform-box: fill-box;
-    animation: bb-origin 2.4s ease-out infinite;
-  }
-
-  /* Boarding pass: main part plus a coloured stub behind a perforated edge. */
-  .bb-pass {
-    @apply relative flex overflow-visible rounded-2xl bg-white;
-    border: 1px solid var(--bb-line);
-    box-shadow: 0 1px 0 rgba(15, 39, 66, 0.04), 0 14px 28px -20px rgba(15, 39, 66, 0.45);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .bb-pass:hover {
-    transform: translateY(-2px) rotate(-0.4deg);
-    box-shadow: 0 1px 0 rgba(15, 39, 66, 0.04), 0 22px 36px -22px rgba(15, 39, 66, 0.55);
-  }
-  .bb-pass-stub {
-    @apply relative flex w-[92px] shrink-0 flex-col items-center justify-between rounded-r-2xl px-2 py-4;
-  }
-  .bb-pass-stub::before,
-  .bb-pass-stub::after {
-    content: "";
-    position: absolute;
-    left: -10px;
-    width: 20px;
-    height: 20px;
+    gap: 0.25rem;
     border-radius: 9999px;
-    background: var(--bb-bg);
-    border: 1px solid var(--bb-line);
-  }
-  .bb-pass-stub::before { top: -11px; clip-path: inset(50% 0 0 0); }
-  .bb-pass-stub::after { bottom: -11px; clip-path: inset(0 0 50% 0); }
-  .bb-pass-perf {
-    position: absolute;
-    left: 0;
-    top: 12px;
-    bottom: 12px;
-    border-left: 2px dashed rgba(255, 255, 255, 0.55);
-  }
-  .bb-barcode {
-    width: 46px;
-    height: 54px;
-    background: repeating-linear-gradient(90deg,
-      currentColor 0 2px, transparent 2px 3px, currentColor 3px 4px, transparent 4px 7px,
-      currentColor 7px 10px, transparent 10px 11px, currentColor 11px 12px, transparent 12px 15px);
-    opacity: 0.85;
+    padding: 0.2rem 0.6rem;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    background: color-mix(in srgb, currentColor 9%, transparent);
   }
 
-  /* Postage stamp: white frame with a perforated edge. */
-  .bb-postage {
-    width: 88px;
-    height: 108px;
-    padding: 6px;
-    background: radial-gradient(circle at 50% 50%, transparent 2.6px, #ffffff 3px) -4px -4px / 8px 8px;
-    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+  /* Explore hero: open page, with a soft light behind the globe. */
+  .bb-globe-glow {
+    background: radial-gradient(closest-side, rgba(51, 102, 230, 0.16), rgba(51, 102, 230, 0.05) 60%, transparent 100%);
+  }
+  html.dark .bb-globe-glow {
+    background: radial-gradient(closest-side, rgba(95, 136, 240, 0.22), rgba(95, 136, 240, 0.06) 60%, transparent 100%);
   }
 
-  /* Passport visa page: fine guilloche lines and ink stamps. */
-  .bb-visa-page {
-    background-color: #eef4ff;
-    background-image:
-      repeating-radial-gradient(circle at 0% 100%, transparent 0 14px, rgba(30, 79, 209, 0.07) 14px 15px),
-      repeating-radial-gradient(circle at 100% 0%, transparent 0 18px, rgba(233, 162, 59, 0.08) 18px 19px);
-  }
-  html.dark .bb-visa-page {
-    background-color: #10243d;
-    background-image:
-      repeating-radial-gradient(circle at 0% 100%, transparent 0 14px, rgba(127, 162, 255, 0.07) 14px 15px),
-      repeating-radial-gradient(circle at 100% 0%, transparent 0 18px, rgba(233, 162, 59, 0.06) 18px 19px);
-  }
-  .bb-ink {
-    @apply relative inline-flex flex-col items-center justify-center text-center;
-    border: 3px solid currentColor;
-    outline: 1px solid currentColor;
-    outline-offset: 3px;
-    opacity: 0.92;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-  }
-  .bb-ink:hover { opacity: 1; transform: rotate(0deg) scale(1.04) !important; }
-}
+  /* The globe: pale sea, quiet land, destinations in scholar blue that turn gold when chosen. */
+  .bb-globe { touch-action: none; user-select: none; }
+  .bb-globe .sea-a { stop-color: #ffffff; }
+  .bb-globe .sea-b { stop-color: #e6eefb; }
+  .bb-globe .sea-c { stop-color: #c9d9f3; }
+  .bb-globe .rim { fill: none; stroke: #b9cbea; stroke-width: 1; }
+  .bb-globe .grid { fill: none; stroke: #8fa9d6; stroke-opacity: 0.32; stroke-width: 0.6; }
+  .bb-globe .land { fill: #cbd7ea; stroke: #f4f7fc; stroke-width: 0.5; }
+  .bb-globe .dest { fill: #2a55da; stroke: #f4f7fc; stroke-width: 0.6; cursor: pointer; transition: fill 0.2s ease; }
+  .bb-globe .dest:hover, .bb-globe .dest.on { fill: #e3a12f; }
+  .bb-globe .home { fill: #138a74; }
+  .bb-globe .home-ring { fill: none; stroke: #138a74; stroke-width: 1.5; }
+  .bb-globe .pin { fill: #ffffff; stroke: #0f2547; stroke-width: 1.4; }
+  .bb-globe .label { font: 600 11px "Figtree Variable", sans-serif; fill: #0f2547; paint-order: stroke; stroke: rgba(255, 255, 255, 0.9); stroke-width: 3px; }
+  html.dark .bb-globe .sea-a, .bb-globe.on-dark .sea-a { stop-color: #1f3b66; }
+  html.dark .bb-globe .sea-b, .bb-globe.on-dark .sea-b { stop-color: #132a4b; }
+  html.dark .bb-globe .sea-c, .bb-globe.on-dark .sea-c { stop-color: #0c1d36; }
+  html.dark .bb-globe .rim, .bb-globe.on-dark .rim { stroke: #2b4774; }
+  html.dark .bb-globe .grid, .bb-globe.on-dark .grid { stroke: #5c7fb8; stroke-opacity: 0.25; }
+  html.dark .bb-globe .land, .bb-globe.on-dark .land { fill: #2a4471; stroke: #10233f; }
+  html.dark .bb-globe .dest, .bb-globe.on-dark .dest { fill: #6f93f5; stroke: #10233f; }
+  html.dark .bb-globe .dest:hover, html.dark .bb-globe .dest.on, .bb-globe.on-dark .dest:hover, .bb-globe.on-dark .dest.on { fill: #f3c05a; }
+  html.dark .bb-globe .label, .bb-globe.on-dark .label { fill: #eaf0f8; stroke: rgba(10, 22, 40, 0.9); }
+  html.dark .bb-globe .pin, .bb-globe.on-dark .pin { stroke: #0a1628; }
 
-@keyframes bb-flip {
-  0% { transform: rotateX(-90deg); filter: brightness(1.6); }
-  70% { transform: rotateX(12deg); }
-  100% { transform: rotateX(0deg); filter: brightness(1); }
-}
-@keyframes bb-dash {
-  to { stroke-dashoffset: -14; }
-}
-@keyframes bb-origin {
-  0% { transform: scale(0.6); opacity: 0.7; }
-  100% { transform: scale(2.6); opacity: 0; }
-}
+  /* Country outlines: a little lighter on the dark theme so deep colours stay visible. */
+  html.dark .bb-shape { filter: brightness(1.2); }
+  html.dark .bb-shape.is-deep { filter: brightness(2.6) saturate(0.85); }
 
-/* Page headers: a soft tinted panel with a dotted flight path in the page's colour. */
-@layer components {
+  /* Page headers: a soft wash in the page's colour, with globe lines drawn in the corner. */
   .bb-page-hero {
     position: relative;
     overflow: hidden;
-    border-radius: 1.5rem;
-    padding: 1.5rem 1.25rem;
-    border: 1px solid #dce6f7;
-    background:
-      radial-gradient(80% 150% at 100% 0%, var(--tone-soft), transparent 62%),
-      linear-gradient(180deg, #ffffff 0%, #f2f6ff 100%);
+    border-radius: 1.25rem;
+    padding: 1.6rem 1.25rem;
+    border: 1px solid var(--bb-line);
+    background: linear-gradient(120deg, #ffffff 30%, var(--tone-wash) 100%);
   }
   .bb-page-hero::after {
     content: "";
     position: absolute;
-    right: -6px;
-    top: 4px;
-    width: 150px;
-    height: 56px;
-    background: var(--tone-arc) no-repeat right top / contain;
-    opacity: 0.4;
+    right: -110px;
+    top: -110px;
+    width: 240px;
+    height: 240px;
+    background: var(--tone-globe) no-repeat center / contain;
+    opacity: 0.3;
     pointer-events: none;
   }
   .bb-page-hero > * { position: relative; z-index: 1; }
   .bb-page-hero h1 {
-    font-weight: 800;
-    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-    line-height: 1.05;
+    font-weight: 600;
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    line-height: 1.06;
     max-width: 85%;
   }
   .bb-page-hero p { font-size: 15px; }
   @media (min-width: 768px) {
     .bb-page-hero { padding: 2.1rem 2.25rem; }
-    .bb-page-hero::after { width: 330px; height: 124px; opacity: 0.9; }
+    .bb-page-hero::after { right: -50px; top: -110px; width: 360px; height: 360px; opacity: 0.6; }
     .bb-page-hero h1 { max-width: none; }
     .bb-page-hero p { font-size: 16px; }
   }
-  .bb-page-hero[data-tone="gold"] { --tone-soft: rgba(233, 162, 59, 0.3); --tone-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M8 112C88 44 196 12 296 30' stroke='%23E9A23B' stroke-width='2.2' stroke-dasharray='2 8' stroke-linecap='round'/%3E%3Cpath d='M314 33 297 24.5l2.6 8.4-2.6 8.6z' fill='%23E9A23B'/%3E%3Ccircle cx='8' cy='112' r='5' fill='%23E9A23B'/%3E%3C/svg%3E"); }
-  .bb-page-hero[data-tone="red"] { --tone-soft: rgba(229, 83, 61, 0.22); --tone-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M8 112C88 44 196 12 296 30' stroke='%23E5533D' stroke-width='2.2' stroke-dasharray='2 8' stroke-linecap='round'/%3E%3Cpath d='M314 33 297 24.5l2.6 8.4-2.6 8.6z' fill='%23E5533D'/%3E%3Ccircle cx='8' cy='112' r='5' fill='%23E5533D'/%3E%3C/svg%3E"); }
-  .bb-page-hero[data-tone="blue"] { --tone-soft: rgba(30, 79, 209, 0.2); --tone-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M8 112C88 44 196 12 296 30' stroke='%233366E6' stroke-width='2.2' stroke-dasharray='2 8' stroke-linecap='round'/%3E%3Cpath d='M314 33 297 24.5l2.6 8.4-2.6 8.6z' fill='%233366E6'/%3E%3Ccircle cx='8' cy='112' r='5' fill='%233366E6'/%3E%3C/svg%3E"); }
-  .bb-page-hero[data-tone="sky"] { --tone-soft: rgba(45, 140, 240, 0.24); --tone-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M8 112C88 44 196 12 296 30' stroke='%232D8CF0' stroke-width='2.2' stroke-dasharray='2 8' stroke-linecap='round'/%3E%3Cpath d='M314 33 297 24.5l2.6 8.4-2.6 8.6z' fill='%232D8CF0'/%3E%3Ccircle cx='8' cy='112' r='5' fill='%232D8CF0'/%3E%3C/svg%3E"); }
-  .bb-page-hero[data-tone="green"] { --tone-soft: rgba(31, 157, 107, 0.22); --tone-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M8 112C88 44 196 12 296 30' stroke='%231F9D6B' stroke-width='2.2' stroke-dasharray='2 8' stroke-linecap='round'/%3E%3Cpath d='M314 33 297 24.5l2.6 8.4-2.6 8.6z' fill='%231F9D6B'/%3E%3Ccircle cx='8' cy='112' r='5' fill='%231F9D6B'/%3E%3C/svg%3E"); }
+  .bb-page-hero { --tone-wash: #e9effc; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%231E4FD1' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
+  .bb-page-hero[data-tone="gold"] { --tone-wash: #fcf1dc; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23E3A12F' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
+  .bb-page-hero[data-tone="red"] { --tone-wash: #fbe6e3; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23DF5443' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
+  .bb-page-hero[data-tone="blue"] { --tone-wash: #e7eefc; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%231E4FD1' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
+  .bb-page-hero[data-tone="sky"] { --tone-wash: #e2f1fe; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%231D7BEB' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
+  .bb-page-hero[data-tone="green"] { --tone-wash: #e0f4ec; --tone-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23178064' stroke-width='1.1'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='96'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='96'/%3E%3Cpath d='M100 4v192M4 100h192M15 52h170M15 148h170'/%3E%3C/svg%3E"); }
   html.dark .bb-page-hero {
-    border-color: rgba(147, 170, 200, 0.16);
-    background:
-      radial-gradient(80% 150% at 100% 0%, var(--tone-soft), transparent 62%),
-      linear-gradient(180deg, #102238 0%, #0c1c31 100%);
+    background: linear-gradient(120deg, #0f2139 30%, color-mix(in srgb, var(--tone-wash) 12%, #0f2139) 100%);
   }
+  html.dark .bb-page-hero::after { opacity: 0.28; }
 }
 
 @keyframes bb-shimmer {
@@ -388,6 +216,10 @@ html.dark .bg-amber-100, html.dark .bg-gold-100 { background-color: rgba(233, 16
 html.dark .bg-red-50, html.dark .bg-stamp-50 { background-color: rgba(223, 84, 67, 0.14) !important; }
 html.dark .bg-red-100, html.dark .bg-stamp-100 { background-color: rgba(223, 84, 67, 0.22) !important; }
 html.dark .bg-sky-50, html.dark .bg-fuchsia-50 { background-color: rgba(51, 152, 246, 0.14) !important; }
+html.dark .bg-coral-50 { background-color: rgba(223, 84, 67, 0.16) !important; }
+html.dark .bg-avion-50\/60 { background-color: rgba(51, 102, 230, 0.12) !important; }
+html.dark .hover\:bg-gold-50\/40:hover { background-color: rgba(233, 162, 59, 0.1) !important; }
+html.dark .hover\:bg-avion-50:hover { background-color: rgba(51, 102, 230, 0.18) !important; }
 
 html.dark .text-slate-900, html.dark .text-ink-900, html.dark .text-indigo-950 { color: #eaf0f8 !important; }
 html.dark .text-slate-800, html.dark .text-ink-800 { color: #dce5f0 !important; }
@@ -402,7 +234,7 @@ html.dark .text-pine-800, html.dark .text-pine-700 { color: #7cd5b6 !important; 
 html.dark .text-amber-900, html.dark .text-amber-800, html.dark .text-amber-700,
 html.dark .text-gold-800, html.dark .text-gold-700 { color: #f3c05a !important; }
 html.dark .text-red-900, html.dark .text-red-800, html.dark .text-red-700, html.dark .text-red-600,
-html.dark .text-stamp-700, html.dark .text-stamp-600 { color: #f4ada3 !important; }
+html.dark .text-stamp-700, html.dark .text-stamp-600, html.dark .text-coral-700 { color: #f4ada3 !important; }
 html.dark .text-sky-900, html.dark .text-sky-800, html.dark .text-sky-700,
 html.dark .text-fuchsia-900, html.dark .text-fuchsia-800 { color: #8ed1ff !important; }
 
@@ -434,12 +266,3 @@ html.dark textarea::placeholder { color: #66798f !important; }
 html.dark .shadow-sm, html.dark .shadow-md, html.dark .shadow-lg { --tw-shadow-color: rgba(0, 0, 0, 0.45); }
 html.dark .bb-skeleton { background-color: #15283f !important; }
 html.dark .bb-skeleton::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent); }
-html.dark .bb-pass { background-color: #102238; }
-html.dark .bb-airmail {
-  background: repeating-linear-gradient(-45deg,
-    #df5443 0 10px, #0a1626 10px 16px, #5f88f0 16px 26px, #0a1626 26px 32px);
-}
-
-/* Map labels: dark text with a light halo, flipped in dark mode. */
-.bb-map-label { fill: #0f2742; stroke: rgba(255, 255, 255, 0.92); }
-html.dark .bb-map-label { fill: #eaf0f8; stroke: rgba(10, 22, 38, 0.92); }

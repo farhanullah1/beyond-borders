@@ -63,7 +63,7 @@ export function NoAccess() {
     <div className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center">
       <h1 className="text-xl font-bold text-slate-900">Staff only</h1>
       <p className="mt-2 text-sm text-slate-600">This area is for the Beyond Borders team. If you need access, ask an admin to give your account a role.</p>
-      <Link to="/dashboard" className="mt-5 inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white">Back to dashboard</Link>
+      <Link to="/dashboard" className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white">Back to dashboard</Link>
     </div>
   );
 }

@@ -200,7 +200,7 @@ export function AssistantPage({ user }: { user: User | null }) {
       <div className="mx-auto max-w-xl rounded-xl border border-slate-200 bg-white p-8 text-center">
         <h1 className="text-[1.75rem] font-bold text-slate-900">Ask about studying abroad</h1>
         <p className="mt-2 text-sm text-slate-600">Ask about countries, scholarships, visas and applications. Answers come from Beyond Borders' own guides, with links to check.</p>
-        <Link to="/login" className="mt-5 inline-flex min-h-[48px] items-center rounded-lg bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700">Log in to ask a question</Link>
+        <Link to="/login" className="mt-5 inline-flex min-h-[48px] items-center rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700">Log in to ask a question</Link>
       </div>
     );
   }
@@ -297,7 +297,7 @@ export function AssistantPage({ user }: { user: User | null }) {
           placeholder="Ask about a country, scholarship or visa"
           className="min-h-[48px] min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 text-[15px] focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100 disabled:opacity-60"
         />
-        <button type="submit" disabled={busy || !input.trim() || !available} className="min-h-[48px] rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">
+        <button type="submit" disabled={busy || !input.trim() || !available} className="min-h-[48px] rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">
           Ask
         </button>
       </form>

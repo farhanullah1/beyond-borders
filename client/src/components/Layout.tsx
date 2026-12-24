@@ -39,25 +39,17 @@ const MORE_LINKS: { path: string; label: string; hint: string; icon: IconName }[
 
 /** The logo: a navy square with a globe and an airmail edge (same drawing as public/icon.svg). */
 export function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
+  // A globe with a gold point on it: somewhere you're heading.
   return (
     <svg viewBox="0 0 512 512" className={className} aria-hidden="true">
-      <defs>
-        <clipPath id="bb-mark-clip"><rect width="512" height="512" rx="112" /></clipPath>
-        <pattern id="bb-mark-air" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-          <rect width="64" height="64" fill="#ffffff" />
-          <rect width="20" height="64" fill="#D33A2C" />
-          <rect x="32" width="20" height="64" fill="#3366E6" />
-        </pattern>
-      </defs>
-      <g clipPath="url(#bb-mark-clip)">
-        <rect width="512" height="512" fill="#0F2742" />
-        <rect y="430" width="512" height="82" fill="url(#bb-mark-air)" />
+      <rect width="512" height="512" rx="120" fill="#0F2547" />
+      <g fill="none" stroke="#ffffff" strokeLinecap="round" transform="translate(250 262)">
+        <circle r="150" strokeWidth="26" />
+        <ellipse rx="62" ry="150" strokeWidth="26" />
+        <path d="M-150 0H150" strokeWidth="26" />
+        <path d="M-128 -78H128M-128 78H128" strokeWidth="18" opacity="0.55" />
       </g>
-      <g fill="none" stroke="#ffffff" strokeWidth="28" strokeLinecap="round" transform="translate(256 222)">
-        <circle r="128" />
-        <path d="M-128 0H128" />
-        <path d="M0 -128C38 -90 54 -47 54 0S38 90 0 128C-38 90 -54 47 -54 0S-38 -90 0 -128Z" />
-      </g>
+      <circle cx="368" cy="148" r="48" fill="#E3A12F" stroke="#0F2547" strokeWidth="20" />
     </svg>
   );
 }
@@ -136,12 +128,11 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
 
   return (
     <div className="flex min-h-screen flex-col pb-16 lg:pb-0">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
-        <div className="bb-airmail h-1" aria-hidden="true" />
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 dark:bg-[#0b1a2e]/95 dark:supports-[backdrop-filter]:bg-[#0b1a2e]/85">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
           <Link to={user ? "/dashboard" : "/explore"} className="flex items-center gap-2.5" aria-label="Beyond Borders home">
             <BrandMark className="h-9 w-9" />
-            <span className="font-display whitespace-nowrap text-[19px] font-bold tracking-tight text-slate-900">Beyond Borders</span>
+            <span className="font-display whitespace-nowrap text-[20px] font-semibold tracking-tight text-slate-900">Beyond Borders</span>
           </Link>
 
           <nav className="hidden h-16 items-stretch lg:flex" aria-label="Main">
@@ -216,7 +207,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
               </AnimatePresence>
             </button>
             {!user && (
-              <Link to="/register" className="hidden h-10 items-center rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 sm:inline-flex">
+              <Link to="/register" className="hidden h-10 items-center rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 sm:inline-flex">
                 Sign up
               </Link>
             )}
@@ -249,13 +240,12 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
         </AnimatePresence>
       </main>
 
-      <footer className="mt-12 bg-ink-900 text-white dark:bg-[#081626]">
-        <div className="bb-airmail h-1.5" aria-hidden="true" />
+      <footer className="mt-16 border-t-[3px] border-gold-400 bg-ink-900 text-white dark:bg-[#081626]">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <BrandMark className="h-9 w-9" />
-              <span className="font-display text-lg font-bold">Beyond Borders</span>
+              <span className="font-display text-xl font-semibold">Beyond Borders</span>
             </div>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/65">
               Study-abroad planning for students in Pakistan: destinations, scholarships, applications and visas in one place.
@@ -313,7 +303,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
                 ))}
               </ul>
               {isStaff && (
-                <Link to="/admin" className="mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-ink-900 text-sm font-semibold text-white dark:bg-avion-600">
+                <Link to="/admin" className="mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink-900 text-sm font-semibold text-white dark:bg-avion-600">
                   <Icon name="shield" className="h-4 w-4" /> Admin console
                 </Link>
               )}
@@ -325,7 +315,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
               {!user && (
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   <Link to="/login" className="flex min-h-[48px] items-center justify-center rounded-lg border border-slate-300 text-sm font-semibold text-slate-800">Log in</Link>
-                  <Link to="/register" className="flex min-h-[48px] items-center justify-center rounded-lg bg-indigo-600 text-sm font-semibold text-white">Sign up</Link>
+                  <Link to="/register" className="flex min-h-[48px] items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white">Sign up</Link>
                 </div>
               )}
             </motion.div>

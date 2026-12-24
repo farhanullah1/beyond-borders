@@ -92,7 +92,7 @@ function EmailDrafter({ prof, user }: { prof: Professor; user: User | null }) {
           />
         </div>
         <div className="sm:col-span-2">
-          <button type="submit" disabled={busy} className="min-h-[48px] w-full rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:w-auto">
+          <button type="submit" disabled={busy} className="min-h-[48px] w-full rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:w-auto">
             {busy ? "Building draft…" : draft ? "Rebuild draft" : "Build my draft"}
           </button>
         </div>
@@ -122,7 +122,7 @@ function EmailDrafter({ prof, user }: { prof: Professor; user: User | null }) {
             {draft.to && !draft.is_demo && (
               <a
                 href={`mailto:${draft.to}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`}
-                className="inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700"
               >
                 Open in my email app
               </a>

@@ -110,7 +110,7 @@ export function NewPostPage() {
           <p className="mt-1 text-right text-xs text-slate-400">{form.body.length}/5000</p>
           {fieldError("body")}
         </div>
-        <button type="submit" disabled={busy} className="min-h-[48px] w-full rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:w-auto">
+        <button type="submit" disabled={busy} className="min-h-[48px] w-full rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:w-auto">
           {busy ? "Posting…" : "Post"}
         </button>
       </form>

@@ -198,7 +198,7 @@ export function CommunityPostPage({ user }: { user: User | null }) {
                 placeholder="Share what you know. Please don't post phone numbers or emails."
                 className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
               />
-              <button type="submit" disabled={sending} className="mt-2 min-h-[48px] w-full rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:w-auto">
+              <button type="submit" disabled={sending} className="mt-2 min-h-[48px] w-full rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:w-auto">
                 {sending ? "Posting…" : "Post reply"}
               </button>
             </form>

@@ -74,7 +74,7 @@ export function UniversityDetailPage() {
             href={uni.official_website}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 sm:w-auto"
+            className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white hover:bg-indigo-700 sm:w-auto"
           >
             Visit official website ↗
           </a>

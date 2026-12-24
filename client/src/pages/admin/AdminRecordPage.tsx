@@ -205,7 +205,7 @@ export function AdminRecordPage({ user }: { user: User }) {
             ))}
           </div>
           <div className="sticky bottom-16 flex flex-wrap gap-2 border-t border-slate-100 bg-white pt-4 lg:bottom-0">
-            <button disabled={busy || !dirty} className="min-h-[44px] rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white disabled:opacity-50">
+            <button disabled={busy || !dirty} className="min-h-[44px] rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white disabled:opacity-50">
               {busy ? "Saving…" : isNew ? "Create" : "Save changes"}
             </button>
             {!isNew && hasVerify && (

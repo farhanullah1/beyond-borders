@@ -101,7 +101,7 @@ function StepCard({
               {isAvailable(step.action_path) && step.linked_label && (
                 <Link
                   to={step.action_path}
-                  className="inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700"
                 >
                   {step.linked_label}
                 </Link>
