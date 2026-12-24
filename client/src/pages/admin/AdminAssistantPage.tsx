@@ -2,12 +2,12 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { api, type AdminAssistantInfo, type User } from "../../api/client";
 import { AdminShell, ErrorBox, timeAgo } from "./AdminShell";
 
-const AI_STUDIO = "https://aistudio.google.com/apikey";
+const GROQ_KEYS = "https://console.groq.com/keys";
 
 /** Admin page for the study-abroad assistant: whether an AI model writes answers, and the key it uses. */
 export function AdminAssistantPage({ user }: { user: User }) {
   const [info, setInfo] = useState<AdminAssistantInfo | null>(null);
-  const [provider, setProvider] = useState("gemini");
+  const [provider, setProvider] = useState("groq");
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState<"" | "save" | "remove">("");
   const [error, setError] = useState("");
@@ -147,7 +147,7 @@ export function AdminAssistantPage({ user }: { user: User }) {
             {(info?.providers ?? [{ key: "gemini", label: "Gemini (Google)", hint: "starts with AQ. (older keys: AIza)", free: true }]).map((p) => (
               <option key={p.key} value={p.key}>
                 {p.label}
-                {p.key === "gemini" ? " (free, recommended)" : p.free ? " (free tier)" : ""}
+                {p.key === "groq" ? " (free, recommended)" : p.key === "gemini" ? " (free tier not on every account)" : p.free ? " (free tier)" : ""}
               </option>
             ))}
           </select>
@@ -179,21 +179,21 @@ export function AdminAssistantPage({ user }: { user: User }) {
         </form>
 
         <section aria-labelledby="h-free" className="rounded-2xl border border-gold-200 bg-gold-50 p-5">
-          <h2 id="h-free" className="text-lg font-semibold text-slate-900">Get a free Gemini key in two minutes</h2>
+          <h2 id="h-free" className="text-lg font-semibold text-slate-900">Get a free Groq key in two minutes</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-800 marker:font-semibold marker:text-gold-700">
             <li>
               Open{" "}
-              <a href={AI_STUDIO} target="_blank" rel="noopener noreferrer" className="font-semibold text-avion-700 underline underline-offset-2">
-                Google AI Studio
+              <a href={GROQ_KEYS} target="_blank" rel="noopener noreferrer" className="font-semibold text-avion-700 underline underline-offset-2">
+                GroqCloud
               </a>{" "}
-              and sign in with a Google account.
+              and sign in with Google or GitHub.
             </li>
-            <li>Choose <span className="font-semibold">Create API key</span> (accept Google's terms if it asks).</li>
-            <li>Copy the key. New keys start with <span className="font-mono">AQ.</span> (older ones with <span className="font-mono">AIza</span>).</li>
-            <li>Paste it on the left and choose <span className="font-semibold">Save and test</span>.</li>
+            <li>Choose <span className="font-semibold">Create API Key</span>, give it a name and tick the human check.</li>
+            <li>Copy the key (it starts with <span className="font-mono">gsk_</span>). Groq shows it only once.</li>
+            <li>Choose <span className="font-semibold">Groq</span>, paste the key on the left and choose <span className="font-semibold">Save and test</span>.</li>
           </ol>
           <p className="mt-3 text-xs text-slate-600">
-            The free tier has daily limits. If they run out, students still get answers from the records until the limit resets.
+            Groq's free plan has per-minute and daily limits. If they run out, students still get answers from the records until the limit resets. Gemini needs billing on some Google accounts (university accounts included).
           </p>
         </section>
       </div>
