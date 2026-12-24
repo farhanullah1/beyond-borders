@@ -279,8 +279,8 @@ class Assistant:
                 continue
             if r.status_code == 404 or (r.status_code == 400 and "model" in low and ("not found" in low or "not supported" in low)):
                 raise LookupError("model not found")
-            if r.status_code == 429 and "limit: 0" in low:
-                raise LookupError("model has no free quota for this key")
+            if _not_open_to_key(r.status_code, low):
+                raise LookupError("model isn't open to this key (no free quota, or paid plan only)")
             r.raise_for_status()
             text, finish, _ = gemini_text(r.json())
             if text or finish != "MAX_TOKENS" or room >= GEMINI_MAX_ROOM:
@@ -417,7 +417,7 @@ class Assistant:
         r = httpx.post(f"{self._gemini_root()}/models/{model}:generateContent", timeout=timeout, json=body,
                        headers=self._gemini_headers())
         low = r.text.lower() if r.status_code >= 400 else ""
-        if r.status_code == 404 or (r.status_code == 429 and "limit: 0" in low):
+        if r.status_code == 404 or _not_open_to_key(r.status_code, low):
             raise LookupError("model not found")
         r.raise_for_status()
         text, _, meta = gemini_text(r.json())
@@ -546,7 +546,7 @@ class Assistant:
         self.resolve_model()
         if self.provider != "gemini" or self.key_ok is False:
             return
-        for _ in range(3):
+        for _ in range(8):
             model = self.model or ""
             try:
                 self._call_gemini(model, [{"role": "user", "content": "Reply with one word: ready"}], max_tokens=16, timeout=30)
@@ -568,6 +568,13 @@ class Assistant:
     def describe(self) -> dict[str, Any]:
         return {"provider": self.label, "model": self.model, "last_error": self.last_error,
                 "web_search": self.supports_web(), "key_ok": self.key_ok}
+
+
+def _not_open_to_key(status: int, low_body: str) -> bool:
+    """Gemini lists models a free key can't use: no free quota ("limit: 0") or paid plan only."""
+    if status == 429:
+        return "limit: 0" in low_body
+    return status == 403 and any(w in low_body for w in ("billing", "paid", "free tier", "credit", "insufficient", "not available"))
 
 
 def _status(exc: Exception) -> int | None:

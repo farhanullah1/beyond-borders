@@ -680,3 +680,23 @@ def test_gemini_check_at_start_reports_a_refused_key(monkeypatch):
     a = Assistant("gemini", "bad", "", PROVIDERS["gemini"]["base_url"])
     a.warm_up()
     assert a.key_ok is False and "rejected" in (a.last_error or "") and a.describe()["key_ok"] is False
+
+
+def test_gemini_check_at_start_moves_past_a_paid_only_model(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    listed = {"models": [{"name": "models/gemini-3.8-flash"}, {"name": "models/gemini-3.6-flash"}, {"name": "models/gemini-3.5-flash-lite"}]}
+    monkeypatch.setattr(httpx, "get", lambda url, **kw: FakeResponse(listed))
+    paid_only = {"error": {"code": 403, "status": "PERMISSION_DENIED", "message": "This model is only available with billing enabled."}}
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        if "gemini-3.8-flash" in url or "gemini-3.6-flash" in url:
+            return FakeResponse(paid_only, 403)
+        return FakeResponse({"candidates": [{"content": {"parts": [{"text": "ready"}]}}]})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("gemini", "AQ.k", "", PROVIDERS["gemini"]["base_url"])
+    a.warm_up()
+    assert a.model == "gemini-3.5-flash-lite" and a.key_ok is True and a.last_error is None
