@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { api, type User } from "../api/client";
-import { applyTheme, currentTheme } from "../lib/theme";
+import { applyTheme, currentTheme, type Theme } from "../lib/theme";
 import { initials } from "../lib/user";
 import { CommandPalette } from "./ui/CommandPalette";
 import { Icon, type IconName } from "./ui/Icon";
@@ -103,6 +103,34 @@ const FOOTER: { title: string; color: string; links: [string, string][] }[] = [
   { title: "Get help", color: "#0B7A3B", links: [["Ask the assistant", "/assistant"], ["Community", "/community"]] },
 ];
 
+/** Day (white and blue) or Night (dark navy) for the whole site, in the student's sidebar. */
+function DayNight({ theme, onChange }: { theme: Theme; onChange: (t: Theme) => void }) {
+  const option = (value: Theme, label: string, icon: "sun" | "moon") => {
+    const on = theme === value;
+    return (
+      <button
+        type="button"
+        onClick={() => onChange(value)}
+        aria-pressed={on}
+        className={`flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-[9px] text-sm font-bold transition-colors ${
+          on
+            ? "bg-[color:var(--app-switch-on)] text-[color:var(--app-active-text)] shadow-[0_1px_2px_rgba(14,26,51,0.12)]"
+            : "text-[color:var(--app-muted)] hover:text-[color:var(--app-text)]"
+        }`}
+      >
+        <Icon name={icon} className="h-4 w-4" strokeWidth={2.2} />
+        {label}
+      </button>
+    );
+  };
+  return (
+    <div role="group" aria-label="Day or Night look" className="flex gap-1 rounded-xl border border-[color:var(--app-side-line)] bg-[color:var(--app-bg)] p-1">
+      {option("light", "Day", "sun")}
+      {option("dark", "Night", "moon")}
+    </div>
+  );
+}
+
 export function Layout({ user, onLogout, children }: LayoutProps) {
   const [moreOpen, setMoreOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -141,10 +169,13 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
     navigate("/login");
   }
 
-  function toggleTheme() {
-    const next = theme === "dark" ? "light" : "dark";
+  // Day: white and blue (the default). Night: dark navy. Remembered on this device.
+  function chooseTheme(next: Theme) {
     applyTheme(next);
     setTheme(next);
+  }
+  function toggleTheme() {
+    chooseTheme(theme === "dark" ? "light" : "dark");
   }
 
   const isActive = (path: string, match: string[] = []) =>
@@ -215,13 +246,13 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
   const bottomBar = (
     <nav
       className={`fixed inset-x-0 bottom-0 z-50 flex h-16 items-stretch justify-around border-t pb-[env(safe-area-inset-bottom)] lg:hidden ${
-        inApp ? "border-[#1E2F52] bg-[#0E1B38]" : "border-slate-200 bg-white"
+        inApp ? "border-[color:var(--app-side-line)] bg-[color:var(--app-side)]" : "border-slate-200 bg-white"
       }`}
       aria-label="Main"
     >
       {TABS.map((t) => {
         const active = isActive(t.path, t.match);
-        const color = inApp ? (active ? "text-[#7CC2FF]" : "text-[#9DB0D1]") : active ? SECTION[t.path]?.text ?? "text-avion-700" : "text-slate-500";
+        const color = inApp ? (active ? "text-[color:var(--app-accent)]" : "text-[color:var(--app-muted)]") : active ? SECTION[t.path]?.text ?? "text-avion-700" : "text-slate-500";
         return (
           <Link
             key={t.path}
@@ -230,7 +261,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
             aria-current={active ? "page" : undefined}
             className={`relative flex h-full w-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${color}`}
           >
-            {active && <motion.span layoutId="tab-line" className={`absolute top-0 h-1 w-10 rounded-b ${inApp ? "bg-[#7CC2FF]" : SECTION[t.path]?.bar ?? "bg-avion-600"}`} transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+            {active && <motion.span layoutId="tab-line" className={`absolute top-0 h-1 w-10 rounded-b ${inApp ? "bg-[color:var(--app-accent)]" : SECTION[t.path]?.bar ?? "bg-avion-600"}`} transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
             <Icon name={t.icon} className="h-[22px] w-[22px]" strokeWidth={active ? 2.2 : 1.8} />
             {t.label}
           </Link>
@@ -241,7 +272,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
         onClick={() => setMoreOpen((o) => !o)}
         aria-expanded={moreOpen}
         className={`flex h-full w-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${
-          moreOpen ? (inApp ? "text-[#7CC2FF]" : "text-avion-700") : inApp ? "text-[#9DB0D1]" : "text-slate-500"
+          moreOpen ? (inApp ? "text-[color:var(--app-accent)]" : "text-avion-700") : inApp ? "text-[color:var(--app-muted)]" : "text-slate-500"
         }`}
       >
         <Icon name="grid" className="h-[22px] w-[22px]" />
@@ -254,14 +285,14 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
   if (inApp && user) {
     return (
       <div className="bb-app flex min-h-screen">
-        <aside className="sticky top-0 hidden h-screen w-[256px] shrink-0 flex-col gap-7 overflow-y-auto border-r border-[#1E2F52] bg-[#0E1B38] px-4 py-6 lg:flex">
+        <aside className="sticky top-0 hidden h-screen w-[256px] shrink-0 flex-col gap-7 overflow-y-auto border-r border-[color:var(--app-side-line)] bg-[color:var(--app-side)] px-4 py-6 lg:flex">
           <Link to="/dashboard" className="flex items-center gap-2.5 px-2" aria-label="Beyond Borders: dashboard">
             <BrandMark className="h-9 w-9" />
-            <span className="whitespace-nowrap text-[18px] font-extrabold text-white">Beyond Borders</span>
+            <span className="whitespace-nowrap text-[18px] font-extrabold text-[color:var(--app-text)]">Beyond Borders</span>
           </Link>
           {APP_NAV.map((group) => (
             <nav key={group.title} aria-label={group.title} className="flex flex-col gap-1">
-              <p className="mb-1 px-3 text-xs font-bold text-[#8798B8]">{group.title}</p>
+              <p className="mb-1 px-3 text-xs font-bold text-[color:var(--app-faint)]">{group.title}</p>
               {group.links.map((l) => {
                 const active = isActive(l.path, l.match);
                 return (
@@ -270,7 +301,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
                     to={l.path}
                     aria-current={active ? "page" : undefined}
                     className={`flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 text-[15px] transition-colors ${
-                      active ? "bg-[#1C2E55] font-bold text-white" : "font-semibold text-[#C3D0E6] hover:bg-[#15264A] hover:text-white"
+                      active ? "bg-[color:var(--app-active)] font-bold text-[color:var(--app-active-text)]" : "font-semibold text-[color:var(--app-text-3)] hover:bg-[color:var(--app-hover)] hover:text-[color:var(--app-text)]"
                     }`}
                   >
                     <Icon name={l.icon} className="h-[18px] w-[18px]" strokeWidth={2} />
@@ -281,33 +312,45 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
             </nav>
           ))}
           {isStaff && (
-            <Link to="/admin" className="flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 text-[15px] font-semibold text-[#C3D0E6] hover:bg-[#15264A] hover:text-white">
+            <Link to="/admin" className="flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 text-[15px] font-semibold text-[color:var(--app-text-3)] hover:bg-[color:var(--app-hover)] hover:text-[color:var(--app-text)]">
               <Icon name="shield" className="h-[18px] w-[18px]" strokeWidth={2} />
               Admin console
             </Link>
           )}
-          <div className="mt-auto flex items-center gap-3 rounded-xl border border-[#1E2F52] bg-[#132242] p-3">
+          <div className="mt-auto">
+            <DayNight theme={theme} onChange={chooseTheme} />
+          </div>
+          <div className="-mt-4 flex items-center gap-3 rounded-xl border border-[color:var(--app-side-line)] bg-[color:var(--app-card)] p-3">
             <Link to="/profile" className="flex min-w-0 flex-1 items-center gap-3" aria-label={`My profile (${user.full_name})`}>
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFC24D] text-sm font-extrabold text-[#0B1630]">{initials(user.full_name)}</span>
               <span className="min-w-0">
-                <span className="block truncate text-sm font-bold text-white">{user.full_name}</span>
-                <span className="block truncate text-xs text-[#9DB0D1]">Your profile</span>
+                <span className="block truncate text-sm font-bold text-[color:var(--app-text)]">{user.full_name}</span>
+                <span className="block truncate text-xs text-[color:var(--app-muted)]">Your profile</span>
               </span>
             </Link>
-            <button type="button" onClick={handleLogout} aria-label="Log out" title="Log out" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#9DB0D1] hover:bg-[#1C2E55] hover:text-white">
+            <button type="button" onClick={handleLogout} aria-label="Log out" title="Log out" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[color:var(--app-muted)] hover:bg-[color:var(--app-active)] hover:text-[color:var(--app-text)]">
               <Icon name="logout" className="h-[18px] w-[18px]" />
             </button>
           </div>
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col pb-16 lg:pb-0">
-          <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-[#1E2F52] bg-[#0B1630]/95 px-4 backdrop-blur lg:hidden">
+          <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-[color:var(--app-side-line)] bg-[color:var(--app-head)] px-4 backdrop-blur lg:hidden">
             <Link to="/dashboard" className="flex items-center gap-2" aria-label="Beyond Borders: dashboard">
               <BrandMark className="h-8 w-8" />
-              <span className="text-[17px] font-extrabold text-white">Beyond Borders</span>
+              <span className="text-[17px] font-extrabold text-[color:var(--app-text)]">Beyond Borders</span>
             </Link>
             <span className="flex items-center gap-1">
-              <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Quick search" className="flex h-10 w-10 items-center justify-center rounded-lg text-[#C3D0E6] hover:bg-[#1C2E55]">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === "dark" ? "Switch to Day: white and blue" : "Switch to Night: dark navy"}
+                title={theme === "dark" ? "Day" : "Night"}
+                className="flex h-10 w-10 items-center justify-center rounded-lg text-[color:var(--app-text-3)] hover:bg-[color:var(--app-active)]"
+              >
+                <Icon name={theme === "dark" ? "sun" : "moon"} />
+              </button>
+              <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Quick search" className="flex h-10 w-10 items-center justify-center rounded-lg text-[color:var(--app-text-3)] hover:bg-[color:var(--app-active)]">
                 <Icon name="search" />
               </button>
               <Link to="/profile" aria-label={`My profile (${user.full_name})`} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFC24D] text-xs font-extrabold text-[#0B1630]">
@@ -400,8 +443,8 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
               type="button"
               onClick={toggleTheme}
               className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-700 transition-colors hover:bg-ink-100 dark:text-white/85 dark:hover:bg-white/10"
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              title={theme === "dark" ? "Light mode" : "Dark mode"}
+              aria-label={theme === "dark" ? "Switch to Day: white and blue" : "Switch to Night: dark navy"}
+              title={theme === "dark" ? "Day" : "Night"}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span key={theme} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>

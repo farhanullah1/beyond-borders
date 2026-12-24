@@ -4,7 +4,8 @@
 
 /* Beyond Borders, "Search and compare": Plus Jakarta Sans, deep ink navy for text, cobalt
    blue for actions and sunny yellow for highlights. The student's own area (dashboard,
-   applications, documents, profile) is the dark "Personal planner" in Manrope: see .bb-app.
+   applications, documents, profile) is the "Personal planner" in Manrope, in Day (white and
+   blue) or Night (dark navy): see .bb-app.
    Colours live in tailwind.config.js; this file holds what utilities can't express. */
 
 :root {
@@ -112,12 +113,12 @@ body {
   [data-tone="red"], [data-tone="coral"] { --tone: #c4321f; --tone-text: #b42318; --tone-soft: #fdecea; }
   [data-tone="gold"] { --tone: #ffc53d; --tone-ink: #0e1a33; --tone-text: #8a5a00; --tone-soft: #fff4d6; }
   [data-tone="navy"] { --tone: #0e1a33; --tone-text: #0e1a33; --tone-soft: #eaf0f8; }
-  :is(html.dark, .bb-app) [data-tone] { --tone-text: #9cb8ff; --tone-soft: color-mix(in srgb, var(--tone) 22%, transparent); }
-  :is(html.dark, .bb-app) [data-tone="sky"] { --tone-text: #8ed1ff; }
-  :is(html.dark, .bb-app) :is([data-tone="green"], [data-tone="teal"]) { --tone-text: #6fe3b6; }
-  :is(html.dark, .bb-app) :is([data-tone="red"], [data-tone="coral"]) { --tone-text: #ff9c8c; }
-  :is(html.dark, .bb-app) [data-tone="gold"] { --tone-text: #ffd27a; }
-  :is(html.dark, .bb-app) [data-tone="navy"] { --tone: #2b4a85; --tone-text: #c3d0e6; }
+  html.dark [data-tone] { --tone-text: #9cb8ff; --tone-soft: color-mix(in srgb, var(--tone) 22%, transparent); }
+  html.dark [data-tone="sky"] { --tone-text: #8ed1ff; }
+  html.dark :is([data-tone="green"], [data-tone="teal"]) { --tone-text: #6fe3b6; }
+  html.dark :is([data-tone="red"], [data-tone="coral"]) { --tone-text: #ff9c8c; }
+  html.dark [data-tone="gold"] { --tone-text: #ffd27a; }
+  html.dark [data-tone="navy"] { --tone: #2b4a85; --tone-text: #c3d0e6; }
 
   /* ---------------------------------------------------------------- headings
      Headings look different from everything else: a chip in the section's colour with an
@@ -256,12 +257,12 @@ body {
     .bb-ph-icon { height: 3.75rem; width: 3.75rem; border-radius: 1.15rem; }
     .bb-ph p, .bb-page-hero p { font-size: 16px; }
   }
-  :is(html.dark, .bb-app) :is(.bb-ph, .bb-page-hero) {
+  html.dark :is(.bb-ph, .bb-page-hero) {
     border-color: rgba(157, 176, 209, 0.18);
     background-color: #0f1d38;
     background-image: radial-gradient(rgba(157, 176, 209, 0.13) 1.2px, transparent 1.2px);
   }
-  .bb-app :is(.bb-ph, .bb-page-hero) { background-color: #132242; }
+  html.dark .bb-app :is(.bb-ph, .bb-page-hero) { background-color: #132242; }
 
   /* Panels with a heading row (country pages and older markup). */
   .bb-band {
@@ -305,7 +306,7 @@ body {
   }
   .bb-band .bb-band-link:hover { background: var(--tone); color: var(--tone-ink); }
   .bb-panel { overflow: hidden; border-radius: 1.15rem; border: 1px solid var(--bb-line); background: #ffffff; }
-  :is(html.dark, .bb-app) .bb-panel { background: #132242; }
+  html.dark .bb-panel { background: #132242; }
 
   /* Shortcut tiles: one solid colour each, matching the section they open. */
   .bb-tile {
@@ -375,9 +376,9 @@ body {
     font-weight: 700;
   }
   .bb-hero-btn:disabled { opacity: 0.55; }
-  :is(html.dark, .bb-app) .bb-btn-white { background: #132242; color: #eaf0fb; border-color: rgba(157, 176, 209, 0.28); }
-  :is(html.dark, .bb-app) .bb-btn-outline { color: #9cb8ff; border-color: #9cb8ff; }
-  :is(html.dark, .bb-app) .bb-btn-outline:hover { background: rgba(156, 184, 255, 0.12); }
+  html.dark .bb-btn-white { background: #132242; color: #eaf0fb; border-color: rgba(157, 176, 209, 0.28); }
+  html.dark .bb-btn-outline { color: #9cb8ff; border-color: #9cb8ff; }
+  html.dark .bb-btn-outline:hover { background: rgba(156, 184, 255, 0.12); }
 
   /* ---------------------------------------------------------------- "Search and compare"
      Full-width bands, the dotted hero, the search panel. */
@@ -407,20 +408,91 @@ body {
   html.dark .bb-ruler-dot { border-color: #0b1630; }
 
   /* ---------------------------------------------------------------- the student's area
-     "Personal planner": dark navy panels, Manrope, a colour for each kind of thing
-     (deadlines coral, documents yellow, matches green, applications sky blue). */
+     "Personal planner": Manrope, a colour for each kind of thing (deadlines coral, documents
+     yellow, matches green, applications sky blue). Two looks, picked with the Day/Night switch:
+     Day is white and blue (the default), Night is dark navy. Colours come from these variables. */
   .bb-app {
     font-family: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: #0b1630;
-    color: #eaf0fb;
-    --bb-ink: #eaf0fb;
-    --bb-muted: #9db0d1;
-    --bb-line: #26395f;
-    --bb-avion: #7cc2ff;
+    --app-bg: #f4f7fc;
+    --app-side: #ffffff;
+    --app-side-line: #e1e8f5;
+    --app-head: rgba(255, 255, 255, 0.95);
+    --app-panel: #ffffff;
+    --app-card: #f4f7fc;
+    --app-row: #f2f6fd;
+    --app-row-hover: #e6eefd;
+    --app-sunk: #f7f9fd;
+    --app-bubble: #ffffff;
+    --app-chip: #e6eefd;
+    --app-line: #e1e8f5;
+    --app-line-strong: #c3d2ee;
+    --app-visa-line: #8fa3c7;
+    --app-text: #0e1a33;
+    --app-text-2: #24324f;
+    --app-text-3: #3f4e6b;
+    --app-muted: #5b6b88;
+    --app-faint: #7d8cab;
+    --app-accent: #1f55e0;
+    --app-active: #eaf0fd;
+    --app-active-text: #1a45be;
+    --app-hover: #f2f6fd;
+    --app-switch-on: #ffffff;
+    --app-btn: #1f55e0;
+    --app-btn-text: #ffffff;
+    --app-btn-hover: #1a45be;
+    --app-good: #0b7a3b;
+    --app-warn: #9a5b06;
+    --app-bad: #c4321f;
+    --app-info: #1764d0;
+    --app-today: rgba(14, 26, 51, 0.45);
+    --app-ask-line: #c9d9f7;
+    --app-ask-grad: linear-gradient(160deg, #e9f0ff 0%, #ffffff 70%);
+    background: var(--app-bg);
+    color: var(--app-text);
+    --bb-ink: var(--app-text);
+    --bb-muted: var(--app-muted);
+    --bb-line: var(--app-line);
+    --bb-avion: var(--app-accent);
+  }
+  html.dark .bb-app {
+    --app-bg: #0b1630;
+    --app-side: #0e1b38;
+    --app-side-line: #1e2f52;
+    --app-head: rgba(11, 22, 48, 0.95);
+    --app-panel: #132242;
+    --app-card: #132242;
+    --app-row: #18294d;
+    --app-row-hover: #1c2e55;
+    --app-sunk: #101d3a;
+    --app-bubble: #0e1b38;
+    --app-chip: #26395f;
+    --app-line: #26395f;
+    --app-line-strong: #3a5285;
+    --app-visa-line: #9db0d1;
+    --app-text: #eaf0fb;
+    --app-text-2: #dce5f5;
+    --app-text-3: #c3d0e6;
+    --app-muted: #9db0d1;
+    --app-faint: #8798b8;
+    --app-accent: #7cc2ff;
+    --app-active: #1c2e55;
+    --app-active-text: #ffffff;
+    --app-hover: #15264a;
+    --app-switch-on: #1c2e55;
+    --app-btn: #5ab0ff;
+    --app-btn-text: #0b1630;
+    --app-btn-hover: #7cc2ff;
+    --app-good: #6fe3b6;
+    --app-warn: #ffd27a;
+    --app-bad: #ff9c8c;
+    --app-info: #8ed1ff;
+    --app-today: rgba(255, 255, 255, 0.7);
+    --app-ask-line: #2a4a80;
+    --app-ask-grad: linear-gradient(160deg, #173a6e 0%, #132242 70%);
   }
   .bb-app :is(h1, h2, h3) { letter-spacing: -0.02em; }
-  .bb-d-panel { border-radius: 18px; border: 1px solid #1e2f52; background: #132242; }
-  .bb-d-row { border-radius: 12px; background: #18294d; }
+  .bb-d-panel { border-radius: 18px; border: 1px solid var(--app-line); background: var(--app-panel); }
+  .bb-d-row { border-radius: 12px; background: var(--app-row); }
   .bb-d-dot { display: inline-block; height: 10px; width: 10px; border-radius: 9999px; }
 }
 
@@ -483,74 +555,74 @@ html.dark .bb-shape.is-deep { filter: brightness(2.6) saturate(0.85); }
 /* ------------------------------------------------------------------ dark mode
    Pages are written with light colours; in dark mode the common ones are remapped here so
    every page, including ones added later, gets a navy dark theme. */
-:is(html.dark, .bb-app) .bg-white { background-color: #132242 !important; }
-:is(html.dark, .bb-app) .bb-glass { background-color: #132242 !important; }
-:is(html.dark, .bb-app) .bg-slate-50, :is(html.dark, .bb-app) .bg-ink-50, :is(html.dark, .bb-app) .bg-paper,
-:is(html.dark, .bb-app) .bg-slate-50\/95 { background-color: #0e1b38 !important; }
-:is(html.dark, .bb-app) .bg-slate-100, :is(html.dark, .bb-app) .bg-ink-100,
-:is(html.dark, .bb-app) .bg-slate-100\/80 { background-color: #18294d !important; }
-:is(html.dark, .bb-app) .bg-slate-200, :is(html.dark, .bb-app) .bg-ink-200,
-:is(html.dark, .bb-app) .bg-slate-200\/70 { background-color: #1e2f52 !important; }
-:is(html.dark, .bb-app) .bg-indigo-50, :is(html.dark, .bb-app) .bg-avion-50 { background-color: rgba(51, 102, 230, 0.16) !important; }
-:is(html.dark, .bb-app) .bg-indigo-100, :is(html.dark, .bb-app) .bg-avion-100 { background-color: rgba(51, 102, 230, 0.24) !important; }
-:is(html.dark, .bb-app) .bg-emerald-50, :is(html.dark, .bb-app) .bg-pine-50 { background-color: rgba(37, 159, 125, 0.14) !important; }
-:is(html.dark, .bb-app) .bg-emerald-100, :is(html.dark, .bb-app) .bg-pine-100 { background-color: rgba(37, 159, 125, 0.22) !important; }
-:is(html.dark, .bb-app) .bg-amber-50, :is(html.dark, .bb-app) .bg-gold-50 { background-color: rgba(233, 162, 59, 0.14) !important; }
-:is(html.dark, .bb-app) .bg-amber-100, :is(html.dark, .bb-app) .bg-gold-100 { background-color: rgba(233, 162, 59, 0.22) !important; }
-:is(html.dark, .bb-app) .bg-red-50, :is(html.dark, .bb-app) .bg-stamp-50 { background-color: rgba(223, 84, 67, 0.14) !important; }
-:is(html.dark, .bb-app) .bg-red-100, :is(html.dark, .bb-app) .bg-stamp-100 { background-color: rgba(223, 84, 67, 0.22) !important; }
-:is(html.dark, .bb-app) .bg-sky-50, :is(html.dark, .bb-app) .bg-fuchsia-50 { background-color: rgba(51, 152, 246, 0.14) !important; }
-:is(html.dark, .bb-app) .bg-coral-50 { background-color: rgba(223, 84, 67, 0.16) !important; }
-:is(html.dark, .bb-app) .bg-avion-50\/60 { background-color: rgba(51, 102, 230, 0.12) !important; }
-:is(html.dark, .bb-app) .hover\:bg-gold-50\/40:hover { background-color: rgba(233, 162, 59, 0.1) !important; }
-:is(html.dark, .bb-app) .hover\:bg-avion-50:hover { background-color: rgba(51, 102, 230, 0.18) !important; }
+html.dark .bg-white { background-color: #132242 !important; }
+html.dark .bb-glass { background-color: #132242 !important; }
+html.dark .bg-slate-50, html.dark .bg-ink-50, html.dark .bg-paper,
+html.dark .bg-slate-50\/95 { background-color: #0e1b38 !important; }
+html.dark .bg-slate-100, html.dark .bg-ink-100,
+html.dark .bg-slate-100\/80 { background-color: #18294d !important; }
+html.dark .bg-slate-200, html.dark .bg-ink-200,
+html.dark .bg-slate-200\/70 { background-color: #1e2f52 !important; }
+html.dark .bg-indigo-50, html.dark .bg-avion-50 { background-color: rgba(51, 102, 230, 0.16) !important; }
+html.dark .bg-indigo-100, html.dark .bg-avion-100 { background-color: rgba(51, 102, 230, 0.24) !important; }
+html.dark .bg-emerald-50, html.dark .bg-pine-50 { background-color: rgba(37, 159, 125, 0.14) !important; }
+html.dark .bg-emerald-100, html.dark .bg-pine-100 { background-color: rgba(37, 159, 125, 0.22) !important; }
+html.dark .bg-amber-50, html.dark .bg-gold-50 { background-color: rgba(233, 162, 59, 0.14) !important; }
+html.dark .bg-amber-100, html.dark .bg-gold-100 { background-color: rgba(233, 162, 59, 0.22) !important; }
+html.dark .bg-red-50, html.dark .bg-stamp-50 { background-color: rgba(223, 84, 67, 0.14) !important; }
+html.dark .bg-red-100, html.dark .bg-stamp-100 { background-color: rgba(223, 84, 67, 0.22) !important; }
+html.dark .bg-sky-50, html.dark .bg-fuchsia-50 { background-color: rgba(51, 152, 246, 0.14) !important; }
+html.dark .bg-coral-50 { background-color: rgba(223, 84, 67, 0.16) !important; }
+html.dark .bg-avion-50\/60 { background-color: rgba(51, 102, 230, 0.12) !important; }
+html.dark .hover\:bg-gold-50\/40:hover { background-color: rgba(233, 162, 59, 0.1) !important; }
+html.dark .hover\:bg-avion-50:hover { background-color: rgba(51, 102, 230, 0.18) !important; }
 
-:is(html.dark, .bb-app) .text-slate-900, :is(html.dark, .bb-app) .text-ink-900, :is(html.dark, .bb-app) .text-indigo-950 { color: #eaf0fb !important; }
-:is(html.dark, .bb-app) .text-slate-800, :is(html.dark, .bb-app) .text-ink-800 { color: #dce5f5 !important; }
-:is(html.dark, .bb-app) .text-slate-700, :is(html.dark, .bb-app) .text-ink-700 { color: #c3d0e6 !important; }
-:is(html.dark, .bb-app) .text-slate-600, :is(html.dark, .bb-app) .text-ink-600 { color: #9db0d1 !important; }
-:is(html.dark, .bb-app) .text-slate-500, :is(html.dark, .bb-app) .text-ink-500 { color: #8798b8 !important; }
-:is(html.dark, .bb-app) .text-slate-400, :is(html.dark, .bb-app) .text-ink-400 { color: #6f7f9e !important; }
-:is(html.dark, .bb-app) .text-indigo-900, :is(html.dark, .bb-app) .text-indigo-800, :is(html.dark, .bb-app) .text-avion-900, :is(html.dark, .bb-app) .text-avion-800 { color: #c9d8ff !important; }
-:is(html.dark, .bb-app) .text-indigo-700, :is(html.dark, .bb-app) .text-indigo-600, :is(html.dark, .bb-app) .text-avion-700, :is(html.dark, .bb-app) .text-avion-600 { color: #9db8ff !important; }
-:is(html.dark, .bb-app) .text-emerald-900, :is(html.dark, .bb-app) .text-emerald-800, :is(html.dark, .bb-app) .text-emerald-700,
-:is(html.dark, .bb-app) .text-pine-800, :is(html.dark, .bb-app) .text-pine-700 { color: #7cd5b6 !important; }
-:is(html.dark, .bb-app) .text-amber-900, :is(html.dark, .bb-app) .text-amber-800, :is(html.dark, .bb-app) .text-amber-700,
-:is(html.dark, .bb-app) .text-gold-800, :is(html.dark, .bb-app) .text-gold-700 { color: #f3c05a !important; }
-:is(html.dark, .bb-app) .text-red-900, :is(html.dark, .bb-app) .text-red-800, :is(html.dark, .bb-app) .text-red-700, :is(html.dark, .bb-app) .text-red-600,
-:is(html.dark, .bb-app) .text-stamp-700, :is(html.dark, .bb-app) .text-stamp-600, :is(html.dark, .bb-app) .text-coral-700 { color: #f4ada3 !important; }
-:is(html.dark, .bb-app) .text-sky-900, :is(html.dark, .bb-app) .text-sky-800, :is(html.dark, .bb-app) .text-sky-700,
-:is(html.dark, .bb-app) .text-fuchsia-900, :is(html.dark, .bb-app) .text-fuchsia-800 { color: #8ed1ff !important; }
+html.dark .text-slate-900, html.dark .text-ink-900, html.dark .text-indigo-950 { color: #eaf0fb !important; }
+html.dark .text-slate-800, html.dark .text-ink-800 { color: #dce5f5 !important; }
+html.dark .text-slate-700, html.dark .text-ink-700 { color: #c3d0e6 !important; }
+html.dark .text-slate-600, html.dark .text-ink-600 { color: #9db0d1 !important; }
+html.dark .text-slate-500, html.dark .text-ink-500 { color: #8798b8 !important; }
+html.dark .text-slate-400, html.dark .text-ink-400 { color: #6f7f9e !important; }
+html.dark .text-indigo-900, html.dark .text-indigo-800, html.dark .text-avion-900, html.dark .text-avion-800 { color: #c9d8ff !important; }
+html.dark .text-indigo-700, html.dark .text-indigo-600, html.dark .text-avion-700, html.dark .text-avion-600 { color: #9db8ff !important; }
+html.dark .text-emerald-900, html.dark .text-emerald-800, html.dark .text-emerald-700,
+html.dark .text-pine-800, html.dark .text-pine-700 { color: #7cd5b6 !important; }
+html.dark .text-amber-900, html.dark .text-amber-800, html.dark .text-amber-700,
+html.dark .text-gold-800, html.dark .text-gold-700 { color: #f3c05a !important; }
+html.dark .text-red-900, html.dark .text-red-800, html.dark .text-red-700, html.dark .text-red-600,
+html.dark .text-stamp-700, html.dark .text-stamp-600, html.dark .text-coral-700 { color: #f4ada3 !important; }
+html.dark .text-sky-900, html.dark .text-sky-800, html.dark .text-sky-700,
+html.dark .text-fuchsia-900, html.dark .text-fuchsia-800 { color: #8ed1ff !important; }
 
-:is(html.dark, .bb-app) .border-slate-100, :is(html.dark, .bb-app) .border-ink-100, :is(html.dark, .bb-app) .divide-slate-100 > * + * { border-color: rgba(147, 170, 200, 0.1) !important; }
-:is(html.dark, .bb-app) .border-slate-200, :is(html.dark, .bb-app) .border-ink-200 { border-color: rgba(147, 170, 200, 0.18) !important; }
-:is(html.dark, .bb-app) .border-slate-300, :is(html.dark, .bb-app) .border-ink-300 { border-color: rgba(147, 170, 200, 0.28) !important; }
-:is(html.dark, .bb-app) .border-indigo-200, :is(html.dark, .bb-app) .border-avion-200, :is(html.dark, .bb-app) .border-avion-300 { border-color: rgba(127, 162, 255, 0.4) !important; }
-:is(html.dark, .bb-app) .border-emerald-200, :is(html.dark, .bb-app) .border-emerald-300 { border-color: rgba(71, 186, 150, 0.32) !important; }
-:is(html.dark, .bb-app) .border-amber-200, :is(html.dark, .bb-app) .border-gold-200 { border-color: rgba(239, 170, 54, 0.32) !important; }
-:is(html.dark, .bb-app) .border-red-200, :is(html.dark, .bb-app) .border-red-300 { border-color: rgba(235, 126, 111, 0.34) !important; }
-:is(html.dark, .bb-app) .border-sky-200, :is(html.dark, .bb-app) .border-fuchsia-200 { border-color: rgba(89, 182, 251, 0.32) !important; }
+html.dark .border-slate-100, html.dark .border-ink-100, html.dark .divide-slate-100 > * + * { border-color: rgba(147, 170, 200, 0.1) !important; }
+html.dark .border-slate-200, html.dark .border-ink-200 { border-color: rgba(147, 170, 200, 0.18) !important; }
+html.dark .border-slate-300, html.dark .border-ink-300 { border-color: rgba(147, 170, 200, 0.28) !important; }
+html.dark .border-indigo-200, html.dark .border-avion-200, html.dark .border-avion-300 { border-color: rgba(127, 162, 255, 0.4) !important; }
+html.dark .border-emerald-200, html.dark .border-emerald-300 { border-color: rgba(71, 186, 150, 0.32) !important; }
+html.dark .border-amber-200, html.dark .border-gold-200 { border-color: rgba(239, 170, 54, 0.32) !important; }
+html.dark .border-red-200, html.dark .border-red-300 { border-color: rgba(235, 126, 111, 0.34) !important; }
+html.dark .border-sky-200, html.dark .border-fuchsia-200 { border-color: rgba(89, 182, 251, 0.32) !important; }
 
-:is(html.dark, .bb-app) .hover\:bg-slate-50:hover { background-color: #18294d !important; }
-:is(html.dark, .bb-app) .hover\:bg-slate-100:hover { background-color: #1c2e55 !important; }
-:is(html.dark, .bb-app) .hover\:bg-indigo-50:hover { background-color: rgba(51, 102, 230, 0.22) !important; }
-:is(html.dark, .bb-app) .hover\:bg-red-50:hover { background-color: rgba(223, 84, 67, 0.18) !important; }
-:is(html.dark, .bb-app) .hover\:text-slate-900:hover, :is(html.dark, .bb-app) .hover\:text-slate-800:hover { color: #ffffff !important; }
-:is(html.dark, .bb-app) .hover\:border-avion-300:hover { border-color: rgba(127, 162, 255, 0.55) !important; }
+html.dark .hover\:bg-slate-50:hover { background-color: #18294d !important; }
+html.dark .hover\:bg-slate-100:hover { background-color: #1c2e55 !important; }
+html.dark .hover\:bg-indigo-50:hover { background-color: rgba(51, 102, 230, 0.22) !important; }
+html.dark .hover\:bg-red-50:hover { background-color: rgba(223, 84, 67, 0.18) !important; }
+html.dark .hover\:text-slate-900:hover, html.dark .hover\:text-slate-800:hover { color: #ffffff !important; }
+html.dark .hover\:border-avion-300:hover { border-color: rgba(127, 162, 255, 0.55) !important; }
 
-:is(html.dark, .bb-app) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-:is(html.dark, .bb-app) textarea,
-:is(html.dark, .bb-app) select {
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark textarea,
+html.dark select {
   background-color: #0e1b38 !important;
   color: #dce5f5 !important;
   border-color: rgba(147, 170, 200, 0.28) !important;
 }
-:is(html.dark, .bb-app) input::placeholder,
-:is(html.dark, .bb-app) textarea::placeholder { color: #6f7f9e !important; }
-:is(html.dark, .bb-app) .shadow-sm, :is(html.dark, .bb-app) .shadow-md, :is(html.dark, .bb-app) .shadow-lg { --tw-shadow-color: rgba(0, 0, 0, 0.45); }
-:is(html.dark, .bb-app) .bb-skeleton { background-color: #18294d !important; }
-:is(html.dark, .bb-app) .bb-skeleton::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent); }
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #6f7f9e !important; }
+html.dark .shadow-sm, html.dark .shadow-md, html.dark .shadow-lg { --tw-shadow-color: rgba(0, 0, 0, 0.45); }
+html.dark .bb-skeleton { background-color: #18294d !important; }
+html.dark .bb-skeleton::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent); }
 
 /* Inputs that sit inside a styled box (the hero search, the compare picker) stay see-through
    in dark mode instead of taking the dark input background above. */
-:is(html.dark, .bb-app) :is(input, select).bb-bare.bb-bare.bb-bare { background-color: transparent !important; }
+html.dark :is(input, select).bb-bare.bb-bare.bb-bare { background-color: transparent !important; }

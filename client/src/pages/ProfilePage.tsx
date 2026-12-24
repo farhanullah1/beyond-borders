@@ -85,7 +85,7 @@ export function ProfilePage({ user, onCompletionChange, onLogout }: ProfilePageP
       </section>
 
       {/* Section switcher */}
-      <div className="sticky top-[68px] z-20 -mx-4 bg-paper/95 px-4 dark:bg-[#0a1626]/95">
+      <div className="sticky top-14 z-20 -mx-4 bg-[color:var(--app-bg,#ffffff)] px-4 lg:top-0">
         <div className="flex gap-1 border-b border-slate-200" role="tablist" aria-label="Profile sections">
           {SECTIONS.map((s) => (
             <button

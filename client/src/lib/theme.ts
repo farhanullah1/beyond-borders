@@ -1,6 +1,6 @@
-// Light/dark theme. The choice is remembered on this device; until the person picks one,
-// the phone or computer's own setting is used. Storage can fail (private mode), so every
-// access is guarded.
+// Day (light: white and blue) or Night (dark navy). Day is the default; the person's choice is
+// remembered on this device (see public/theme-init.js). Storage can fail (private mode), so
+// every access is guarded.
 export type Theme = "light" | "dark";
 const KEY = "bb-theme";
 

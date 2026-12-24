@@ -123,14 +123,14 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
       {/* Only the dashboard label, no greeting or email (feedback spec). */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-[30px] font-extrabold text-white">Dashboard</h1>
+        <h1 className="text-[30px] font-extrabold text-[color:var(--app-text)]">Dashboard</h1>
         <div className="flex flex-[0_1_620px] flex-wrap items-center justify-end gap-2.5">
-          <form onSubmit={onSearch} role="search" className="flex min-h-[46px] flex-[1_1_280px] items-center gap-2.5 rounded-xl border border-[#26395F] bg-[#132242] px-3.5">
-            <Icon name="search" className="h-[18px] w-[18px] text-[#9DB0D1]" strokeWidth={2.2} />
+          <form onSubmit={onSearch} role="search" className="flex min-h-[46px] flex-[1_1_280px] items-center gap-2.5 rounded-xl border border-[color:var(--app-line)] bg-[color:var(--app-panel)] px-3.5">
+            <Icon name="search" className="h-[18px] w-[18px] text-[color:var(--app-muted)]" strokeWidth={2.2} />
             <label htmlFor="dash-q" className="sr-only">Search scholarships</label>
-            <input id="dash-q" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search scholarships" className="bb-bare min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-[#EAF0FB] placeholder:text-[#8798B8] focus:outline-none focus:ring-0" />
+            <input id="dash-q" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search scholarships" className="bb-bare min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-[color:var(--app-text)] placeholder:text-[color:var(--app-faint)] focus:outline-none focus:ring-0" />
           </form>
-          <Link to="/assistant" className="flex min-h-[46px] items-center gap-2 rounded-xl bg-[#5AB0FF] px-4 text-sm font-extrabold text-[#0B1630] hover:bg-[#7CC2FF]">
+          <Link to="/assistant" className="flex min-h-[46px] items-center gap-2 rounded-xl bg-[color:var(--app-btn)] px-4 text-sm font-extrabold text-[color:var(--app-btn-text)] hover:bg-[color:var(--app-btn-hover)]">
             <Icon name="chat" className="h-4 w-4" strokeWidth={2.2} /> Ask the assistant
           </Link>
         </div>
@@ -138,11 +138,11 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
 
       {completionPercent < 100 && (
         <div className="bb-d-panel flex flex-wrap items-center justify-between gap-4 px-5 py-4">
-          <p className="flex items-center gap-3 text-sm text-[#C3D0E6]">
+          <p className="flex items-center gap-3 text-sm text-[color:var(--app-text-3)]">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFC24D] text-sm font-extrabold text-[#0B1630]">{completionPercent}%</span>
             Finish your profile so matches can check your grades, subject and English score.
           </p>
-          <Link to="/profile" className="flex min-h-[44px] items-center rounded-xl border border-[#3A5285] px-4 text-sm font-bold text-white hover:bg-[#1C2E55]">Complete profile</Link>
+          <Link to="/profile" className="flex min-h-[44px] items-center rounded-xl border border-[color:var(--app-line-strong)] px-4 text-sm font-bold text-[color:var(--app-text)] hover:bg-[color:var(--app-row-hover)]">Complete profile</Link>
         </div>
       )}
 
@@ -162,14 +162,14 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
               const check = !good && m.match.score >= 50;
               const reason = good ? m.match.met.slice(0, 2).join(". ") || m.match.needs_confirmation[0] : m.match.not_met[0] ?? m.match.needs_confirmation[0] ?? m.match.met[0];
               return (
-                <Link key={m.id} to={`/scholarships/${m.id}`} className="bb-d-row flex flex-col gap-1.5 p-3.5 transition-colors hover:bg-[#1C2E55]">
+                <Link key={m.id} to={`/scholarships/${m.id}`} className="bb-d-row flex flex-col gap-1.5 p-3.5 transition-colors hover:bg-[color:var(--app-row-hover)]">
                   <span className="flex items-start justify-between gap-3">
-                    <span className="font-bold leading-snug text-white">{shortName(m.name)}</span>
-                    <span className={`shrink-0 whitespace-nowrap text-xs font-extrabold ${good ? "text-[#6FE3B6]" : check ? "text-[#FFD27A]" : "text-[#9DB0D1]"}`}>
+                    <span className="font-bold leading-snug text-[color:var(--app-text)]">{shortName(m.name)}</span>
+                    <span className={`shrink-0 whitespace-nowrap text-xs font-extrabold ${good ? "text-[color:var(--app-good)]" : check ? "text-[color:var(--app-warn)]" : "text-[color:var(--app-muted)]"}`}>
                       {good ? "Good fit" : check ? "Check first" : "Unlikely"}
                     </span>
                   </span>
-                  <span className="line-clamp-2 text-[13px] leading-relaxed text-[#9DB0D1]">{reason}</span>
+                  <span className="line-clamp-2 text-[13px] leading-relaxed text-[color:var(--app-muted)]">{reason}</span>
                 </Link>
               );
             })
@@ -187,7 +187,7 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
             <>
               <div className="flex items-center gap-4">
                 <Ring done={docStats.ready.length} total={docStats.total} />
-                <p className="text-sm leading-relaxed text-[#C3D0E6]">
+                <p className="text-sm leading-relaxed text-[color:var(--app-text-3)]">
                   {docStats.ready.length === docStats.total
                     ? "Every document is ready. Well done."
                     : `${docStats.ready.length} of ${docStats.total} documents are ready. ${docStats.rest[0] ? `Next: ${docStats.rest[0].title}.` : ""}`}
@@ -195,15 +195,15 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
               </div>
               <ul className="flex flex-col text-sm">
                 {docStats.ready.length > 0 && (
-                  <li className="flex justify-between gap-3 border-b border-[#26395F] py-2">
-                    <span className="min-w-0 truncate text-[#DCE5F5]">{docStats.ready.map((d) => d.title).join(", ")}</span>
-                    <span className="shrink-0 font-bold text-[#6FE3B6]">Ready</span>
+                  <li className="flex justify-between gap-3 border-b border-[color:var(--app-line)] py-2">
+                    <span className="min-w-0 truncate text-[color:var(--app-text-2)]">{docStats.ready.map((d) => d.title).join(", ")}</span>
+                    <span className="shrink-0 font-bold text-[color:var(--app-good)]">Ready</span>
                   </li>
                 )}
                 {docStats.rest.slice(0, 3).map((d, i, arr) => (
-                  <li key={d.doc_type} className={`flex justify-between gap-3 py-2 ${i < arr.length - 1 ? "border-b border-[#26395F]" : ""}`}>
-                    <span className="min-w-0 truncate text-[#DCE5F5]">{d.title}</span>
-                    <span className={`shrink-0 font-bold ${d.progress?.status === "In progress" ? "text-[#FFD27A]" : "text-[#FF9C8C]"}`}>{d.progress?.status ?? "Not started"}</span>
+                  <li key={d.doc_type} className={`flex justify-between gap-3 py-2 ${i < arr.length - 1 ? "border-b border-[color:var(--app-line)]" : ""}`}>
+                    <span className="min-w-0 truncate text-[color:var(--app-text-2)]">{d.title}</span>
+                    <span className={`shrink-0 font-bold ${d.progress?.status === "In progress" ? "text-[color:var(--app-warn)]" : "text-[color:var(--app-bad)]"}`}>{d.progress?.status ?? "Not started"}</span>
                   </li>
                 ))}
               </ul>
@@ -220,14 +220,14 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
             <Empty icon="clock" text="No deadlines yet. Save a scholarship or add an application and countdowns appear here." to="/scholarships" cta="Find scholarships" />
           ) : (
             deadlines.slice(0, 3).map((d, i) => (
-              <Link key={d.key} to={d.to} className="bb-d-row flex items-center gap-3.5 p-3 transition-colors hover:bg-[#1C2E55]">
-                <span className={`flex h-[52px] w-[52px] shrink-0 flex-col items-center justify-center rounded-xl leading-none ${i === 0 && d.days <= 21 ? "bg-[#FF7A66] text-[#0B1630]" : "bg-[#26395F] text-[#EAF0FB]"}`}>
+              <Link key={d.key} to={d.to} className="bb-d-row flex items-center gap-3.5 p-3 transition-colors hover:bg-[color:var(--app-row-hover)]">
+                <span className={`flex h-[52px] w-[52px] shrink-0 flex-col items-center justify-center rounded-xl leading-none ${i === 0 && d.days <= 21 ? "bg-[#FF7A66] text-[#0B1630]" : "bg-[color:var(--app-chip)] text-[color:var(--app-text)]"}`}>
                   <span className="text-xl font-extrabold">{dayOf(d.date).getDate()}</span>
                   <span className="mt-0.5 text-[11px] font-extrabold">{MONTHS[dayOf(d.date).getMonth()]}</span>
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate font-bold text-white">{d.title}</span>
-                  <span className={`block truncate text-[13px] ${d.days <= 21 ? "text-[#FFB3A8]" : "text-[#9DB0D1]"}`}>{daysText(d.days)}, {d.sub}</span>
+                  <span className="block truncate font-bold text-[color:var(--app-text)]">{d.title}</span>
+                  <span className={`block truncate text-[13px] ${d.days <= 21 ? "text-[color:var(--app-bad)]" : "text-[color:var(--app-muted)]"}`}>{daysText(d.days)}, {d.sub}</span>
                 </span>
               </Link>
             ))
@@ -239,9 +239,9 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
         {/* Applications */}
         <section className="bb-d-panel flex min-w-0 flex-[2_1_560px] flex-col gap-4 p-5 md:p-6" aria-labelledby="h-apps" data-tone="sky">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="h-apps" className="flex items-center gap-2.5 text-[17px] font-extrabold text-white">
+            <h2 id="h-apps" className="flex items-center gap-2.5 text-[17px] font-extrabold text-[color:var(--app-text)]">
               <span className="bb-d-dot bg-[#5AB0FF]" aria-hidden="true" /> Applications
-              {apps && <span className="text-sm font-semibold text-[#9DB0D1]">{apps.metrics.total}</span>}
+              {apps && <span className="text-sm font-semibold text-[color:var(--app-muted)]">{apps.metrics.total}</span>}
             </h2>
             <HeadingButton to="/tracker" tone="sky">{apps?.data.length ? "Open tracker" : "Add application"}</HeadingButton>
           </div>
@@ -250,31 +250,31 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
           ) : appRows.length === 0 ? (
             <Empty icon="list" text="No applications yet. Add the universities you are applying to and track every step." to="/tracker" cta="Add an application" />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#26395F]">
+            <div className="overflow-x-auto rounded-xl border border-[color:var(--app-line)]">
               <table className="w-full min-w-[640px] border-separate border-spacing-0 text-sm">
                 <thead>
-                  <tr className="text-left text-xs font-bold text-[#9DB0D1]">
-                    <th scope="col" className="w-[34%] border-b border-[#26395F] bg-[#101D3A] px-4 py-3">Application</th>
-                    <th scope="col" className="w-[19%] border-b border-[#26395F] bg-[#101D3A] px-4 py-3">Status</th>
-                    <th scope="col" className="w-[31%] border-b border-[#26395F] bg-[#101D3A] px-4 py-3">Next step</th>
-                    <th scope="col" className="w-[16%] border-b border-[#26395F] bg-[#101D3A] px-4 py-3">Due</th>
+                  <tr className="text-left text-xs font-bold text-[color:var(--app-muted)]">
+                    <th scope="col" className="w-[34%] border-b border-[color:var(--app-line)] bg-[color:var(--app-sunk)] px-4 py-3">Application</th>
+                    <th scope="col" className="w-[19%] border-b border-[color:var(--app-line)] bg-[color:var(--app-sunk)] px-4 py-3">Status</th>
+                    <th scope="col" className="w-[31%] border-b border-[color:var(--app-line)] bg-[color:var(--app-sunk)] px-4 py-3">Next step</th>
+                    <th scope="col" className="w-[16%] border-b border-[color:var(--app-line)] bg-[color:var(--app-sunk)] px-4 py-3">Due</th>
                   </tr>
                 </thead>
                 <tbody>
                   {appRows.map((a, i) => {
-                    const last = i === appRows.length - 1 ? "" : "border-b border-[#26395F]";
+                    const last = i === appRows.length - 1 ? "" : "border-b border-[color:var(--app-line)]";
                     const urgent = a.days_left != null && a.days_left >= 0 && a.days_left <= 14 && !["Submitted", "Under Review", "Interview", "Accepted", "Rejected"].includes(a.status);
                     return (
                       <tr key={a.id}>
-                        <th scope="row" className={`px-4 py-3.5 text-left align-middle font-bold text-white ${last}`}>
+                        <th scope="row" className={`px-4 py-3.5 text-left align-middle font-bold text-[color:var(--app-text)] ${last}`}>
                           <Link to="/tracker" className="hover:underline">{a.university_name}</Link>
-                          <span className="block text-xs font-medium text-[#9DB0D1]">{a.program_name}</span>
+                          <span className="block text-xs font-medium text-[color:var(--app-muted)]">{a.program_name}</span>
                         </th>
                         <td className={`px-4 py-3.5 align-middle ${last}`}>
                           <StatusChip status={a.status} />
                         </td>
-                        <td className={`px-4 py-3.5 align-middle text-[#C3D0E6] ${last}`}>{nextStep(a)}</td>
-                        <td className={`whitespace-nowrap px-4 py-3.5 align-middle font-bold ${urgent ? "text-[#FFB3A8]" : "text-white"} ${last}`}>
+                        <td className={`px-4 py-3.5 align-middle text-[color:var(--app-text-3)] ${last}`}>{nextStep(a)}</td>
+                        <td className={`whitespace-nowrap px-4 py-3.5 align-middle font-bold ${urgent ? "text-[color:var(--app-bad)]" : "text-[color:var(--app-text)]"} ${last}`}>
                           {a.application_deadline ? fmtDate(a.application_deadline) : "Not set"}
                         </td>
                       </tr>
@@ -287,24 +287,24 @@ export function DashboardPage({ completionPercent }: DashboardPageProps) {
         </section>
 
         {/* Assistant */}
-        <section className="flex min-w-0 flex-[1_1_320px] flex-col gap-3.5 rounded-[18px] border border-[#2A4A80] bg-[linear-gradient(160deg,#173A6E_0%,#132242_70%)] p-5 md:p-6" aria-labelledby="h-ask">
-          <h2 id="h-ask" className="flex items-center gap-2.5 text-[17px] font-extrabold text-white">
+        <section className="flex min-w-0 flex-[1_1_320px] flex-col gap-3.5 rounded-[18px] border border-[color:var(--app-ask-line)] bg-[image:var(--app-ask-grad)] p-5 md:p-6" aria-labelledby="h-ask">
+          <h2 id="h-ask" className="flex items-center gap-2.5 text-[17px] font-extrabold text-[color:var(--app-text)]">
             <span className="bb-d-dot bg-[#5AB0FF]" aria-hidden="true" /> Assistant
           </h2>
-          <p className="max-w-[92%] self-start rounded-[14px] rounded-bl-[4px] border border-[#26395F] bg-[#0E1B38] px-3.5 py-3 text-sm leading-relaxed text-[#DCE5F5]">
+          <p className="max-w-[92%] self-start rounded-[14px] rounded-bl-[4px] border border-[color:var(--app-line)] bg-[color:var(--app-bubble)] px-3.5 py-3 text-sm leading-relaxed text-[color:var(--app-text-2)]">
             Ask about scholarships, visas or universities{country ? ` in ${country.name}` : ""}. I answer from Beyond Borders' records and link the official page.
           </p>
           <div className="flex flex-wrap gap-2">
             {askIdeas.map((q) => (
-              <Link key={q} to={`/assistant?q=${encodeURIComponent(q)}`} className="flex min-h-[36px] items-center rounded-full border border-[#3A5285] px-3 text-xs font-bold text-[#DCE5F5] hover:bg-[#1C2E55]">
+              <Link key={q} to={`/assistant?q=${encodeURIComponent(q)}`} className="flex min-h-[36px] items-center rounded-full border border-[color:var(--app-line-strong)] px-3 text-xs font-bold text-[color:var(--app-text-2)] hover:bg-[color:var(--app-row-hover)]">
                 {q}
               </Link>
             ))}
           </div>
-          <form onSubmit={onAsk} className="mt-auto flex items-center gap-2 rounded-xl border border-[#26395F] bg-[#0E1B38] py-1.5 pl-3.5 pr-1.5">
+          <form onSubmit={onAsk} className="mt-auto flex items-center gap-2 rounded-xl border border-[color:var(--app-line)] bg-[color:var(--app-bubble)] py-1.5 pl-3.5 pr-1.5">
             <label htmlFor="dash-ask" className="sr-only">Ask a question</label>
-            <input id="dash-ask" value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Ask about your plan" className="bb-bare min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-[#EAF0FB] placeholder:text-[#8798B8] focus:outline-none focus:ring-0" />
-            <button type="submit" aria-label="Send" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[9px] bg-[#5AB0FF] text-[#0B1630] hover:bg-[#7CC2FF]">
+            <input id="dash-ask" value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Ask about your plan" className="bb-bare min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-[color:var(--app-text)] placeholder:text-[color:var(--app-faint)] focus:outline-none focus:ring-0" />
+            <button type="submit" aria-label="Send" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[9px] bg-[color:var(--app-btn)] text-[color:var(--app-btn-text)] hover:bg-[color:var(--app-btn-hover)]">
               <Icon name="arrow" className="h-4 w-4" strokeWidth={2.6} />
             </button>
           </form>
@@ -353,17 +353,17 @@ function YearAhead({ country, visa, deadlines, docsLeft, destination }: { countr
   return (
     <section className="bb-d-panel flex flex-col gap-4 p-5 md:p-6" aria-labelledby="h-year">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h2 id="h-year" className="text-[19px] font-extrabold text-white">The year ahead</h2>
-        <span className="text-sm text-[#9DB0D1]">
+        <h2 id="h-year" className="text-[19px] font-extrabold text-[color:var(--app-text)]">The year ahead</h2>
+        <span className="text-sm text-[color:var(--app-muted)]">
           {country && intake ? `${country.name}, ${intake.name.toLowerCase()} starting ${intake.study_start ?? ""}`.trim() : destination ? destination : (
-            <Link to="/profile" className="font-semibold text-[#7CC2FF] hover:underline">Choose a destination in your profile to see intakes and visa timing</Link>
+            <Link to="/profile" className="font-semibold text-[color:var(--app-accent)] hover:underline">Choose a destination in your profile to see intakes and visa timing</Link>
           )}
         </span>
       </div>
       <div className="overflow-x-auto">
         <div className="relative z-0 grid min-w-[860px] grid-cols-11 gap-y-2.5" role="list" aria-label="Plan by month">
           {months.map((m, i) => (
-            <span key={m + i} className={`text-xs font-bold ${i === 0 ? "text-white" : "text-[#9DB0D1]"}`} style={{ gridRow: 1, gridColumn: i + 1 }}>
+            <span key={m + i} className={`text-xs font-bold ${i === 0 ? "text-[color:var(--app-text)]" : "text-[color:var(--app-muted)]"}`} style={{ gridRow: 1, gridColumn: i + 1 }}>
               {m}
             </span>
           ))}
@@ -390,7 +390,7 @@ function YearAhead({ country, visa, deadlines, docsLeft, destination }: { countr
             </div>
           )}
           {visaFrom != null && visaTo != null && visaTo >= visaFrom && visaTo < COLS && (
-            <div role="listitem" className={`${bar} border-[1.5px] border-[#9DB0D1] py-1.5 text-[#EAF0FB]`} style={{ gridRow: 5, gridColumn: `${visaFrom + 1} / ${visaTo + 2}` }}>
+            <div role="listitem" className={`${bar} border-[1.5px] border-[color:var(--app-visa-line)] py-1.5 text-[color:var(--app-text)]`} style={{ gridRow: 5, gridColumn: `${visaFrom + 1} / ${visaTo + 2}` }}>
               {visaText}
             </div>
           )}
@@ -399,10 +399,10 @@ function YearAhead({ country, visa, deadlines, docsLeft, destination }: { countr
               Classes
             </div>
           )}
-          <div aria-hidden="true" className="absolute bottom-0 top-[22px] -z-10 w-[2px] bg-white/70" style={{ left: `${(today / COLS) * 100}%` }} />
+          <div aria-hidden="true" className="absolute bottom-0 top-[22px] -z-10 w-[2px] bg-[color:var(--app-today)]" style={{ left: `${(today / COLS) * 100}%` }} />
         </div>
       </div>
-      {marks.size === 0 && !country && <p className="text-sm text-[#9DB0D1]">Save scholarships or add applications to see their deadlines here.</p>}
+      {marks.size === 0 && !country && <p className="text-sm text-[color:var(--app-muted)]">Save scholarships or add applications to see their deadlines here.</p>}
     </section>
   );
 }
@@ -412,10 +412,10 @@ function YearAhead({ country, visa, deadlines, docsLeft, destination }: { countr
 function PanelHead({ id, dot, title, link }: { id: string; dot: string; title: string; link: { to: string; label: string } }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <h2 id={id} className="flex items-center gap-2.5 text-[17px] font-extrabold text-white">
+      <h2 id={id} className="flex items-center gap-2.5 text-[17px] font-extrabold text-[color:var(--app-text)]">
         <span className="bb-d-dot" style={{ backgroundColor: dot }} aria-hidden="true" /> {title}
       </h2>
-      <Link to={link.to} className="text-[13px] font-bold text-[#7CC2FF] hover:underline">{link.label}</Link>
+      <Link to={link.to} className="text-[13px] font-bold text-[color:var(--app-accent)] hover:underline">{link.label}</Link>
     </div>
   );
 }
@@ -425,9 +425,9 @@ function Ring({ done, total }: { done: number; total: number }) {
   const part = total ? (done / total) * c : 0;
   return (
     <svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label={`${done} of ${total} documents ready`} className="shrink-0">
-      <circle cx="42" cy="42" r="34" fill="none" stroke="#26395F" strokeWidth="10" />
+      <circle cx="42" cy="42" r="34" fill="none" style={{ stroke: "var(--app-line)" }} strokeWidth="10" />
       <circle cx="42" cy="42" r="34" fill="none" stroke="#FFC24D" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${part} ${c - part}`} transform="rotate(-90 42 42)" />
-      <text x="42" y="47" textAnchor="middle" fontSize="17" fontWeight="800" fill="#EAF0FB" fontFamily="Manrope Variable, Manrope, sans-serif">
+      <text x="42" y="47" textAnchor="middle" fontSize="17" fontWeight="800" style={{ fill: "var(--app-text)" }} fontFamily="Manrope Variable, Manrope, sans-serif">
         {done}/{total}
       </text>
     </svg>
@@ -435,14 +435,14 @@ function Ring({ done, total }: { done: number; total: number }) {
 }
 
 const STATUS_COLOURS: Record<string, string> = {
-  Planning: "bg-[rgba(157,176,209,0.16)] text-[#C3D0E6]",
-  "Documents Pending": "bg-[rgba(255,194,77,0.16)] text-[#FFD27A]",
-  "Ready to Apply": "bg-[rgba(69,212,158,0.16)] text-[#6FE3B6]",
-  Submitted: "bg-[rgba(90,176,255,0.16)] text-[#8ED1FF]",
-  "Under Review": "bg-[rgba(90,176,255,0.16)] text-[#8ED1FF]",
-  Interview: "bg-[rgba(90,176,255,0.22)] text-[#B3DCFF]",
-  Accepted: "bg-[rgba(69,212,158,0.24)] text-[#6FE3B6]",
-  Rejected: "bg-[rgba(255,122,102,0.16)] text-[#FF9C8C]",
+  Planning: "bg-[rgba(157,176,209,0.16)] text-[color:var(--app-text-3)]",
+  "Documents Pending": "bg-[rgba(255,194,77,0.16)] text-[color:var(--app-warn)]",
+  "Ready to Apply": "bg-[rgba(69,212,158,0.16)] text-[color:var(--app-good)]",
+  Submitted: "bg-[rgba(90,176,255,0.16)] text-[color:var(--app-info)]",
+  "Under Review": "bg-[rgba(90,176,255,0.16)] text-[color:var(--app-info)]",
+  Interview: "bg-[rgba(90,176,255,0.22)] text-[color:var(--app-info)]",
+  Accepted: "bg-[rgba(69,212,158,0.24)] text-[color:var(--app-good)]",
+  Rejected: "bg-[rgba(255,122,102,0.16)] text-[color:var(--app-bad)]",
 };
 
 function StatusChip({ status }: { status: string }) {
@@ -462,7 +462,7 @@ function Loading({ rows }: { rows: number }) {
   return (
     <div className="flex flex-col gap-2.5" aria-hidden="true">
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="h-14 animate-pulse rounded-xl bg-[#18294D]" />
+        <div key={i} className="h-14 animate-pulse rounded-xl bg-[color:var(--app-row)]" />
       ))}
     </div>
   );
@@ -470,12 +470,12 @@ function Loading({ rows }: { rows: number }) {
 
 function Empty({ icon, text, to, cta }: { icon: IconName; text: string; to: string; cta: string }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#3A5285] p-5 text-center">
-      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1C2E55] text-[#7CC2FF]">
+    <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[color:var(--app-line-strong)] p-5 text-center">
+      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[color:var(--app-active)] text-[color:var(--app-accent)]">
         <Icon name={icon} />
       </span>
-      <p className="max-w-xs text-sm text-[#C3D0E6]">{text}</p>
-      <Link to={to} className="text-sm font-bold text-[#7CC2FF] hover:underline">{cta}</Link>
+      <p className="max-w-xs text-sm text-[color:var(--app-text-3)]">{text}</p>
+      <Link to={to} className="text-sm font-bold text-[color:var(--app-accent)] hover:underline">{cta}</Link>
     </div>
   );
 }
