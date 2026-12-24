@@ -5,6 +5,7 @@ import { DeadlineBadge, MatchLabel } from "../components/ScholarshipBits";
 import { ProgressRing } from "../components/ui/Motion";
 import { FLAGS } from "../lib/countryMeta";
 import { VerificationBadge } from "../components/VerificationBadge";
+import { PageHeader } from "../components/ui/Heading";
 
 type Row = Scholarship & { match?: ScholarshipMatch };
 
@@ -136,12 +137,9 @@ export function ScholarshipsPage({ user }: { user: User | null }) {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero" data-tone="gold">
-        <h1>Find funding for your studies</h1>
-        <p className="mt-2 max-w-2xl text-sm md:text-base">
-          Open and upcoming scholarships, with deadlines and an eligibility check based on your profile.
-        </p>
-      </header>
+      <PageHeader tone="gold" icon="wallet" title="Find funding for your studies">
+        <p>Open and upcoming scholarships, with deadlines and an eligibility check based on your profile.</p>
+      </PageHeader>
 
       {user ? (
         <div className="flex gap-1 border-b border-slate-200" role="tablist" aria-label="Scholarship view">

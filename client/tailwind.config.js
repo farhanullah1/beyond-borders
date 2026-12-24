@@ -1,15 +1,15 @@
 /** @type {import('tailwindcss').Config} */
 
-// Beyond Borders colours: Oxford navy for text, scholar blue for actions, laurel gold for
-// highlights, teal for good news and coral for deadlines. The old indigo/violet/fuchsia names
-// are remapped here so no purple can slip back in.
+// Beyond Borders colours ("Search and compare"): deep ink navy for text, cobalt blue for
+// actions, sunny yellow for highlights, green for good news and coral red for deadlines.
+// The old indigo/violet/fuchsia names are remapped here so no purple can slip back in.
 const ink = {
-  50: "#F5F7FA", 100: "#EDF1F6", 200: "#DCE3EC", 300: "#C3CDDA", 400: "#93A1B5",
-  500: "#66758C", 600: "#4B5A71", 700: "#33445E", 800: "#1E3150", 900: "#0F2547", 950: "#0A1A33",
+  50: "#F4F7FC", 100: "#EAF0F8", 200: "#DCE4EF", 300: "#C5D0E0", 400: "#94A2BA",
+  500: "#66748E", 600: "#4A5874", 700: "#34425E", 800: "#1E2C48", 900: "#0E1A33", 950: "#08112A",
 };
 const avion = {
-  50: "#EEF3FF", 100: "#DCE6FE", 200: "#BFD0FC", 300: "#93B0F8", 400: "#5F88F0",
-  500: "#3366E6", 600: "#1E4FD1", 700: "#1A40AC", 800: "#1B378A", 900: "#1C326F", 950: "#141F44",
+  50: "#EEF3FF", 100: "#DDE7FF", 200: "#BFD1FF", 300: "#93B2FF", 400: "#5E8BF8",
+  500: "#3A6CEE", 600: "#1F55E0", 700: "#1A45BE", 800: "#183A97", 900: "#1A3478", 950: "#13204A",
 };
 const harbor = {
   50: "#EFF4FB", 100: "#DCE7F5", 200: "#BACFEA", 300: "#8AAFDA", 400: "#5888C6",
@@ -21,15 +21,15 @@ const sky = {
 };
 const stamp = {
   50: "#FDF3F2", 100: "#FCE5E2", 200: "#F9CFC9", 300: "#F4ADA3", 400: "#EB7E6F",
-  500: "#DF5443", 600: "#D33A2C", 700: "#AD2D21", 800: "#8F291F", 900: "#772820", 950: "#40110C",
+  500: "#E0563F", 600: "#C4321F", 700: "#B42318", 800: "#8F291F", 900: "#772820", 950: "#40110C",
 };
 const gold = {
-  50: "#FEF8EC", 100: "#FCEDCB", 200: "#F8D993", 300: "#F3C05A", 400: "#EDB043", 500: "#E3A12F",
-  600: "#CC7A16", 700: "#A95815", 800: "#894518", 900: "#713917", 950: "#411C08",
+  50: "#FFF8E6", 100: "#FFEFC2", 200: "#FFE08A", 300: "#FFD45E", 400: "#FFC53D", 500: "#F5B320",
+  600: "#D99207", 700: "#9A5B06", 800: "#7E4A0B", 900: "#683D0E", 950: "#3B2005",
 };
 const pine = {
-  50: "#EEFBF5", 100: "#D6F4E6", 200: "#B0E8D1", 300: "#7CD5B6", 400: "#47BA96", 500: "#259F7D",
-  600: "#178064", 700: "#147A5C", 800: "#135443", 900: "#124538", 950: "#072720",
+  50: "#ECFAF2", 100: "#D3F3E1", 200: "#A9E6C4", 300: "#74D3A1", 400: "#3FBB7B", 500: "#12A150",
+  600: "#0B7A3B", 700: "#096B33", 800: "#0D5E31", 900: "#0D4D29", 950: "#052A15",
 };
 
 export default {
@@ -50,17 +50,20 @@ export default {
         red: stamp,
         amber: gold,
         emerald: pine,
-        paper: "#F6F8FC",
+        paper: "#FFFFFF",
         coral: stamp,
       },
       fontFamily: {
-        sans: ['"Figtree Variable"', "ui-sans-serif", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
-        display: ['"Fraunces Variable"', "Georgia", '"Times New Roman"', "serif"],
+        sans: ['"Plus Jakarta Sans Variable"', "ui-sans-serif", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
+        // Headings use the same family, heavier and tighter (no serif any more).
+        display: ['"Plus Jakarta Sans Variable"', "ui-sans-serif", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
+        app: ['"Manrope Variable"', "ui-sans-serif", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
       },
       boxShadow: {
         // One soft, slightly blue shadow for things that float (menus, dialogs); cards use borders.
-        float: "0 12px 32px -12px rgba(15, 39, 66, 0.25), 0 2px 6px -2px rgba(15, 39, 66, 0.08)",
-        card: "0 1px 0 rgba(15, 37, 71, 0.03), 0 10px 24px -18px rgba(15, 37, 71, 0.35)",
+        float: "0 12px 32px -12px rgba(14, 26, 51, 0.25), 0 2px 6px -2px rgba(14, 26, 51, 0.08)",
+        card: "0 1px 0 rgba(14, 26, 51, 0.03), 0 10px 24px -18px rgba(14, 26, 51, 0.35)",
+        search: "0 24px 48px -28px rgba(14, 26, 51, 0.35)",
       },
     },
   },

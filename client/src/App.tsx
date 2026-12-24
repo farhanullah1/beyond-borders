@@ -134,7 +134,7 @@ export function App() {
             }
           />
           {/* Explore: countries (with world map), universities and professors on one page */}
-          <Route path="/explore" element={<ExplorePage />} />
+          <Route path="/explore" element={<ExplorePage user={user} />} />
           <Route path="/compare" element={<ComparePage />} />
           {/* Module 2: public, no login needed */}
           <Route path="/countries" element={<Navigate to="/explore?tab=countries" replace />} />

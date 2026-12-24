@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError, api, type DocumentDraft, type DocumentGuide, type User } from "../api/client";
+import { PageHeader } from "../components/ui/Heading";
 
 const STATUS_TONE: Record<string, string> = {
   "Not started": "bg-slate-100 text-slate-700",
@@ -220,13 +221,12 @@ export function DocumentsPage({ user }: { user: User | null }) {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero" data-tone="green">
-        <h1>Prepare your documents</h1>
-        <p className="mt-2 max-w-2xl text-sm md:text-base">
+      <PageHeader tone="green" icon="file" title="Prepare your documents">
+        <p>
           What each document needs, what to avoid, and help writing the ones you write yourself.
           {user ? ` ${readyCount} of ${docs.length} ready.` : " Log in to track your progress."}
         </p>
-      </header>
+      </PageHeader>
 
       {error && <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
 

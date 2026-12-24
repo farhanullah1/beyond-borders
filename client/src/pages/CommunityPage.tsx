@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type CommunityFilters, type CommunityPostSummary, type User } from "../api/client";
+import { HeadingButton, PageHeader } from "../components/ui/Heading";
 
 const SORT_LABELS: Record<string, string> = { recent: "Most recent", helpful: "Most helpful", unanswered: "Unanswered" };
 
@@ -81,20 +82,14 @@ export function CommunityPage({ user }: { user: User | null }) {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-tone="blue">
-        <div>
-          <h1>Ask students who've been there</h1>
-          <p className="mt-1 max-w-2xl text-sm">
-            Questions, experiences and warnings from other students. Moderated to keep out scams and false promises.
-          </p>
-        </div>
-        <Link
-          to={user ? "/community/new" : "/login"}
-          className="bb-hero-btn"
-        >
-          {user ? "+ Start a discussion" : "Log in to post"}
-        </Link>
-      </header>
+      <PageHeader
+        tone="blue"
+        icon="users"
+        title="Ask students who've been there"
+        actions={<HeadingButton to={user ? "/community/new" : "/login"} tone="blue">{user ? "Start a discussion" : "Log in to post"}</HeadingButton>}
+      >
+        <p>Questions, experiences and warnings from other students. Moderated to keep out scams and false promises.</p>
+      </PageHeader>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4 md:p-5" aria-label="Filters">
         <form onSubmit={onSearch} className="flex gap-2">

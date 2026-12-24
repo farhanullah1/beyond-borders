@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type University } from "../api/client";
+import { PageHeader } from "../components/ui/Heading";
 
 export function UniversityMark({ initials, large = false }: { initials: string; large?: boolean }) {
   return (
@@ -58,12 +59,9 @@ export function UniversitiesPage() {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero" data-tone="sky">
-        <h1>Find universities</h1>
-        <p className="mt-2 max-w-2xl text-sm md:text-base">
-          Browse universities in our study destinations and go straight to their official websites.
-        </p>
-      </header>
+      <PageHeader tone="sky" icon="building" title="Find universities">
+        <p>Browse universities in our study destinations and go straight to their official websites.</p>
+      </PageHeader>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4 md:p-5" aria-label="Filters">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">

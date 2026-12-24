@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, type User, type VisaGuide, type VisaItem, type VisaSummary } from "../api/client";
 import { VerificationBadge } from "../components/VerificationBadge";
+import { PageHeader } from "../components/ui/Heading";
 
 function money(amount: number, currency: string) {
   try {
@@ -154,12 +155,9 @@ export function VisaPage({ user }: { user: User | null }) {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero" data-tone="red">
-        <h1>Get your student visa sorted</h1>
-        <p className="mt-2 max-w-2xl text-sm md:text-base">
-          What each country asks for, how much money you need to show, and a checklist from application to arrival.
-        </p>
-      </header>
+      <PageHeader tone="red" icon="shield" title="Get your student visa sorted">
+        <p>What each country asks for, how much money you need to show, and a checklist from application to arrival.</p>
+      </PageHeader>
 
       <nav aria-label="Countries" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {list.map((g) => {

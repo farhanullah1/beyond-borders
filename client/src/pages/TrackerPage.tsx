@@ -8,6 +8,7 @@ import {
   type University,
 } from "../api/client";
 import { ApplicationEditor } from "../components/ApplicationEditor";
+import { HeadingButton, PageHeader } from "../components/ui/Heading";
 
 const URGENCY: Record<Application["urgency"], { tone: string; text: (d: number | null) => string } | null> = {
   none: null,
@@ -153,20 +154,14 @@ export function TrackerPage() {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-tone="green">
-        <div>
-          <h1>My applications</h1>
-          <p className="mt-1 text-sm">Every application, deadline and document in one place.</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setEditing("new")}
-          disabled={!options}
-          className="bb-hero-btn"
-        >
-          + Add application
-        </button>
-      </header>
+      <PageHeader
+        tone="green"
+        icon="list"
+        title="My applications"
+        actions={<HeadingButton onClick={() => setEditing("new")} disabled={!options} tone="green">Add application</HeadingButton>}
+      >
+        <p>Every application, deadline and document in one place.</p>
+      </PageHeader>
 
       {error && (
         <div className="flex items-start justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">

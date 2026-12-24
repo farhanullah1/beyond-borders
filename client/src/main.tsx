@@ -1,7 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/figtree";
-import "@fontsource-variable/fraunces/opsz.css";
+// Plus Jakarta Sans for the public site, Manrope for the student's own area (dashboard,
+// applications, documents, profile).
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/manrope";
 import "./index.css";
 import { App } from "./App";
 import { ToastProvider } from "./components/ui/Toast";

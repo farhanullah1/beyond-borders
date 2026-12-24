@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type Professor } from "../api/client";
 import { VerificationBadge } from "../components/VerificationBadge";
+import { PageHeader } from "../components/ui/Heading";
 
 const selectClass =
   "w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
@@ -66,12 +67,9 @@ export function ProfessorsPage() {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero" data-tone="sky">
-        <h1>Find a research supervisor</h1>
-        <p className="mt-2 max-w-2xl text-sm md:text-base">
-          Search professors by research area and university, then draft a respectful first email. You always send it yourself.
-        </p>
-      </header>
+      <PageHeader tone="sky" icon="cap" title="Find a research supervisor">
+        <p>Search professors by research area and university, then draft a respectful first email. You always send it yourself.</p>
+      </PageHeader>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4 md:p-5" aria-label="Filters">
         <form onSubmit={onSearch} className="flex gap-2">

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, type GuideSummary, type User } from "../api/client";
 import { VerificationBadge } from "../components/VerificationBadge";
+import { PageHeader } from "../components/ui/Heading";
 
 export function ProgressBar({ percent, label }: { percent: number; label: string }) {
   return (
@@ -31,13 +32,12 @@ export function GuidesPage({ user }: { user: User | null }) {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero" data-tone="green">
-        <h1>Your application, step by step</h1>
-        <p className="mt-2 max-w-2xl text-sm md:text-base">
+      <PageHeader tone="green" icon="book" title="Your application, step by step">
+        <p>
           Fourteen steps from choosing a country to arriving, with the documents you'll need at each stage.
           {user ? " Tick steps off as you go and we'll remember where you are." : " Log in to track your progress."}
         </p>
-      </header>
+      </PageHeader>
 
       {loading && <p className="text-sm text-slate-500" aria-live="polite">Loading guides…</p>}
       {error && (

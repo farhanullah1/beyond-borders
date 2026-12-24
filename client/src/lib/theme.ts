@@ -20,7 +20,7 @@ export function currentTheme(): Theme {
 export function applyTheme(theme: Theme, remember = true) {
   document.documentElement.classList.toggle("dark", theme === "dark");
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1020" : "#4f46e5");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#0B1630" : "#FFFFFF");
   if (remember) {
     try {
       localStorage.setItem(KEY, theme);

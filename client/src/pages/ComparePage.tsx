@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, type Country } from "../api/client";
 import { Icon } from "../components/ui/Icon";
 import { CardSkeleton } from "../components/ui/Motion";
+import { PageHeader } from "../components/ui/Heading";
 
 // One colour per country being compared: airmail blue, scholarship gold, verified green.
 const COLORS = ["bg-indigo-600", "bg-gold-500", "bg-emerald-600"];
@@ -53,11 +54,9 @@ export function ComparePage() {
 
   return (
     <div className="space-y-6">
-      <header className="bb-page-hero" data-tone="navy">
-        <Link to="/explore" className="text-sm font-semibold">← Explore</Link>
-        <h1 className="mt-2">Compare countries</h1>
-        <p className="mt-2 text-sm">Pick up to three. Costs are typical yearly estimates from our country guides; always check official sources.</p>
-      </header>
+      <PageHeader tone="navy" icon="scale" title="Compare countries" back={{ to: "/explore", label: "Back to Explore" }}>
+        <p>Pick up to three. Costs are typical yearly estimates from our country guides; always check official sources.</p>
+      </PageHeader>
 
       {all === null ? (
         <CardSkeleton lines={2} />

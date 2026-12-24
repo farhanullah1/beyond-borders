@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api, type AssistantSource, type User } from "../api/client";
+import { PageHeader, SectionHeading } from "../components/ui/Heading";
 import { Icon } from "../components/ui/Icon";
 import { isAvailable } from "../lib/routes";
 
@@ -153,6 +154,9 @@ export function AssistantPage({ user }: { user: User | null }) {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const [params, setParams] = useSearchParams();
+  const asked = useRef(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     api
@@ -164,8 +168,21 @@ export function AssistantPage({ user }: { user: User | null }) {
         setProvider(r.provider ?? null);
         setSuggestions(r.suggestions);
       })
-      .catch(() => setAvailable(false));
+      .catch(() => setAvailable(false))
+      .finally(() => setReady(true));
   }, []);
+
+  // A question passed in the link (from the homepage or the dashboard) is asked straight away.
+  useEffect(() => {
+    const q = params.get("q");
+    if (!q || !user || !ready || !available || asked.current) return;
+    asked.current = true;
+    const next = new URLSearchParams(params);
+    next.delete("q");
+    setParams(next, { replace: true });
+    void ask(q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params, user, ready, available]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -206,19 +223,27 @@ export function AssistantPage({ user }: { user: User | null }) {
 
   if (!user) {
     return (
-      <div className="bb-page-hero mx-auto max-w-2xl text-center" data-tone="blue">
-        <h1 className="!max-w-none">Ask about studying abroad</h1>
-        <p className="mt-2">Ask about countries, scholarships, visas and applications. Answers come from Beyond Borders' own guides, with links to check.</p>
-        <Link to="/login" className="bb-hero-btn mt-5">Log in to ask a question</Link>
+      <div className="mx-auto max-w-3xl">
+        <PageHeader
+          tone="blue"
+          icon="chat"
+          title="Ask about studying abroad"
+          actions={
+            <Link to="/login" className="bb-btn bb-btn-primary">
+              Sign in to ask a question
+            </Link>
+          }
+        >
+          <p>Ask about countries, scholarships, visas and applications. Answers come from Beyond Borders' own records, with links to the official pages so you can check.</p>
+        </PageHeader>
       </div>
     );
   }
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col">
-      <header className="bb-page-hero mb-5" data-tone="blue">
-        <h1>Ask about studying abroad</h1>
-        <p className="mt-2">
+      <PageHeader tone="blue" icon="chat" title="Ask about studying abroad" className="mb-6">
+        <p>
           {mode === "ai" && web
             ? "Answers start from your profile and the scholarships open on Beyond Borders. The AI also checks the web for newer dates and rules, and lists every page it used."
             : mode === "ai"
@@ -226,7 +251,7 @@ export function AssistantPage({ user }: { user: User | null }) {
               : "Answers come straight from your scholarship matches and Beyond Borders' guides, with the pages they come from listed underneath."}{" "}
           Nothing here can guarantee admission, a scholarship or a visa.
         </p>
-      </header>
+      </PageHeader>
 
       {!available && (
         <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
@@ -237,11 +262,9 @@ export function AssistantPage({ user }: { user: User | null }) {
 
       <section aria-label="Conversation" aria-live="polite" className="space-y-3 pb-4">
         {messages.length === 0 && available && (
-          <div className="bb-panel">
-            <div className="bb-band" data-tone="navy">
-              <h2>Questions other students ask</h2>
-            </div>
-            <ul className="grid gap-2 p-3 sm:grid-cols-2 sm:p-4">
+          <div className="space-y-4">
+            <SectionHeading tone="gold" icon="sparkle" as="h2" title="Questions other students ask" sub="Tap one to ask it, or write your own below." />
+            <ul className="grid gap-2.5 sm:grid-cols-2">
               {suggestions.map((s) => {
                 const tone = topicTone(s);
                 return (
@@ -249,9 +272,9 @@ export function AssistantPage({ user }: { user: User | null }) {
                     <button
                       type="button"
                       onClick={() => ask(s)}
-                      className="flex min-h-[56px] w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 transition-[border-color,transform] hover:-translate-y-px hover:border-avion-400"
+                      className="flex min-h-[60px] w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-left text-sm font-semibold text-slate-800 transition-[border-color,transform] hover:-translate-y-px hover:border-avion-400"
                     >
-                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tone.bg}`}>
+                      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tone.bg}`}>
                         <Icon name={tone.icon} className="h-[18px] w-[18px]" />
                       </span>
                       {s}
@@ -268,10 +291,10 @@ export function AssistantPage({ user }: { user: User | null }) {
             <div
               className={`max-w-[92%] px-4 py-3 text-[15px] leading-relaxed sm:max-w-[82%] ${
                 m.role === "user"
-                  ? "rounded-xl rounded-br-sm bg-ink-900 text-white dark:bg-avion-600"
+                  ? "rounded-2xl rounded-br-md bg-avion-600 font-semibold text-white"
                   : m.error
-                    ? "rounded-xl rounded-bl-sm border border-red-200 bg-red-50 text-red-800"
-                    : "rounded-xl rounded-bl-sm border border-slate-200 bg-white text-slate-800"
+                    ? "rounded-2xl rounded-bl-md border border-red-200 bg-red-50 text-red-800"
+                    : "rounded-2xl rounded-bl-md bg-[#F2F6FD] text-slate-800 dark:bg-[#132242]"
               }`}
             >
               {m.role === "assistant" && !m.error ? <RichText text={m.content} /> : <p className="whitespace-pre-line break-words">{m.content}</p>}
@@ -293,7 +316,7 @@ export function AssistantPage({ user }: { user: User | null }) {
 
         {busy && (
           <div className="flex justify-start">
-            <div className="flex items-center gap-2 rounded-xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500" role="status">
+            <div className="flex items-center gap-2 rounded-2xl rounded-bl-md bg-[#F2F6FD] px-4 py-3 text-sm text-slate-500 dark:bg-[#132242]" role="status">
               <span className="flex gap-1" aria-hidden="true">
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.2s]" />
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.1s]" />
@@ -306,7 +329,7 @@ export function AssistantPage({ user }: { user: User | null }) {
         <div ref={endRef} />
       </section>
 
-      <form onSubmit={onSubmit} className="sticky bottom-16 z-20 -mx-4 flex gap-2 border-t border-slate-200 bg-paper/95 px-4 py-3 dark:bg-[#0a1626]/95 lg:bottom-0">
+      <form onSubmit={onSubmit} className="sticky bottom-16 z-20 -mx-4 flex gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:bg-[#0B1630]/95 lg:bottom-0">
         <label htmlFor="ask" className="sr-only">Your question</label>
         <input
           id="ask"
@@ -315,10 +338,10 @@ export function AssistantPage({ user }: { user: User | null }) {
           maxLength={1000}
           disabled={!available}
           placeholder="Ask about a country, scholarship or visa"
-          className="min-h-[48px] min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 text-[15px] focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100 disabled:opacity-60"
+          className="min-h-[52px] min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-[15px] focus:border-avion-500 focus:outline-none focus:ring-4 focus:ring-avion-100 disabled:opacity-60"
         />
-        <button type="submit" disabled={busy || !input.trim() || !available} className="min-h-[48px] rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">
-          Ask
+        <button type="submit" disabled={busy || !input.trim() || !available} className="bb-btn bb-btn-primary !min-h-[52px] px-6">
+          <Icon name="arrow" className="h-4 w-4" strokeWidth={2.4} /> Ask
         </button>
       </form>
     </div>
