@@ -8,8 +8,43 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   sources?: AssistantSource[];
+  webSources?: { title: string; url: string }[];
   usedAi?: boolean;
+  usedWeb?: boolean;
   error?: boolean;
+}
+
+const siteName = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+};
+
+/** Official pages Claude read on the web for this answer. They open in a new tab. */
+function WebSources({ pages }: { pages: { title: string; url: string }[] }) {
+  if (pages.length === 0) return null;
+  return (
+    <div className="mt-3 border-t border-slate-200 pt-2">
+      <p className="text-xs font-medium text-slate-500">Checked on the web</p>
+      <ul className="mt-1 space-y-1">
+        {pages.map((p) => (
+          <li key={p.url}>
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-[34px] max-w-full items-center gap-2 rounded-md px-1 text-xs text-slate-700 hover:bg-sky-50"
+            >
+              <span className="shrink-0 rounded bg-sky-100 px-1.5 py-0.5 font-semibold text-sky-800 dark:bg-sky-900/40 dark:text-sky-200">{siteName(p.url)}</span>
+              <span className="truncate group-hover:underline">{p.title.length > 70 ? `${p.title.slice(0, 68)}…` : p.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 /** Turns the assistant's light Markdown (paragraphs, "- " lists, numbered lists, **bold**) into
@@ -84,6 +119,8 @@ export function AssistantPage({ user }: { user: User | null }) {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [available, setAvailable] = useState(true);
   const [mode, setMode] = useState<"ai" | "records" | "off">("records");
+  const [web, setWeb] = useState(false);
+  const [provider, setProvider] = useState<string | null>(null);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -94,6 +131,8 @@ export function AssistantPage({ user }: { user: User | null }) {
       .then((r) => {
         setAvailable(r.available);
         setMode(r.mode === "ai" ? "ai" : r.available ? "records" : "off");
+        setWeb(Boolean(r.web));
+        setProvider(r.provider ?? null);
         setSuggestions(r.suggestions);
       })
       .catch(() => setAvailable(false));
@@ -112,7 +151,10 @@ export function AssistantPage({ user }: { user: User | null }) {
     setBusy(true);
     try {
       const r = await api.askAssistant(q, history);
-      setMessages((m) => [...m, { role: "assistant", content: r.answer, sources: r.sources, usedAi: r.used_ai }]);
+      setMessages((m) => [
+        ...m,
+        { role: "assistant", content: r.answer, sources: r.sources, webSources: r.web_sources ?? [], usedAi: r.used_ai, usedWeb: r.used_web },
+      ]);
     } catch (e) {
       setMessages((m) => [...m, { role: "assistant", content: (e as Error).message, error: true }]);
     } finally {
@@ -140,9 +182,11 @@ export function AssistantPage({ user }: { user: User | null }) {
       <header className="mb-5">
         <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Ask about studying abroad</h1>
         <p className="mt-2 text-[15px] text-slate-600">
-          {mode === "ai"
-            ? "Answers are written by AI from Beyond Borders' guides and your profile, with the pages it used listed underneath."
-            : "Answers come straight from Beyond Borders' guides, with the pages they come from listed underneath."}{" "}
+          {mode === "ai" && web
+            ? "Answers start from your profile and the scholarships open on Beyond Borders. Claude also checks official websites for newer dates and rules, and lists every page it used."
+            : mode === "ai"
+              ? "Answers are written by AI from your profile, your scholarship matches and Beyond Borders' guides, with the pages it used listed underneath."
+              : "Answers come straight from your scholarship matches and Beyond Borders' guides, with the pages they come from listed underneath."}{" "}
           Nothing here can guarantee admission, a scholarship or a visa.
         </p>
       </header>
@@ -184,9 +228,16 @@ export function AssistantPage({ user }: { user: User | null }) {
             >
               {m.role === "assistant" && !m.error ? <RichText text={m.content} /> : <p className="whitespace-pre-line break-words">{m.content}</p>}
               {m.role === "assistant" && !m.error && (
-                <p className="mt-2 text-[11px] text-slate-400">{m.usedAi ? "Written by AI from the pages below" : "Taken straight from the pages below"}</p>
+                <p className="mt-2 text-[11px] text-slate-400">
+                  {m.usedWeb
+                    ? `Written by ${provider?.startsWith("Claude") ? "Claude" : "AI"} from Beyond Borders and the official pages below`
+                    : m.usedAi
+                      ? "Written by AI from the pages below"
+                      : "Taken straight from the pages below"}
+                </p>
               )}
               {m.role === "assistant" && m.sources && <Sources sources={m.sources} />}
+              {m.role === "assistant" && m.webSources && <WebSources pages={m.webSources} />}
             </div>
           </div>
         ))}
@@ -199,7 +250,7 @@ export function AssistantPage({ user }: { user: User | null }) {
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.1s]" />
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" />
               </span>
-              Looking that up
+              {web ? "Checking your matches and official websites" : "Looking that up"}
             </div>
           </div>
         )}

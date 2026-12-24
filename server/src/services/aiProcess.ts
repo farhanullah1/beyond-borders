@@ -22,7 +22,8 @@ const DEPS_DIR = join(AI_DIR, ".pydeps");
 // Only what the assistant needs is passed on: never the session secret or OAuth secrets.
 const PASS_THROUGH = [
   "PATH", "HOME", "LANG", "LC_ALL", "TZ", "DATABASE_URL",
-  "AI_PROVIDER", "AI_MODEL", "AI_BASE_URL", "AI_MAX_CONTEXT_DOCS",
+  "AI_PROVIDER", "AI_MODEL", "AI_BASE_URL", "AI_MAX_CONTEXT_DOCS", "AI_RESEARCH_MODEL",
+  "AI_WEB_SEARCH", "AI_WEB_SEARCH_MAX", "AI_WEB_SEARCH_TOOL", "AI_WEB_FETCH_TOOL", "AI_WEB_COUNTRY", "AI_WEB_TIMEZONE",
   "ANTHROPIC_API_KEY", "CLAUDE_API_KEY", "XAI_API_KEY", "GROK_API_KEY", "XAI_MODEL", "XAI_BASE_URL",
   "GROQ_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY",
 ];
@@ -91,6 +92,8 @@ export interface AiHealth {
   provider: string | null;
   model: string | null;
   last_error: string | null;
+  /** Claude can search the web for answers and automatic updates. */
+  web_search: boolean;
 }
 
 let cached: { at: number; value: AiHealth } | null = null;
@@ -98,7 +101,7 @@ let cached: { at: number; value: AiHealth } | null = null;
 /** The assistant's status, cached for 30 seconds so pages never wait on it. */
 export async function aiHealth(): Promise<AiHealth> {
   if (cached && Date.now() - cached.at < 30_000) return cached.value;
-  const off: AiHealth = { running: false, ai_enabled: false, provider: null, model: null, last_error: null };
+  const off: AiHealth = { running: false, ai_enabled: false, provider: null, model: null, last_error: null, web_search: false };
   if (!env.aiServiceUrl) return off;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 1500);
@@ -106,13 +109,16 @@ export async function aiHealth(): Promise<AiHealth> {
   try {
     const res = await fetch(`${env.aiServiceUrl.replace(/\/$/, "")}/health`, { signal: controller.signal });
     if (res.ok) {
-      const body = (await res.json()) as { llm?: boolean; provider?: string | null; model?: string | null; last_error?: string | null };
+      const body = (await res.json()) as {
+        llm?: boolean; provider?: string | null; model?: string | null; last_error?: string | null; web_search?: boolean;
+      };
       value = {
         running: true,
         ai_enabled: Boolean(body.llm),
         provider: body.provider ?? null,
         model: body.model ?? null,
         last_error: body.last_error ?? null,
+        web_search: Boolean(body.web_search),
       };
     }
   } catch {

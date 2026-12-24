@@ -113,14 +113,21 @@ describe("Module 4: list filters and timeline", () => {
   it("hides closed scholarships by default", () => {
     const where = buildScholarshipWhere(parseScholarshipFilters({}), TODAY) as { AND: unknown[] };
     expect(where.AND).toContainEqual({ closing_date: { gte: TODAY } });
-    expect(buildScholarshipWhere(parseScholarshipFilters({ include_closed: "true" }), TODAY)).toEqual({});
+    expect(buildScholarshipWhere(parseScholarshipFilters({ include_closed: "true" }), TODAY)).toEqual({ AND: [{ is_published: true }] });
+  });
+
+  it("never lists scholarships that are waiting for review, even with closed ones shown", () => {
+    for (const includeClosed of [false, true]) {
+      const where = buildScholarshipWhere({ q: "", country: "", degree: "", category: "", includeClosed }, TODAY) as { AND: unknown[] };
+      expect(where.AND[0]).toEqual({ is_published: true });
+    }
   });
 
   it("shows Master/PhD scholarships for Master but not for Bachelor (old-app bug)", () => {
     const master = buildScholarshipWhere({ q: "", country: "", degree: "Master", category: "", includeClosed: true });
     const bachelor = buildScholarshipWhere({ q: "", country: "", degree: "Bachelor", category: "", includeClosed: true });
-    expect(master).toEqual({ AND: [{ degree_level: { in: ["Master", "Master/PhD", "Bachelor/Master", "All levels"] } }] });
-    expect(bachelor).toEqual({ AND: [{ degree_level: { in: ["Bachelor", "Bachelor/Master", "All levels"] } }] });
+    expect(master).toEqual({ AND: [{ is_published: true }, { degree_level: { in: ["Master", "Master/PhD", "Bachelor/Master", "All levels"] } }] });
+    expect(bachelor).toEqual({ AND: [{ is_published: true }, { degree_level: { in: ["Bachelor", "Bachelor/Master", "All levels"] } }] });
   });
 
   it("works out Upcoming / Open / Closed, counting the closing day as open", () => {

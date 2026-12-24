@@ -12,6 +12,18 @@ const users = [{ id: 1, full_name: "Ali Khan", email: "ali@example.com", passwor
 
 vi.mock("../src/db/prisma.js", () => ({
   prisma: {
+    studentProfile: {
+      findUnique: async () => ({ nationality: "Pakistan", score_type: "cgpa", score_scale: 4, score_value: 3.65,
+        field_of_study: "Computer Science", english_test: "IELTS", english_score: 7, preferred_destination: "Germany" }),
+    },
+    scholarship: {
+      findMany: async () => [{
+        id: 3, name: "DAAD EPOS", country: "Germany", degree_level: "Master", opening_date: new Date("2026-06-01T00:00:00Z"),
+        closing_date: new Date("2027-08-31T00:00:00Z"), last_verified_at: null, next_review_date: null, verification_status: "Needs rechecking",
+        eligibility: { eligible_nationalities: ["Pakistani"], min_cgpa: 3.0, eligible_fields: ["All fields"], english_requirement_type: "IELTS 6.5",
+          min_ielts_score: 6.5, min_toefl_score: null, requires_professor_acceptance: false, additional_notes: null },
+      }],
+    },
     user: {
       findUnique: async (args: { where: { email?: string; id?: number }; select?: unknown }) => {
         if (args.select) return { full_name: "Ali Khan", profile: { score_type: "cgpa", score_scale: 4, score_value: 3.65, preferred_destination: "Germany" } };
@@ -54,6 +66,15 @@ describe("Module 9: assistant API", () => {
     const body = JSON.parse(init.body);
     expect(body.profile_facts).toContain("CGPA: 3.65 out of 4");
     expect(JSON.stringify(body)).not.toContain("Ali Khan");
+  });
+
+  it("sends the student's open scholarship matches and today's date, and passes web sources back", async () => {
+    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ ...okReply, web_sources: [{ title: "DAAD", url: "https://www.daad.de" }], used_web: true }) });
+    const res = await (await ali()).post("/api/assistant/chat").send({ message: "Which scholarships match my profile?" });
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.matches[0]).toMatchObject({ name: "DAAD EPOS", link: "/scholarships/3", label: "Strong potential match", verified: false });
+    expect(body.today).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(res.body.web_sources[0].url).toBe("https://www.daad.de");
   });
 
   it("rejects profile facts or system turns sent from the browser", async () => {

@@ -44,7 +44,8 @@ export function startOfToday(now: Date = new Date()): Date {
 }
 
 export function buildScholarshipWhere(f: ScholarshipFilters, today: Date = startOfToday()): Prisma.ScholarshipWhereInput {
-  const and: Prisma.ScholarshipWhereInput[] = [];
+  // Scholarships found automatically may be waiting for an admin's review: never public.
+  const and: Prisma.ScholarshipWhereInput[] = [{ is_published: true }];
   // Never show a closed or expired scholarship as available unless the student asks for it.
   if (!f.includeClosed) {
     and.push({ closing_date: { gte: today } }, { verification_status: { not: "Expired opportunity" } });
@@ -65,7 +66,7 @@ export function buildScholarshipWhere(f: ScholarshipFilters, today: Date = start
       OR: [{ name: contains }, { funding_organization: contains }, { university_name: contains }, { country: contains }],
     });
   }
-  return and.length ? { AND: and } : {};
+  return { AND: and };
 }
 
 // ------------------------------------------------------------------ timeline

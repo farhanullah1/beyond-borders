@@ -7,9 +7,11 @@ import { requireAuth } from "../middleware/auth.js";
 import { callAiService } from "../services/aiClient.js";
 import { aiHealth } from "../services/aiProcess.js";
 import { profileFacts } from "../services/documents.js";
+import { matchesForAssistant } from "../services/matches.js";
 
-// Module 9: AI study-abroad assistant. Express handles login, limits and the profile;
-// the Python service does retrieval and calls Grok.
+// Module 9: AI study-abroad assistant. Express handles login, limits, the profile and the
+// student's scholarship matches; the Python service finds records, calls the AI model and,
+// with Claude, checks the web for anything the records don't cover.
 export const assistantRouter = Router();
 
 // AI calls cost money: 30 questions an hour per student.
@@ -36,9 +38,12 @@ export interface AssistantReply {
   answer: string;
   sources: { title: string; link: string; source_url: string | null; verified: boolean }[];
   used_ai: boolean;
+  web_sources?: { title: string; url: string }[];
+  used_web?: boolean;
 }
 
 export const SUGGESTED_QUESTIONS = [
+  "Which scholarships match my profile?",
   "How much money do I need for the German blocked account?",
   "Which fully funded scholarships can Pakistani students get?",
   "How much bank balance do I need for a UK student visa?",
@@ -52,7 +57,13 @@ assistantRouter.get("/assistant/info", async (_req: Request, res: Response) => {
   // "ai": an AI model writes answers. "records": answers come straight from our records.
   // "starting": the assistant process hasn't answered its health check yet (or has stopped).
   const mode = !env.aiServiceUrl ? "off" : !health.running ? "starting" : health.ai_enabled ? "ai" : "records";
-  res.json({ available: Boolean(env.aiServiceUrl), mode, suggestions: SUGGESTED_QUESTIONS });
+  res.json({
+    available: Boolean(env.aiServiceUrl),
+    mode,
+    provider: mode === "ai" ? health.provider : null,
+    web: mode === "ai" && health.web_search,
+    suggestions: SUGGESTED_QUESTIONS,
+  });
 });
 
 assistantRouter.post("/assistant/chat", requireAuth, perStudentLimit, async (req: Request, res: Response) => {
@@ -88,12 +99,21 @@ assistantRouter.post("/assistant/chat", requireAuth, perStudentLimit, async (req
   });
   // The name isn't needed to answer questions, so it isn't sent to the AI service.
   const facts = user?.profile ? profileFacts({ full_name: "", ...user.profile }).filter((f) => !f.startsWith("Name:")) : [];
+  // The student's own open scholarship matches, so answers start from what they can apply to.
+  const matches = await matchesForAssistant(req.session.userId!).catch(() => []);
 
-  const reply = await callAiService<AssistantReply>("/chat", {
-    message: parsed.data.message,
-    history: parsed.data.history,
-    profile_facts: facts,
-  });
+  const reply = await callAiService<AssistantReply>(
+    "/chat",
+    {
+      message: parsed.data.message,
+      history: parsed.data.history,
+      profile_facts: facts,
+      matches,
+      today: new Date().toISOString().slice(0, 10),
+    },
+    // Answers that check the web take longer.
+    90_000
+  );
   if (!reply) {
     res.status(503).json({ error: "The assistant is having trouble right now. Please try again in a minute." });
     return;

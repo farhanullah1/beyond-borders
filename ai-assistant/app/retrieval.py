@@ -97,10 +97,14 @@ SOURCES: dict[str, str] = {
                  + CASE WHEN s.country = ANY(%(countries)s) THEN 0.3 ELSE 0 END
                  - CASE WHEN s.closing_date < CURRENT_DATE THEN 1 ELSE 0 END,
                s.country,
-               jsonb_build_object('Covers', left(s.financial_coverage_summary, 230), 'Level', s.degree_level,
+               jsonb_build_object('Status', CASE WHEN s.closing_date < CURRENT_DATE THEN 'Closed (deadline passed)'
+                   WHEN s.opening_date > CURRENT_DATE THEN 'Opens ' || to_char(s.opening_date, 'DD Mon YYYY')
+                   ELSE 'Open now' END,
+                 'Covers', left(s.financial_coverage_summary, 230), 'Level', s.degree_level,
                  'Applications', to_char(s.opening_date, 'DD Mon YYYY') || ' to ' || to_char(s.closing_date, 'DD Mon YYYY'),
                  'Minimum CGPA', e.min_cgpa::text)
         FROM scholarships s LEFT JOIN scholarship_eligibility e ON e.scholarship_id = s.id
+        WHERE s.is_published
     """,
     "visa": """
         SELECT v.country || ': ' || v.visa_title, concat_ws(' ', v.financial_type, v.financial_amount_formatted,

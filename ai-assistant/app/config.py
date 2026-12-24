@@ -32,6 +32,8 @@ class Settings:
     api_key: str = ""
     model: str = ""  # "" = pick a current model automatically
     base_url: str = ""
+    # Most web searches Claude may run for one answer (each costs about one US cent). 0 = never.
+    web_search_max: int = 3
 
     def llm_choice(self) -> tuple[str, str, str, str] | None:
         """(provider, api key, model, base url), or None when no AI key is set."""
@@ -75,6 +77,10 @@ def get_settings() -> Settings:
         max_docs = max(2, min(12, int(os.getenv("AI_MAX_CONTEXT_DOCS", "6"))))
     except ValueError:
         max_docs = 6
+    try:
+        web_max = max(0, min(5, int(os.getenv("AI_WEB_SEARCH_MAX", "3"))))
+    except ValueError:
+        web_max = 3
     return Settings(
         database_url=os.getenv("DATABASE_URL", ""),
         service_token=os.getenv("AI_SERVICE_TOKEN", ""),
@@ -83,4 +89,5 @@ def get_settings() -> Settings:
         model=model,
         base_url=os.getenv("AI_BASE_URL", "").strip(),
         max_context_docs=max_docs,
+        web_search_max=web_max,
     )

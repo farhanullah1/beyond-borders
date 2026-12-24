@@ -65,7 +65,8 @@ beyond_borders_v2/
 | `MODERATOR_EMAILS` | Optional, older way to name moderators. Prefer giving the Moderator role in the admin console |
 | `SEED_DEMO_DATA` | `true` adds fictional demo professors and sample applications (never in production) |
 | `AI_SERVICE_URL` / `AI_SERVICE_TOKEN` | Where the Python AI service runs, and its shared password (leave both empty on Render: the server starts the assistant itself) |
-| `GROQ_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `XAI_API_KEY` or `OPENAI_API_KEY` | Optional. Set one and the assistant's answers are written by that AI model; without a key it answers straight from the platform's records |
+| `ANTHROPIC_API_KEY` | Optional, recommended. Claude writes the assistant's answers, checks official websites, and runs the automatic scholarship updates |
+| `GROQ_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY` or `OPENAI_API_KEY` | Optional. That AI model writes the assistant's answers (no web checks). Without any key the assistant answers straight from the platform's records |
 
 Never commit `.env` files. `.gitignore` already excludes them.
 
@@ -111,17 +112,43 @@ Free: **DEPLOY_RENDER.md** (Render + Neon). Paid option: **DEPLOY_RAILWAY.md**.
 
 ## AI assistant
 
-The Python assistant (`ai-assistant/`) searches the platform's own records (countries,
-scholarships, visa guides, application guides and universities) and answers with links to them.
+The Python assistant (`ai-assistant/`) answers students' questions from the platform's own
+records (countries, scholarships, visa guides, application guides and universities) and from
+each student's scholarship matches, with links to the pages it used.
 
 - **On Render** the build installs its packages and the server starts it on a private port, so
   nothing extra is needed. Admin -> Overview shows whether it is running.
-- **Without an AI key** it still answers, laying out the matching records clearly.
-- **With an AI key** an AI model writes the answers from those records. Add one key in Render ->
-  the web service -> Environment, then save (Render redeploys):
-  - `GROQ_API_KEY` (free tier, from console.groq.com) or `GEMINI_API_KEY` (free tier, from aistudio.google.com)
-  - or `ANTHROPIC_API_KEY` (Claude), `XAI_API_KEY` (Grok), `OPENAI_API_KEY`
-  The assistant picks a current model automatically; set `AI_MODEL` to choose one yourself.
+- **Without an AI key** it still answers: the student's matching scholarships first (for
+  scholarship questions), then the matching records, laid out clearly.
+- **With `ANTHROPIC_API_KEY` (Claude, recommended)** Claude writes the answers from the student's
+  matches and the records, and checks official websites with web search for anything newer
+  (deadlines, new rounds, fees). Every web page it used is listed under the answer. The same
+  key switches on the automatic scholarship updates below. Claude API usage is billed in the
+  Claude Console (platform.claude.com), separately from a Claude Pro subscription.
+- **Other keys** also write answers, without the web checks: `GROQ_API_KEY` or `GEMINI_API_KEY`
+  (free tiers), `XAI_API_KEY` (Grok), `OPENAI_API_KEY`.
+- The assistant picks a current model automatically; set `AI_MODEL` to choose one yourself.
+  `AI_WEB_SEARCH_MAX` (default 3) caps the web searches per answer, `AI_WEB_SEARCH=off` turns
+  them off.
+
+## Automatic scholarship updates
+
+Admin -> Scholarship updates.
+
+- **Closed scholarships leave the site by themselves**: every public list shows only
+  scholarships whose deadline hasn't passed. Each check lists which ones closed.
+- **Next rounds**: for a closed scholarship, Claude reads its official page for the next
+  round's dates. When it finds them, the scholarship gets the new dates and comes back.
+- **New scholarships**: Claude searches the web for scholarships open to students from Pakistan
+  in the platform's destinations. Each finding is checked by the server before it is saved: the
+  official link must be a page Claude actually read (not a listing or news site), the deadline
+  must be real and in the future, and it must not already be listed.
+- Everything added or re-dated is marked "Needs rechecking". New finds go on the site straight
+  away, or wait for an admin to publish them (a setting).
+- Checks run every 3 days by default (1, 3, 7 or 14 days, set in the admin page), whenever the
+  server is awake and a check is due, or when an admin presses Check now. They need
+  `ANTHROPIC_API_KEY`; each check costs a few US cents of API credit. `SCHOLARSHIP_UPDATES=off`
+  stops the schedule.
 
 ## Starter data
 

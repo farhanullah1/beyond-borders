@@ -1,6 +1,7 @@
 import { Router, type Request, type Response } from "express";
 import { prisma } from "../db/prisma.js";
 import { requireAuth } from "../middleware/auth.js";
+import { loadMatchProfile as loadProfile, studentMatches } from "../services/matches.js";
 import {
   CATEGORIES,
   DEGREE_LEVELS,
@@ -9,8 +10,6 @@ import {
   parseScholarshipFilters,
   serializeScholarship,
   startOfToday,
-  timelineStatus,
-  type MatchProfile,
 } from "../services/scholarships.js";
 
 // Module 4: Scholarship Finder.
@@ -22,24 +21,6 @@ const withEligibility = { eligibility: true } as const;
 
 function sessionUserId(req: Request): number | null {
   return typeof req.session?.userId === "number" ? req.session.userId : null;
-}
-
-async function loadProfile(
-  userId: number
-): Promise<(MatchProfile & { preferred_destination: string | null }) | null> {
-  return prisma.studentProfile.findUnique({
-    where: { user_id: userId },
-    select: {
-      nationality: true,
-      score_type: true,
-      score_scale: true,
-      score_value: true,
-      field_of_study: true,
-      english_test: true,
-      english_score: true,
-      preferred_destination: true,
-    },
-  });
 }
 
 function parseId(raw: string): number | null {
@@ -60,6 +41,7 @@ scholarshipsRouter.get("/scholarships", async (req: Request, res: Response) => {
 
 scholarshipsRouter.get("/scholarships/filters", async (_req: Request, res: Response) => {
   const rows = await prisma.scholarship.findMany({
+    where: { is_published: true },
     distinct: ["country"],
     select: { country: true },
     orderBy: { country: "asc" },
@@ -69,32 +51,11 @@ scholarshipsRouter.get("/scholarships/filters", async (_req: Request, res: Respo
 
 // Personal matches for the logged-in student, preferred destination first.
 scholarshipsRouter.get("/scholarships/matches", requireAuth, async (req: Request, res: Response) => {
-  const userId = req.session.userId!;
-  const profile = await loadProfile(userId);
-  if (!profile) {
+  const results = await studentMatches(req.session.userId!);
+  if (!results) {
     res.status(404).json({ error: "Profile not found. Complete your profile first." });
     return;
   }
-  const preferred = profile.preferred_destination?.toLowerCase();
-
-  const today = startOfToday();
-  const items = await prisma.scholarship.findMany({
-    where: buildScholarshipWhere({ q: "", country: "", degree: "", category: "", includeClosed: false }, today),
-    orderBy: [{ closing_date: "asc" }],
-    include: withEligibility,
-  });
-
-  const results = items
-    .map((s) => ({
-      ...serializeScholarship(s, today),
-      match: evaluateMatch(profile, s.eligibility, timelineStatus(s.opening_date, s.closing_date, today)),
-    }))
-    .sort((a, b) => {
-      const pa = a.country.toLowerCase() === preferred ? 0 : 1;
-      const pb = b.country.toLowerCase() === preferred ? 0 : 1;
-      return pa - pb || b.match.score - a.match.score;
-    });
-
   res.json({ count: results.length, data: results });
 });
 
@@ -114,7 +75,8 @@ scholarshipsRouter.get("/scholarships/saved", requireAuth, async (req: Request, 
 scholarshipsRouter.get("/scholarships/:id", async (req: Request, res: Response) => {
   const id = parseId(String(req.params.id));
   const s = id ? await prisma.scholarship.findUnique({ where: { id }, include: withEligibility }) : null;
-  if (!s) {
+  // Scholarships waiting for an admin's review aren't public yet.
+  if (!s || s.is_published === false) {
     res.status(404).json({ error: "Scholarship not found." });
     return;
   }

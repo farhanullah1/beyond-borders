@@ -29,6 +29,7 @@ import { AdminOverviewPage } from "./pages/admin/AdminOverviewPage";
 import { AdminContentPage } from "./pages/admin/AdminContentPage";
 import { AdminRecordPage } from "./pages/admin/AdminRecordPage";
 import { AdminUsersPage } from "./pages/admin/AdminUsersPage";
+import { AdminScholarshipUpdatesPage } from "./pages/admin/AdminScholarshipUpdatesPage";
 import { AdminAuditPage } from "./pages/admin/AdminAuditPage";
 import { NoAccess, canSee } from "./pages/admin/AdminShell";
 
@@ -161,6 +162,7 @@ export function App() {
           <Route path="/admin/content" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminContentPage user={user} /> : <NoAccess />} />
           <Route path="/admin/content/:type" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminContentPage user={user} /> : <NoAccess />} />
           <Route path="/admin/content/:type/:id" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminRecordPage user={user} /> : <NoAccess />} />
+          <Route path="/admin/scholarship-updates" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminScholarshipUpdatesPage user={user} /> : <NoAccess />} />
           <Route path="/admin/users" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminUsersPage user={user} /> : <NoAccess />} />
           <Route path="/admin/audit" element={!user ? <Navigate to="/login" replace /> : canSee(user.role, "admin") ? <AdminAuditPage user={user} /> : <NoAccess />} />
           <Route path="/community/moderation" element={user ? <ModerationPage /> : <Navigate to="/login" replace />} />

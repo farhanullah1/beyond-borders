@@ -1,4 +1,6 @@
 """Tests for the AI service. No database or Grok needed: both are replaced with fakes."""
+import json
+
 from fastapi.testclient import TestClient
 
 from app.config import Settings
@@ -283,3 +285,166 @@ def test_answers_without_ai_stay_on_the_country_asked_about():
     guide = Doc("guide_step", "General guide", "x", "/guides/general", None, verified=False, score=0.7, meta={"country": None})
     assert [d.title for d in focus_docs([uk, kr, guide], "UK visa money?")] == ["United Kingdom: Student visa"]
     assert len(focus_docs([uk, kr, guide], "student visa money?")) == 3
+
+
+# ------------------------------------------------------------------ matches, web search, automatic updates
+
+MATCH = {"name": "Chevening Scholarships", "country": "United Kingdom", "degree_level": "Master", "status": "Open",
+         "opens": "2026-08-05", "closes": "2026-11-04", "label": "Strong potential match",
+         "met": ["Nationality is eligible (Pakistan)"], "not_met": [], "check": [], "link": "/scholarships/7", "verified": True}
+
+
+def test_scholarship_question_without_ai_lists_the_students_matches_first():
+    r = client().post("/chat", json={"message": "Which scholarships can I get?", "matches": [MATCH]}, headers=H).json()
+    assert r["answer"].startswith("Scholarships on Beyond Borders that fit your profile:")
+    assert "**Chevening Scholarships**" in r["answer"] and "closes 4 Nov 2026" in r["answer"]
+    assert r["sources"][0]["link"] == "/scholarships/7"
+
+
+def test_matches_and_today_reach_the_model_and_named_matches_become_sources():
+    seen = {}
+
+    def fake_llm(messages):
+        seen["context"] = messages[1]["content"]
+        return "Apply to **Chevening Scholarships** before 4 Nov."
+
+    r = client(llm=fake_llm).post("/chat", json={"message": "What should I do next?", "matches": [MATCH],
+                                                 "today": "2026-12-24"}, headers=H).json()
+    assert "TODAY: 24 Dec 2026" in seen["context"]
+    assert "Chevening Scholarships (United Kingdom, Master): Strong potential match" in seen["context"]
+    assert r["sources"][0]["link"] == "/scholarships/7"
+    assert r["web_sources"] == [] and r["used_web"] is False
+
+
+class FakeResponse:
+    def __init__(self, data, status=200):
+        self._data, self.status_code, self.text = data, status, json.dumps(data)
+
+    def json(self):
+        return self._data
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
+
+def test_claude_web_search_returns_cited_pages_and_continues_after_a_pause(monkeypatch):
+    import httpx
+
+    from app.llm import Assistant
+
+    replies = [
+        {"stop_reason": "pause_turn", "content": [
+            {"type": "server_tool_use", "id": "s1", "name": "web_search", "input": {"query": "chevening deadline"}},
+            {"type": "web_search_tool_result", "tool_use_id": "s1", "content": [
+                {"type": "web_search_result", "url": "https://www.chevening.org/scholarships/", "title": "Chevening", "page_age": "1 Dec 2026"}]}]},
+        {"stop_reason": "end_turn", "content": [
+            {"type": "text", "text": "Chevening closes on "},
+            {"type": "text", "text": "4 November.", "citations": [
+                {"type": "web_search_result_location", "url": "https://www.chevening.org/scholarships/", "title": "Chevening"}]}]},
+    ]
+    sent = []
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        sent.append(json)
+        return FakeResponse(replies[len(sent) - 1])
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("anthropic", "k", "claude-haiku-5-5", "https://api.anthropic.com/v1")
+    text, cites = a.ask([{"role": "system", "content": "rules"}, {"role": "user", "content": "When?"}], web_uses=2)
+    assert text == "Chevening closes on 4 November."
+    assert cites == [{"url": "https://www.chevening.org/scholarships/", "title": "Chevening"}]
+    assert sent[0]["tools"][0]["name"] == "web_search" and sent[0]["tools"][0]["max_uses"] == 2
+    assert sent[1]["messages"][-1]["role"] == "assistant"  # the paused turn was sent back
+
+
+def test_web_search_switched_off_by_the_account_falls_back_to_a_normal_answer(monkeypatch):
+    import httpx
+
+    from app.llm import Assistant
+
+    calls = []
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        calls.append(json)
+        if json.get("tools"):
+            return FakeResponse({"error": {"message": "web search is not enabled for this organization"}}, 400)
+        return FakeResponse({"content": [{"type": "text", "text": "Plain answer."}]})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("anthropic", "k", "claude-haiku-5-5", "https://api.anthropic.com/v1")
+    assert a.ask([{"role": "user", "content": "hi"}], web_uses=2) == ("Plain answer.", [])
+    assert a.supports_web() is False  # not tried again
+
+
+def test_only_claude_offers_web_search():
+    from app.llm import Assistant
+
+    assert Assistant("groq", "k", "m", "https://api.groq.com/openai/v1").supports_web() is False
+    assert Assistant("anthropic", "k", "m", "https://api.anthropic.com/v1").supports_web() is True
+
+
+def test_json_is_found_after_a_sentence():
+    from app.autopilot import parse_json_array
+
+    assert parse_json_array('I checked [1] two sites.\n[{"id": 1, "found": false}]') == [{"id": 1, "found": False}]
+    assert parse_json_array("Nothing found. []") == []
+    assert parse_json_array("no json here") == []
+
+
+DISCOVER = {"today": "2026-12-24", "countries": ["Germany", "Japan"], "existing": ["DAAD"], "max_new": 3,
+            "degree_levels": ["Master", "PhD"], "categories": ["Fully funded"]}
+
+
+def test_automatic_updates_need_claude():
+    assert client().post("/scholarships/discover", json=DISCOVER, headers=H).status_code == 503
+    assert client(llm=lambda m: "x").post("/scholarships/discover", json=DISCOVER, headers=H).status_code == 503
+    assert client().post("/scholarships/discover", json=DISCOVER).status_code == 401
+
+
+def test_discovery_returns_checked_candidates_and_the_pages_seen(monkeypatch):
+    from app.llm import Assistant
+
+    good = {"name": "MEXT Research Students", "country": "Japan", "funding_organization": "Government of Japan",
+            "degree_level": "Master/PhD", "scholarship_category": "Fully funded", "financial_coverage_summary": "Tuition and stipend.",
+            "closing_date": "2027-04-30", "application_procedure": "Apply through the embassy.",
+            "official_application_url": "https://www.pk.emb-japan.go.jp/itpr_en/mext.html"}
+    text = "Here you go:\n" + json.dumps([good, {"name": "Broken"}])
+    a = Assistant("anthropic", "k", "claude-haiku-5-5", "https://api.anthropic.com/v1")
+    monkeypatch.setattr(a, "research", lambda messages, **kw: {"text": text, "cites": [], "seen": [
+        {"url": "https://www.pk.emb-japan.go.jp/itpr_en/mext.html", "title": "MEXT"}]})
+    r = client(llm=a).post("/scholarships/discover", json=DISCOVER, headers=H).json()
+    assert [c["name"] for c in r["candidates"]] == ["MEXT Research Students"]
+    assert r["rejected"] == 1 and r["pages"][0]["url"].startswith("https://www.pk.emb-japan.go.jp")
+
+
+def test_next_round_ignores_scholarships_it_was_not_asked_about(monkeypatch):
+    from app.llm import Assistant
+
+    a = Assistant("anthropic", "k", "claude-haiku-5-5", "https://api.anthropic.com/v1")
+    out = json.dumps([{"id": 4, "found": True, "opening_date": "2027-08-01", "closing_date": "2027-11-03",
+                       "source_url": "https://www.chevening.org/apply"}, {"id": 99, "found": True}])
+    monkeypatch.setattr(a, "research", lambda messages, **kw: {"text": out, "cites": [], "seen": []})
+    body = {"today": "2026-12-24", "items": [{"id": 4, "name": "Chevening", "country": "United Kingdom",
+            "official_url": "https://www.chevening.org/apply", "opening_date": "2025-08-05", "closing_date": "2025-11-04"}]}
+    r = client(llm=a).post("/scholarships/next-round", json=body, headers=H).json()
+    assert [u["id"] for u in r["updates"]] == [4] and r["updates"][0]["closing_date"] == "2027-11-03"
+
+
+def test_a_rejected_search_location_is_dropped_not_web_search(monkeypatch):
+    import httpx
+
+    from app.llm import Assistant
+
+    calls = []
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        calls.append(json)
+        if "user_location" in json["tools"][0]:
+            return FakeResponse({"error": {"message": "tools.0.user_location.country: unsupported country code"}}, 400)
+        return FakeResponse({"stop_reason": "end_turn", "content": [{"type": "text", "text": "Answer."}]})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("anthropic", "k", "claude-haiku-5-5", "https://api.anthropic.com/v1")
+    assert a.ask([{"role": "user", "content": "hi"}], web_uses=1) == ("Answer.", [])
+    assert a.supports_web() is True and a.location_ok is False and len(calls) == 2

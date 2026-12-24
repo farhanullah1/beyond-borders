@@ -77,8 +77,40 @@ export interface AdminOverview {
   users: { total: number; suspended: number; by_role: Record<Role, number> };
   moderation: { pending_posts: number; pending_replies: number; open_reports: number };
   content: Record<string, { label: string; total: number; needs_review: number }>;
-  assistant?: { running: boolean; ai_enabled: boolean; provider: string | null; model: string | null; last_error: string | null };
+  assistant?: { running: boolean; ai_enabled: boolean; provider: string | null; model: string | null; last_error: string | null; web_search?: boolean };
+  scholarship_updates?: UpdateRun | null;
   recent_activity: AuditEntry[];
+}
+
+export interface UpdateRun {
+  id: number;
+  trigger: "schedule" | "admin";
+  status: "running" | "done" | "failed" | "skipped";
+  started_at: string;
+  finished_at: string | null;
+  added: number;
+  redated: number;
+  closed: number;
+  notes: string[];
+  error: string | null;
+}
+
+export interface UpdateSettings {
+  enabled: boolean;
+  every_days: 1 | 3 | 7 | 14;
+  publish: "direct" | "review";
+  max_new: number;
+  check_next_rounds: boolean;
+}
+
+export interface ScholarshipUpdatesInfo {
+  settings: UpdateSettings;
+  running: boolean;
+  next_run_at: string | null;
+  ai: { ready: boolean; provider: string | null; model: string | null; last_error: string | null };
+  counts: { auto_total: number; waiting_review: number; live_now: number; closed_hidden: number };
+  waiting: { id: number; name: string; country: string; closing_date: string; official_application_url: string; found_at: string | null }[];
+  runs: UpdateRun[];
 }
 
 export interface StudentProfile {
@@ -222,6 +254,9 @@ export interface Scholarship {
   timeline_status: "Upcoming" | "Open" | "Closed";
   days_until_close: number | null;
   eligibility: ScholarshipEligibility | null;
+  /** "auto" when found on an official website by the automatic updates. */
+  source?: string;
+  found_at?: string | null;
 }
 
 export interface ScholarshipMatch {
@@ -512,6 +547,8 @@ export interface AssistantReply {
   answer: string;
   sources: AssistantSource[];
   used_ai: boolean;
+  web_sources?: { title: string; url: string }[];
+  used_web?: boolean;
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -653,7 +690,10 @@ export const api = {
   listDrafts: (docType: string) => request<{ data: DocumentDraft[] }>(`/api/documents/${encodeURIComponent(docType)}/drafts`),
   createDraft: (body: { doc_type: string; action: string; user_input: string; target_university: string; target_program: string }) =>
     request<{ data: DocumentDraft; disclaimer: string; ai_available: boolean }>("/api/documents/drafts", { method: "POST", body: JSON.stringify(body) }),
-  getAssistantInfo: () => request<{ available: boolean; mode?: "ai" | "records" | "starting" | "off"; suggestions: string[] }>("/api/assistant/info"),
+  getAssistantInfo: () =>
+    request<{ available: boolean; mode?: "ai" | "records" | "starting" | "off"; provider?: string | null; web?: boolean; suggestions: string[] }>(
+      "/api/assistant/info"
+    ),
   askAssistant: (message: string, history: { role: "user" | "assistant"; content: string }[]) =>
     request<AssistantReply>("/api/assistant/chat", { method: "POST", body: JSON.stringify({ message, history }) }),
   getCountry: (slug: string) =>
@@ -661,6 +701,15 @@ export const api = {
 
   // ---- admin console
   adminOverview: () => request<AdminOverview>("/api/admin/overview"),
+  adminScholarshipUpdates: () => request<ScholarshipUpdatesInfo>("/api/admin/scholarship-updates"),
+  adminSaveUpdateSettings: (settings: UpdateSettings) =>
+    request<{ settings: UpdateSettings; next_run_at: string | null }>("/api/admin/scholarship-updates/settings", {
+      method: "PUT",
+      body: JSON.stringify(settings),
+    }),
+  adminRunUpdates: () => request<{ started: boolean }>("/api/admin/scholarship-updates/run", { method: "POST" }),
+  adminPublishScholarship: (id: number) =>
+    request<{ id: number; published: boolean }>(`/api/admin/scholarship-updates/${id}/publish`, { method: "POST" }),
   adminUsers: (p: { q?: string; role?: string; status?: string; page?: number }) =>
     request<Paged<AdminUser>>(`/api/admin/users${qs(p)}`),
   adminSetRole: (id: number, role: Role) =>

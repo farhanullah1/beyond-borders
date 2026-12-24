@@ -5,6 +5,7 @@ Endpoints:
   GET  /health            -> status, and which AI model (if any) is switched on
   POST /chat              -> grounded answer + sources
   POST /documents/draft   -> document draft (Module 7)
+  POST /scholarships/discover, /scholarships/next-round -> web research for automatic updates
 """
 from __future__ import annotations
 
@@ -16,9 +17,12 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
 from .config import Settings, get_settings
+import re
+
+from .autopilot import add_research_routes
 from .llm import Assistant, make_assistant
 from .prompts import chat_messages, draft_messages, records_only_answer
-from .retrieval import Doc, focus_docs, retrieve
+from .retrieval import Doc, detect_intents, focus_docs, retrieve
 
 log = logging.getLogger("beyond_borders.ai")
 
@@ -28,10 +32,34 @@ class Turn(BaseModel):
     content: str = Field(max_length=4000)
 
 
+class MatchIn(BaseModel):
+    """One of the student's scholarship matches, worked out by the Express server."""
+    name: str = Field(max_length=255)
+    country: str = Field(max_length=100)
+    degree_level: str = Field(max_length=50)
+    status: str = Field(max_length=20)
+    opens: str | None = Field(default=None, max_length=10)
+    closes: str = Field(max_length=10)
+    label: str = Field(max_length=60)
+    met: list[str] = Field(default_factory=list, max_length=8)
+    not_met: list[str] = Field(default_factory=list, max_length=8)
+    check: list[str] = Field(default_factory=list, max_length=8)
+    link: str = Field(max_length=200)
+    verified: bool = False
+
+
 class ChatRequest(BaseModel):
     message: str = Field(min_length=2, max_length=1000)
     history: list[Turn] = Field(default_factory=list, max_length=20)
     profile_facts: list[str] = Field(default_factory=list, max_length=12)
+    matches: list[MatchIn] = Field(default_factory=list, max_length=10)
+    today: str | None = Field(default=None, max_length=10)
+    web: bool = True
+
+
+class WebSource(BaseModel):
+    title: str
+    url: str
 
 
 class Source(BaseModel):
@@ -45,6 +73,24 @@ class ChatReply(BaseModel):
     answer: str
     sources: list[Source]
     used_ai: bool
+    web_sources: list[WebSource] = Field(default_factory=list)
+    used_web: bool = False
+
+
+# Questions where the student's own scholarship matches are the answer.
+_FOR_ME = re.compile(r"\b(for me|my profile|eligible|eligibility|match(es|ing)?|suit(s|able)?|qualify|should i apply|can i (get|apply))\b", re.I)
+
+
+def wants_matches(question: str) -> bool:
+    return "scholarship" in detect_intents(question) or bool(_FOR_ME.search(question))
+
+
+def mentioned(match: dict, answer: str) -> bool:
+    """True if the answer names this scholarship (its full name or its first two words)."""
+    text = answer.lower()
+    name = str(match.get("name", "")).lower()
+    short = " ".join(name.split()[:2])
+    return bool(name) and (name in text or (len(short) >= 6 and short in text))
 
 
 class DraftRequest(BaseModel):
@@ -142,21 +188,43 @@ def create_app(
                 out.append(Source(title=d.title, link=d.link, source_url=d.source_url, verified=d.verified))
             return out
 
+        matches = [m.model_dump() for m in req.matches]
+        for_me = wants_matches(req.message)
+
+        def match_sources(chosen: list[dict]) -> list[Source]:
+            return [Source(title=m["name"], link=m["link"], source_url=None, verified=m["verified"]) for m in chosen]
+
         def records_reply() -> ChatReply:
             focused = focus_docs(docs, req.message)
-            return ChatReply(answer=records_only_answer(focused, req.message), sources=sources_for(focused), used_ai=False)
+            shown = matches[:5] if for_me else []
+            picked = match_sources(shown)
+            links = {s.link for s in picked}
+            return ChatReply(answer=records_only_answer(focused, req.message, shown),
+                             sources=picked + [s for s in sources_for(focused) if s.link not in links], used_ai=False)
 
-        sources = sources_for(docs)
         if llm is None:
             return records_reply()
+        web_uses = settings.web_search_max if req.web else 0
+        web_on = isinstance(llm, Assistant) and web_uses > 0 and llm.supports_web()
+        messages = chat_messages(req.message, [t.model_dump() for t in req.history], req.profile_facts, docs,
+                                 matches=matches, today=req.today, web=web_on)
         try:
-            answer = llm(chat_messages(req.message, [t.model_dump() for t in req.history], req.profile_facts, docs))
+            if isinstance(llm, Assistant):
+                answer, cites = llm.ask(messages, web_uses=web_uses if web_on else 0)
+            else:
+                answer, cites = llm(messages), []
         except Exception:
             log.warning("AI call failed: %s", llm.describe().get("last_error") if isinstance(llm, Assistant) else "error")
             return records_reply()
         if not answer:
             return records_reply()
-        return ChatReply(answer=answer, sources=sources, used_ai=True)
+        named = [m for m in matches if mentioned(m, answer)]
+        if for_me and not named:
+            named = matches[:3]
+        picked = match_sources(named[:5])
+        links = {s.link for s in picked}
+        return ChatReply(answer=answer, sources=picked + [s for s in sources_for(docs) if s.link not in links], used_ai=True,
+                         web_sources=[WebSource(title=c["title"], url=c["url"]) for c in cites[:6]], used_web=bool(cites))
 
     @app.post("/documents/draft", response_model=DraftReply, dependencies=[Depends(require_token)])
     def draft(req: DraftRequest) -> DraftReply:
@@ -172,6 +240,7 @@ def create_app(
             raise HTTPException(status_code=502, detail="Empty draft")
         return DraftReply(content=content)
 
+    add_research_routes(app, llm, require_token)
     return app
 
 

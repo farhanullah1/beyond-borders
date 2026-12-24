@@ -31,6 +31,22 @@ export function AdminOverviewPage({ user }: { user: User }) {
           {isAdmin && data.assistant && <AssistantStatus status={data.assistant} />}
 
           {isAdmin && (
+            <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="h-updates">
+              <div className="min-w-0">
+                <h2 id="h-updates" className="text-lg font-semibold text-slate-900">Scholarship updates</h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  {data.scholarship_updates
+                    ? `Last check ${timeAgo(data.scholarship_updates.started_at)}: ${data.scholarship_updates.added} added, ${data.scholarship_updates.redated} ${data.scholarship_updates.redated === 1 ? "new round" : "new rounds"}, ${data.scholarship_updates.closed} closed.`
+                    : "Closed scholarships leave the site by themselves. New ones are found once Claude is connected."}
+                </p>
+              </div>
+              <Link to="/admin/scholarship-updates" className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-800 hover:border-indigo-400">
+                Open
+              </Link>
+            </section>
+          )}
+
+          {isAdmin && (
             <section className="rounded-xl border border-slate-200 bg-white p-5">
               <h2 className="text-lg font-semibold text-slate-900">Content health</h2>
               <p className="mt-1 text-sm text-slate-600">Records not yet verified against an official source, or past their review date.</p>
@@ -99,10 +115,19 @@ function AssistantStatus({ status }: { status: NonNullable<AdminOverview["assist
       {state === "off" && <p className="mt-1 text-sm text-slate-700">The assistant isn't running. It starts with the server after a deploy; check the deploy log if it stays off.</p>}
       {state === "records" && (
         <p className="mt-1 text-sm text-slate-700">
-          Running, answering straight from Beyond Borders' records. To let an AI model write the answers, add one API key (for example GROQ_API_KEY or GEMINI_API_KEY, both free) in the web service's environment settings on Render, then redeploy.
+          Running, answering from students' scholarship matches and Beyond Borders' records. Add ANTHROPIC_API_KEY (Claude) in the web service's
+          Environment settings on Render to have answers written by Claude, checked against official websites, and to find new scholarships
+          automatically. GROQ_API_KEY or GEMINI_API_KEY (free) also write answers, without the web checks.
         </p>
       )}
-      {state === "ai" && <p className="mt-1 text-sm text-slate-700">Running with {status.provider}{status.model ? ` (${status.model})` : ""}. Answers are written by AI from the platform's records.</p>}
+      {state === "ai" && (
+        <p className="mt-1 text-sm text-slate-700">
+          Running with {status.provider}{status.model ? ` (${status.model})` : ""}.{" "}
+          {status.web_search
+            ? "Answers use students' matches and the platform's records, and Claude checks official websites for anything newer."
+            : "Answers are written by AI from students' matches and the platform's records."}
+        </p>
+      )}
       {state === "error" && (
         <p className="mt-1 text-sm text-slate-700">
           {status.provider} is set up, but the last call failed ({status.last_error}). Students still get answers from the records. Check the API key on Render.

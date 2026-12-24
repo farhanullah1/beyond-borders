@@ -346,6 +346,32 @@ export const GENERATED_FIELDS: Record<string, FieldDef[]> = {
       "name": "is_sponsored",
       "kind": "bool",
       "required": false
+    },
+    {
+      "name": "is_published",
+      "kind": "bool",
+      "required": false
+    },
+    {
+      "name": "source",
+      "kind": "string",
+      "required": false,
+      "max": 20
+    },
+    {
+      "name": "found_at",
+      "kind": "date",
+      "required": false
+    },
+    {
+      "name": "source_page",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "name": "next_round_checked_at",
+      "kind": "date",
+      "required": false
     }
   ],
   "scholarship_eligibility": [

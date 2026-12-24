@@ -10,6 +10,7 @@ straight from the platform's own records.
 from __future__ import annotations
 
 import logging
+import os
 import threading
 from typing import Any, Callable
 
@@ -62,6 +63,34 @@ _NOT_CHAT = ("image", "tts", "audio", "live", "embed", "guard", "whisper", "tran
 LLM = Callable[[list[dict]], str]
 
 
+# Claude's built-in web tools (versions that every current Claude model accepts).
+WEB_SEARCH_TOOL = os.getenv("AI_WEB_SEARCH_TOOL", "web_search_20250305").strip() or "web_search_20250305"
+WEB_FETCH_TOOL = os.getenv("AI_WEB_FETCH_TOOL", "web_fetch_20250910").strip() or "web_fetch_20250910"
+# Search results tuned for students in Pakistan; AI_WEB_COUNTRY="" switches this off.
+_COUNTRY = os.getenv("AI_WEB_COUNTRY", "PK").strip().upper()
+USER_LOCATION = {"type": "approximate", "country": _COUNTRY, "timezone": os.getenv("AI_WEB_TIMEZONE", "Asia/Karachi")} if len(_COUNTRY) == 2 else None
+
+
+def _add_page(pages: list[dict], url: Any, title: Any = None, age: Any = None) -> None:
+    """Add a web page once, keeping only plain http(s) links."""
+    if not isinstance(url, str) or not url.startswith(("https://", "http://")) or len(url) > 600:
+        return
+    if any(p["url"] == url for p in pages):
+        return
+    page = {"url": url, "title": (str(title).strip() if title else url)[:200]}
+    if age:
+        page["age"] = str(age)[:40]
+    pages.append(page)
+
+
+class WebSearchUnavailable(Exception):
+    """The provider refused the web search tool (for example, an admin turned it off)."""
+
+
+class LocationRejected(Exception):
+    """Claude didn't accept the search location (for example, an unsupported country code)."""
+
+
 def choose_model(available: list[str], prefer: tuple[str, ...]) -> str | None:
     """The best chat model from a provider's list: exact preferred names first, then the
     shortest name containing a preferred word (the base model, not a variant)."""
@@ -108,6 +137,8 @@ class Assistant:
         self._lock = threading.Lock()
         self._client = None
         self.last_error: str | None = None
+        self.web_ok = True
+        self.location_ok = True
 
     # ---------------------------------------------------------------- models
 
@@ -195,8 +226,106 @@ class Assistant:
         self.last_error = None
         return text
 
+    # ---------------------------------------------------------------- web tools (Claude only)
+
+    def supports_web(self) -> bool:
+        """True when answers can use Claude's web search (Claude key set, not switched off)."""
+        setting = os.getenv("AI_WEB_SEARCH", "on").strip().lower()
+        return self.provider == "anthropic" and self.web_ok and setting not in ("off", "0", "false", "no")
+
+    def _claude_with_tools(self, model: str, messages: list[dict], tools: list[dict], max_tokens: int,
+                           timeout: float = 120) -> dict[str, Any]:
+        """One Claude turn with Anthropic's server tools (web search, web fetch).
+        Returns the answer text, the pages it cites and every page it saw."""
+        import httpx
+
+        system, turns = split_system(messages)
+        paused: list[dict] = []
+        texts: list[str] = []
+        cites: list[dict] = []
+        seen: list[dict] = []
+        for _ in range(5):  # a long search turn can pause; sending it back lets Claude finish
+            convo = turns + ([{"role": "assistant", "content": paused}] if paused else [])
+            r = httpx.post(f"{self.base_url}/messages", headers=self._anthropic_headers(), timeout=timeout,
+                           json={"model": model, "max_tokens": max_tokens, "system": system, "messages": convo, "tools": tools})
+            if r.status_code == 400 and "user_location" in r.text.lower():
+                raise LocationRejected(r.text[:300])
+            if r.status_code == 400 and any(w in r.text.lower() for w in ("web search", "web_search", "web fetch", "web_fetch", "server tool")):
+                raise WebSearchUnavailable(r.text[:300])
+            if r.status_code == 404:
+                raise LookupError("model not found")
+            r.raise_for_status()
+            data = r.json()
+            blocks = data.get("content", []) or []
+            for b in blocks:
+                kind = b.get("type")
+                if kind == "text":
+                    texts.append(b.get("text", ""))
+                    for c in b.get("citations") or []:
+                        _add_page(cites, c.get("url"), c.get("title"))
+                elif kind == "web_search_tool_result" and isinstance(b.get("content"), list):
+                    for item in b["content"]:
+                        _add_page(seen, item.get("url"), item.get("title"), item.get("page_age"))
+                elif kind == "web_fetch_tool_result" and isinstance(b.get("content"), dict):
+                    res = b["content"]
+                    if res.get("type") == "web_fetch_result":
+                        _add_page(seen, res.get("url"), (res.get("content") or {}).get("title"))
+            if data.get("stop_reason") != "pause_turn":
+                break
+            paused = paused + blocks
+        for page in cites:
+            _add_page(seen, page["url"], page["title"])
+        return {"text": "".join(texts).strip(), "cites": cites, "seen": seen}
+
+    def ask(self, messages: list[dict], web_uses: int = 0, max_tokens: int = 1200) -> tuple[str, list[dict]]:
+        """The answer and the web pages it cites. Searches the web when asked to and possible;
+        if that fails for any reason the question is answered without the web."""
+        if web_uses > 0 and self.supports_web():
+            model = self.resolve_model()
+            tool = {"type": WEB_SEARCH_TOOL, "name": "web_search", "max_uses": web_uses}
+            if USER_LOCATION and self.location_ok:
+                tool["user_location"] = USER_LOCATION
+            try:
+                try:
+                    out = self._claude_with_tools(model, messages, [tool], max_tokens, timeout=60)
+                except LocationRejected:
+                    self.location_ok = False  # search without the location from now on
+                    tool.pop("user_location", None)
+                    out = self._claude_with_tools(model, messages, [tool], max_tokens, timeout=60)
+                if out["text"]:
+                    self.last_error = None
+                    return out["text"], out["cites"]
+            except WebSearchUnavailable:
+                log.warning("web search isn't available for this Claude account; answering without it")
+                self.web_ok = False
+            except LookupError:
+                self.resolve_model(force=True)
+            except Exception as exc:
+                self.last_error = _describe(exc)
+                log.warning("answer with web search failed (%s); answering without it", self.last_error)
+        return self(messages), []
+
+    def research(self, messages: list[dict], searches: int = 6, fetches: int = 4, max_tokens: int = 6000) -> dict[str, Any]:
+        """Web research for the scholarship updates (search and read official pages)."""
+        if not self.supports_web():
+            raise RuntimeError("web research needs a Claude API key")
+        model = os.getenv("AI_RESEARCH_MODEL", "").strip() or self.resolve_model()
+        tools: list[dict] = [{"type": WEB_SEARCH_TOOL, "name": "web_search", "max_uses": max(1, searches)}]
+        if fetches > 0:
+            tools.append({"type": WEB_FETCH_TOOL, "name": "web_fetch", "max_uses": fetches, "max_content_tokens": 8000})
+        try:
+            out = self._claude_with_tools(model, messages, tools, max_tokens, timeout=240)
+        except WebSearchUnavailable:
+            self.web_ok = False
+            raise RuntimeError("web search is turned off for this Claude account")
+        except Exception as exc:
+            self.last_error = _describe(exc)
+            raise
+        self.last_error = None
+        return out
+
     def describe(self) -> dict[str, Any]:
-        return {"provider": self.label, "model": self.model, "last_error": self.last_error}
+        return {"provider": self.label, "model": self.model, "last_error": self.last_error, "web_search": self.supports_web()}
 
 
 def _describe(exc: Exception) -> str:
@@ -204,6 +333,12 @@ def _describe(exc: Exception) -> str:
     status = getattr(exc, "status_code", None) or getattr(getattr(exc, "response", None), "status_code", None)
     hint = {401: "the API key was rejected", 403: "the API key isn't allowed to use this model",
             429: "the provider's rate limit or free quota was reached"}.get(status or 0, "")
+    try:
+        body = str(getattr(getattr(exc, "response", None), "text", "") or "").lower()
+    except Exception:  # some error objects have no readable body
+        body = ""
+    if "credit balance" in body or "billing" in body or "insufficient" in body:
+        hint = "the account has no API credit left"
     return f"{type(exc).__name__}{f' {status}' if status else ''}{f': {hint}' if hint else ''}"
 
 

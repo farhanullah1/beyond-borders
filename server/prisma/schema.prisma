@@ -171,6 +171,14 @@ model Scholarship {
   last_verified_at           DateTime? @db.Date
   next_review_date           DateTime? @db.Date
   is_sponsored               Boolean   @default(false)
+  // Shown on the site. Scholarships found automatically can wait for an admin's review.
+  is_published               Boolean   @default(true)
+  // Where the record came from: "admin" (added by hand or starter data) or "auto" (found on the web).
+  source                     String    @default("admin") @db.VarChar(20)
+  found_at                   DateTime?
+  // The official page the automatic update used, and when it last looked for the next round.
+  source_page                String?   @db.Text
+  next_round_checked_at      DateTime?
   created_at                 DateTime  @default(now())
   eligibility                ScholarshipEligibility?
   saved_by                   SavedScholarship[]
@@ -178,6 +186,7 @@ model Scholarship {
   @@unique([name, country])
   @@index([country])
   @@index([closing_date])
+  @@index([is_published])
   @@map("scholarships")
 }
 
@@ -594,4 +603,30 @@ model ContentSync {
   created_at DateTime @default(now())
 
   @@map("content_sync")
+}
+
+// Settings the admin console changes (stored as JSON under a key).
+model AppSetting {
+  key        String   @id @db.VarChar(80)
+  value      Json
+  updated_at DateTime @updatedAt
+
+  @@map("app_settings")
+}
+
+// One run of the automatic scholarship updates: what it added, re-dated and found closed.
+model ScholarshipUpdateRun {
+  id          Int       @id @default(autoincrement())
+  trigger     String    @db.VarChar(20) // "schedule" | "admin"
+  status      String    @db.VarChar(20) // "running" | "done" | "failed" | "skipped"
+  started_at  DateTime  @default(now())
+  finished_at DateTime?
+  added       Int       @default(0)
+  redated     Int       @default(0)
+  closed      Int       @default(0)
+  notes       Json      @default("[]")
+  error       String?   @db.Text
+
+  @@index([started_at])
+  @@map("scholarship_update_runs")
 }

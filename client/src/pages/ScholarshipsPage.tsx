@@ -22,6 +22,9 @@ const CATEGORY_COLOUR: Record<string, string> = {
   "Research-based": "#0F2742",
 };
 
+// Found by the automatic updates in the last three weeks.
+const isNew = (s: Scholarship) => s.source === "auto" && Boolean(s.found_at) && Date.now() - new Date(s.found_at!).getTime() < 21 * 86_400_000;
+
 function ScholarshipCard({ s }: { s: Row }) {
   return (
     <Link
@@ -32,6 +35,11 @@ function ScholarshipCard({ s }: { s: Row }) {
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <DeadlineBadge s={s} />
+          {isNew(s) && (
+            <span className="rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-800 dark:bg-sky-900/40 dark:text-sky-200" title="Found on the official website by Beyond Borders' automatic updates">
+              New
+            </span>
+          )}
           {s.match && <MatchLabel match={s.match} />}
         </div>
         {s.match && s.timeline_status !== "Closed" && <ProgressRing value={s.match.score} size={54} stroke={6} sublabel="match" />}

@@ -1,5 +1,15 @@
 import { Router, type Request, type Response } from "express";
 import { aiHealth } from "../services/aiProcess.js";
+import {
+  getUpdateSettings,
+  isRunning,
+  latestUpdateRun,
+  nextRunAt,
+  runScholarshipUpdates,
+  saveUpdateSettings,
+  settingsSchema,
+} from "../services/scholarshipUpdates.js";
+import { startOfToday } from "../services/scholarships.js";
 import rateLimit from "express-rate-limit";
 import { z, type ZodError } from "zod";
 import { prisma } from "../db/prisma.js";
@@ -113,8 +123,93 @@ adminRouter.get("/admin/overview", requireRole("moderator"), async (req: Request
     moderation: { pending_posts: pendingPosts, pending_replies: pendingReplies, open_reports: openReports },
     content,
     assistant: await aiHealth(),
+    scholarship_updates: await latestUpdateRun(),
     recent_activity: recent,
   });
+});
+
+// ------------------------------------------------------------------ automatic scholarship updates
+
+adminRouter.get("/admin/scholarship-updates", requireRole("admin"), async (_req: Request, res: Response) => {
+  const today = startOfToday();
+  const [settings, runs, health, autoTotal, waiting, liveNow, closedHidden, next] = await Promise.all([
+    getUpdateSettings(),
+    prisma.scholarshipUpdateRun.findMany({ orderBy: { started_at: "desc" }, take: 12 }),
+    aiHealth(),
+    prisma.scholarship.count({ where: { source: "auto" } }),
+    prisma.scholarship.findMany({
+      where: { is_published: false },
+      orderBy: { found_at: "desc" },
+      take: 20,
+      select: { id: true, name: true, country: true, closing_date: true, official_application_url: true, found_at: true },
+    }),
+    prisma.scholarship.count({ where: { is_published: true, closing_date: { gte: today } } }),
+    prisma.scholarship.count({ where: { is_published: true, closing_date: { lt: today } } }),
+    nextRunAt(),
+  ]);
+  res.json({
+    settings,
+    running: isRunning(),
+    next_run_at: next,
+    ai: { ready: health.web_search, provider: health.provider, model: health.model, last_error: health.last_error },
+    counts: { auto_total: autoTotal, waiting_review: waiting.length, live_now: liveNow, closed_hidden: closedHidden },
+    waiting,
+    runs,
+  });
+});
+
+adminRouter.put("/admin/scholarship-updates/settings", requireRole("admin"), async (req: Request, res: Response) => {
+  const parsed = settingsSchema.safeParse(req.body ?? {});
+  if (!parsed.success) {
+    invalid(res, parsed.error);
+    return;
+  }
+  await saveUpdateSettings(parsed.data);
+  await audit(req, {
+    action: "content.updated",
+    actorId: req.staff!.id,
+    actorEmail: req.staff!.email,
+    targetType: "settings",
+    targetId: "scholarship_updates",
+    details: parsed.data,
+  });
+  res.json({ settings: parsed.data, next_run_at: await nextRunAt() });
+});
+
+adminRouter.post("/admin/scholarship-updates/run", requireRole("admin"), async (req: Request, res: Response) => {
+  if (isRunning()) {
+    res.status(409).json({ error: "A check is already running. It usually takes 1 to 3 minutes." });
+    return;
+  }
+  // The web research takes a few minutes, so it runs in the background; the page polls for the result.
+  void runScholarshipUpdates("admin");
+  await audit(req, {
+    action: "content.updated",
+    actorId: req.staff!.id,
+    actorEmail: req.staff!.email,
+    targetType: "settings",
+    targetId: "scholarship_updates.run",
+  });
+  res.status(202).json({ started: true });
+});
+
+adminRouter.post("/admin/scholarship-updates/:id/publish", requireRole("admin"), async (req: Request, res: Response) => {
+  const id = parseId(req.params.id);
+  const row = id ? await prisma.scholarship.findUnique({ where: { id }, select: { id: true, name: true } }) : null;
+  if (!row) {
+    res.status(404).json({ error: "Scholarship not found." });
+    return;
+  }
+  await prisma.scholarship.update({ where: { id: row.id }, data: { is_published: true } });
+  await audit(req, {
+    action: "content.updated",
+    actorId: req.staff!.id,
+    actorEmail: req.staff!.email,
+    targetType: "scholarships",
+    targetId: row.id,
+    details: { is_published: true },
+  });
+  res.json({ id: row.id, published: true });
 });
 
 // ------------------------------------------------------------------ users
