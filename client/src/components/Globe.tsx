@@ -128,15 +128,19 @@ export function Globe({
 
   function onPointerDown(e: React.PointerEvent) {
     if (!interactive) return;
+    // No pointer capture yet: with capture, the browser sends the click to the globe itself and
+    // a country under the pointer never hears it. Capture starts once the pointer really drags.
     dragging.current = { x: e.clientX, y: e.clientY, moved: false };
-    (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
   }
   function onPointerMove(e: React.PointerEvent) {
     const d = dragging.current;
     if (!d) return;
     const dx = e.clientX - d.x;
     const dy = e.clientY - d.y;
-    if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
+    if (!d.moved && Math.abs(dx) + Math.abs(dy) > 3) {
+      d.moved = true;
+      (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+    }
     d.x = e.clientX;
     d.y = e.clientY;
     rotation.current = [rotation.current[0] + dx * DRAG, Math.max(-65, Math.min(65, rotation.current[1] - dy * DRAG))];
