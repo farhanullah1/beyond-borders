@@ -550,8 +550,133 @@ def test_chat_passes_googles_search_suggestions_with_a_gemini_answer(monkeypatch
     from app.llm import PROVIDERS, Assistant
 
     a = Assistant("gemini", "gk", "gemini-3.8-flash", PROVIDERS["gemini"]["base_url"])
+    monkeypatch.setattr(a, "warm_up", lambda: None)
     monkeypatch.setattr(a, "answer", lambda messages, web_uses=0, max_tokens=1200: {
         "text": "Answer.", "cites": [{"url": "https://vertexaisearch.cloud.google.com/x", "title": "daad.de"}], "seen": [],
         "widget": "<div>chips</div>"})
     r = TestClient(create_app(SETTINGS, llm=a, retriever=lambda q: [])).post("/chat", json={"message": "When is DAAD due?"}, headers=H).json()
     assert r["search_widget"] == "<div>chips</div>" and r["web_sources"][0]["title"] == "daad.de" and r["used_web"] is True
+
+
+def test_gemini_answers_through_googles_own_api_so_new_aq_keys_work(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    sent = {}
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        sent.update(url=url, headers=headers, body=json)
+        return FakeResponse({"candidates": [{"finishReason": "STOP", "content": {"parts": [
+            {"text": "Weighing the records...", "thought": True}, {"text": "Yes, up to 24 hours a week."}]}}]})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("gemini", "AQ.test-key", "gemini-3.5-flash", PROVIDERS["gemini"]["base_url"])
+    text = a([{"role": "system", "content": "rules"}, {"role": "assistant", "content": "Hi!"}, {"role": "user", "content": "Can I work?"}])
+    assert text == "Yes, up to 24 hours a week."
+    assert sent["url"] == "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent"
+    assert sent["headers"]["x-goog-api-key"] == "AQ.test-key" and "Authorization" not in sent["headers"]
+    assert sent["body"]["systemInstruction"]["parts"][0]["text"] == "rules"
+    assert sent["body"]["contents"] == [{"role": "user", "parts": [{"text": "Can I work?"}]}]
+    config = sent["body"]["generationConfig"]
+    assert config["thinkingConfig"] == {"thinkingLevel": "low"} and config["maxOutputTokens"] > 1200
+
+
+def test_gemini_asks_again_without_a_thinking_setting_the_model_refuses(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    bodies = []
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        bodies.append(json)
+        if "thinkingConfig" in json["generationConfig"]:
+            return FakeResponse({"error": {"message": "Thinking level is not supported for this model."}}, 400)
+        return FakeResponse({"candidates": [{"content": {"parts": [{"text": "Answer."}]}}]})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("gemini", "gk", "gemini-flash-latest", PROVIDERS["gemini"]["base_url"])
+    assert a([{"role": "user", "content": "hi"}]) == "Answer."
+    assert len(bodies) == 2 and "thinkingConfig" not in bodies[1]["generationConfig"]
+
+
+def test_gemini_gets_more_room_when_thinking_used_it_all(monkeypatch):
+    import httpx
+
+    from app.llm import GEMINI_MAX_ROOM, PROVIDERS, Assistant
+
+    rooms = []
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        rooms.append(json["generationConfig"]["maxOutputTokens"])
+        if len(rooms) == 1:
+            return FakeResponse({"candidates": [{"finishReason": "MAX_TOKENS", "content": {"parts": []}}]})
+        return FakeResponse({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "Full answer."}]}}]})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("gemini", "gk", "gemini-2.5-pro", PROVIDERS["gemini"]["base_url"])
+    assert a([{"role": "user", "content": "hi"}]) == "Full answer."
+    assert rooms[1] == GEMINI_MAX_ROOM > rooms[0]
+
+
+def test_gemini_lists_models_from_googles_own_api_and_marks_the_key_accepted(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    seen = {}
+
+    def fake_get(url, headers=None, params=None, timeout=None):
+        seen.update(url=url, headers=headers)
+        return FakeResponse({"models": [
+            {"name": "models/text-embedding-004", "supportedGenerationMethods": ["embedContent"]},
+            {"name": "models/gemini-2.5-flash-image", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-2.5-flash", "supportedGenerationMethods": ["generateContent", "countTokens"]},
+            {"name": "models/gemini-3.5-flash", "supportedGenerationMethods": ["generateContent"]}]})
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+    a = Assistant("gemini", "AQ.k", "", PROVIDERS["gemini"]["base_url"])
+    assert a.resolve_model() == "gemini-3.5-flash" and a.key_ok is True
+    assert seen["url"] == "https://generativelanguage.googleapis.com/v1beta/models" and seen["headers"]["x-goog-api-key"] == "AQ.k"
+
+
+def test_gemini_check_at_start_moves_past_a_model_with_no_free_quota(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    listed = {"models": [{"name": "models/gemini-3.6-flash"}, {"name": "models/gemini-3.5-flash"}]}
+    monkeypatch.setattr(httpx, "get", lambda url, **kw: FakeResponse(listed))
+    tried = []
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        tried.append(url.rsplit("/", 1)[1])
+        if "gemini-3.6-flash" in url:
+            return FakeResponse({"error": {"message": "Quota exceeded ... limit: 0, model: gemini-3.6-flash"}}, 429)
+        return FakeResponse({"candidates": [{"content": {"parts": [{"text": "ready"}]}}]})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("gemini", "gk", "", PROVIDERS["gemini"]["base_url"])
+    a.warm_up()
+    assert a.model == "gemini-3.5-flash" and a.key_ok is True and a.last_error is None
+    assert tried == ["gemini-3.6-flash:generateContent", "gemini-3.5-flash:generateContent"]
+
+
+def test_gemini_check_at_start_reports_a_refused_key(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    class Refused(Exception):
+        def __init__(self):
+            super().__init__("refused")
+            self.response = type("R", (), {"status_code": 401, "text": "API key not valid"})()
+
+    def fake_get(url, **kw):
+        raise Refused()
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+    a = Assistant("gemini", "bad", "", PROVIDERS["gemini"]["base_url"])
+    a.warm_up()
+    assert a.key_ok is False and "rejected" in (a.last_error or "") and a.describe()["key_ok"] is False

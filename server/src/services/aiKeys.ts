@@ -11,7 +11,7 @@ import { env } from "../config/env.js";
  */
 
 export const AI_PROVIDERS = {
-  gemini: { label: "Gemini (Google)", envVars: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], hint: "starts with AIza", free: true },
+  gemini: { label: "Gemini (Google)", envVars: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], hint: "starts with AQ. (older keys: AIza)", free: true },
   anthropic: { label: "Claude (Anthropic)", envVars: ["ANTHROPIC_API_KEY", "CLAUDE_API_KEY"], hint: "starts with sk-ant-", free: false },
   xai: { label: "Grok (xAI)", envVars: ["XAI_API_KEY", "GROK_API_KEY"], hint: "starts with xai-", free: false },
   groq: { label: "Groq", envVars: ["GROQ_API_KEY"], hint: "starts with gsk_", free: true },

@@ -171,7 +171,7 @@ def create_app(
 
     if isinstance(llm, Assistant):
         # Find a working model in the background, so the first question isn't slowed down.
-        threading.Thread(target=llm.resolve_model, daemon=True).start()
+        threading.Thread(target=llm.warm_up, daemon=True).start()
     if isinstance(knowledge, KnowledgeCache):
         # Read the records for direct answers now rather than on the first question.
         threading.Thread(target=knowledge, daemon=True).start()

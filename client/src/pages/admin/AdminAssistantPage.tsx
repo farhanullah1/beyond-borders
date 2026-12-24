@@ -144,7 +144,7 @@ export function AdminAssistantPage({ user }: { user: User }) {
             onChange={(e) => setProvider(e.target.value)}
             className="mt-1 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3 text-[15px] focus:border-avion-500 focus:outline-none focus:ring-4 focus:ring-avion-100"
           >
-            {(info?.providers ?? [{ key: "gemini", label: "Gemini (Google)", hint: "starts with AIza", free: true }]).map((p) => (
+            {(info?.providers ?? [{ key: "gemini", label: "Gemini (Google)", hint: "starts with AQ. (older keys: AIza)", free: true }]).map((p) => (
               <option key={p.key} value={p.key}>
                 {p.label}
                 {p.key === "gemini" ? " (free, recommended)" : p.free ? " (free tier)" : ""}
@@ -189,7 +189,7 @@ export function AdminAssistantPage({ user }: { user: User }) {
               and sign in with a Google account.
             </li>
             <li>Choose <span className="font-semibold">Create API key</span> (accept Google's terms if it asks).</li>
-            <li>Copy the key. It starts with <span className="font-mono">AIza</span>.</li>
+            <li>Copy the key. New keys start with <span className="font-mono">AQ.</span> (older ones with <span className="font-mono">AIza</span>).</li>
             <li>Paste it on the left and choose <span className="font-semibold">Save and test</span>.</li>
           </ol>
           <p className="mt-3 text-xs text-slate-600">

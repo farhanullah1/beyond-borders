@@ -135,6 +135,8 @@ export interface AiHealth {
   last_error: string | null;
   /** Claude can search the web for answers and automatic updates. */
   web_search: boolean;
+  /** True once the AI service accepted the key, false if it refused it, null if not checked yet. */
+  key_ok: boolean | null;
 }
 
 let cached: { at: number; value: AiHealth } | null = null;
@@ -142,7 +144,7 @@ let cached: { at: number; value: AiHealth } | null = null;
 /** The assistant's status, cached for 30 seconds so pages never wait on it. */
 export async function aiHealth(): Promise<AiHealth> {
   if (cached && Date.now() - cached.at < 30_000) return cached.value;
-  const off: AiHealth = { running: false, ai_enabled: false, provider: null, model: null, last_error: null, web_search: false };
+  const off: AiHealth = { running: false, ai_enabled: false, provider: null, model: null, last_error: null, web_search: false, key_ok: null };
   if (!env.aiServiceUrl) return off;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 1500);
@@ -152,6 +154,7 @@ export async function aiHealth(): Promise<AiHealth> {
     if (res.ok) {
       const body = (await res.json()) as {
         llm?: boolean; provider?: string | null; model?: string | null; last_error?: string | null; web_search?: boolean;
+        key_ok?: boolean | null;
       };
       value = {
         running: true,
@@ -160,6 +163,7 @@ export async function aiHealth(): Promise<AiHealth> {
         model: body.model ?? null,
         last_error: body.last_error ?? null,
         web_search: Boolean(body.web_search),
+        key_ok: typeof body.key_ok === "boolean" ? body.key_ok : null,
       };
     }
   } catch {

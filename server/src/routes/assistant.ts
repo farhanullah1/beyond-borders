@@ -61,6 +61,9 @@ assistantRouter.get("/assistant/info", async (_req: Request, res: Response) => {
     available: Boolean(env.aiServiceUrl),
     mode,
     provider: mode === "ai" ? health.provider : null,
+    // Which model answers, and whether the AI service has accepted the key (null: not checked yet).
+    model: mode === "ai" ? health.model : null,
+    key_ok: mode === "ai" ? health.key_ok : null,
     web: mode === "ai" && health.web_search,
     suggestions: SUGGESTED_QUESTIONS,
   });

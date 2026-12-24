@@ -10,6 +10,10 @@ straight from the platform's own records.
 Web search (current deadlines, new rounds) works with three of them: Claude (Anthropic's web
 search), Gemini (Grounding with Google Search; free on Gemini 2.5 Flash-Lite, up to 500 a day)
 and Grok (xAI's web search). Groq and OpenAI keys answer without the web.
+
+Gemini is always called through Google's own API with the x-goog-api-key header. Google AI
+Studio now hands out "AQ." keys, which its OpenAI-style endpoint rejects (it reads a Bearer
+token as an OAuth token); Google's own API takes both those and the older "AIza" keys.
 """
 from __future__ import annotations
 
@@ -77,7 +81,28 @@ WEB_FETCH_TOOL = os.getenv("AI_WEB_FETCH_TOOL", "web_fetch_20250910").strip() or
 # Providers whose keys can search the web, and Gemini's model with free Google Search.
 WEB_PROVIDERS = ("anthropic", "gemini", "xai")
 GEMINI_WEB_MODEL = "gemini-2.5-flash-lite"
+# Gemini's thinking counts towards maxOutputTokens, so leave room for it on top of the answer.
+GEMINI_THINKING_ROOM = 3000
+GEMINI_MAX_ROOM = 16000
 _DOMAIN = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
+
+
+def gemini_thinking(model: str) -> dict[str, Any] | None:
+    """Keep thinking short: answers come from the records we send, so speed matters more.
+    Gemini 3 takes a thinking level, 2.5 Flash a budget; other models keep their default."""
+    m = model.lower()
+    if m.startswith("gemini-3") or m.endswith("-latest"):
+        return {"thinkingLevel": "low"}
+    if m.startswith("gemini-2.5-flash") and "lite" not in m:
+        return {"thinkingBudget": 0}
+    return None
+
+
+def gemini_text(data: dict) -> tuple[str, str, dict]:
+    """The answer text (without thought summaries), why Gemini stopped, and the grounding data."""
+    cand = (data.get("candidates") or [{}])[0]
+    text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
+    return text.strip(), str(cand.get("finishReason") or ""), cand.get("groundingMetadata") or {}
 _GROK_MARKER = re.compile(r"\s?\(?\[\[?\d+\]?\]\(https?://[^)\s]+\)\)?")
 # Search results tuned for students in Pakistan; AI_WEB_COUNTRY="" switches this off.
 _COUNTRY = os.getenv("AI_WEB_COUNTRY", "PK").strip().upper()
@@ -153,6 +178,8 @@ class Assistant:
         self._lock = threading.Lock()
         self._client = None
         self.last_error: str | None = None
+        # True once the provider has accepted the key, False if it refused it, None if not checked yet.
+        self.key_ok: bool | None = None
         self.web_ok = True
         self.location_ok = True
         self._web_paused_until = 0.0
@@ -163,6 +190,24 @@ class Assistant:
     def _list_models(self) -> list[str]:
         import httpx
 
+        if self.provider == "gemini":
+            names: list[str] = []
+            token = ""
+            for _ in range(5):  # the list comes in pages
+                params: dict[str, Any] = {"pageSize": 1000}
+                if token:
+                    params["pageToken"] = token
+                r = httpx.get(f"{self._gemini_root()}/models", headers=self._gemini_headers(), params=params, timeout=10)
+                r.raise_for_status()
+                data = r.json()
+                for m in data.get("models", []) or []:
+                    methods = m.get("supportedGenerationMethods") or ["generateContent"]
+                    if m.get("name") and "generateContent" in methods:
+                        names.append(m["name"])
+                token = data.get("nextPageToken") or ""
+                if not token:
+                    break
+            return names
         if self.provider == "anthropic":
             r = httpx.get(f"{self.base_url}/models", headers=self._anthropic_headers(), params={"limit": 100}, timeout=10)
         else:
@@ -180,8 +225,12 @@ class Assistant:
             picked = None
             try:
                 picked = choose_model(self._list_models(), PROVIDERS[self.provider]["prefer"], self._bad_models)
+                self.key_ok = True  # the provider listed its models for this key
             except Exception as exc:  # listing models is optional; the default usually works
-                log.warning("could not list %s models: %s", self.provider, type(exc).__name__)
+                log.warning("could not list %s models: %s", self.provider, _describe(exc))
+                if _status(exc) in (400, 401, 403):
+                    self.key_ok = False
+                    self.last_error = _describe(exc)
             self.model = picked or self.fixed_model or PROVIDERS[self.provider]["default"]
             log.info("assistant using %s model %s", self.label, self.model)
             return self.model
@@ -190,6 +239,54 @@ class Assistant:
 
     def _anthropic_headers(self) -> dict[str, str]:
         return {"x-api-key": self._key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
+
+    def _gemini_root(self) -> str:
+        """Google's own Gemini API (".../v1beta"), whatever OpenAI-style base URL was configured."""
+        return self.base_url.split("/openai")[0].rstrip("/")
+
+    def _gemini_headers(self) -> dict[str, str]:
+        # x-goog-api-key works for both "AQ." and "AIza" keys; a Bearer header doesn't for "AQ." keys.
+        return {"x-goog-api-key": self._key, "content-type": "application/json"}
+
+    @staticmethod
+    def _gemini_body(messages: list[dict], room: int, thinking: dict | None = None, tools: list[dict] | None = None) -> dict:
+        system, turns = split_system(messages)
+        config: dict[str, Any] = {"temperature": 0.3, "maxOutputTokens": room}
+        if thinking:
+            config["thinkingConfig"] = thinking
+        body: dict[str, Any] = {
+            "contents": [{"role": "model" if t["role"] == "assistant" else "user", "parts": [{"text": t["content"]}]} for t in turns],
+            "generationConfig": config,
+        }
+        if tools:
+            body["tools"] = tools
+        if system:
+            body["systemInstruction"] = {"parts": [{"text": system}]}
+        return body
+
+    def _call_gemini(self, model: str, messages: list[dict], max_tokens: int = 1200, timeout: float = 45) -> str:
+        """A plain Gemini answer through Google's own API."""
+        import httpx
+
+        url = f"{self._gemini_root()}/models/{model}:generateContent"
+        thinking = gemini_thinking(model)
+        room = max_tokens + GEMINI_THINKING_ROOM
+        for _ in range(3):
+            r = httpx.post(url, headers=self._gemini_headers(), json=self._gemini_body(messages, room, thinking), timeout=timeout)
+            low = r.text.lower() if r.status_code >= 400 else ""
+            if r.status_code == 400 and thinking and "thinking" in low:
+                thinking = None  # this model doesn't take that thinking setting: ask again without it
+                continue
+            if r.status_code == 404 or (r.status_code == 400 and "model" in low and ("not found" in low or "not supported" in low)):
+                raise LookupError("model not found")
+            if r.status_code == 429 and "limit: 0" in low:
+                raise LookupError("model has no free quota for this key")
+            r.raise_for_status()
+            text, finish, _ = gemini_text(r.json())
+            if text or finish != "MAX_TOKENS" or room >= GEMINI_MAX_ROOM:
+                return text
+            room = GEMINI_MAX_ROOM  # thinking used all the room: once more with plenty
+        return ""
 
     def _call_anthropic(self, model: str, messages: list[dict]) -> str:
         import httpx
@@ -224,6 +321,8 @@ class Assistant:
     def _call(self, model: str, messages: list[dict]) -> str:
         if self.provider == "anthropic":
             return self._call_anthropic(model, messages)
+        if self.provider == "gemini":
+            return self._call_gemini(model, messages)
         return self._call_openai_style(model, messages)
 
     def __call__(self, messages: list[dict]) -> str:
@@ -314,23 +413,14 @@ class Assistant:
         """Gemini with Grounding with Google Search (Gemini's own API, not the OpenAI-style one)."""
         import httpx
 
-        system, turns = split_system(messages)
-        body: dict[str, Any] = {
-            "contents": [{"role": "model" if t["role"] == "assistant" else "user", "parts": [{"text": t["content"]}]} for t in turns],
-            "tools": [{"google_search": {}}],
-            "generationConfig": {"temperature": 0.3, "maxOutputTokens": max_tokens},
-        }
-        if system:
-            body["systemInstruction"] = {"parts": [{"text": system}]}
-        root = self.base_url.split("/openai")[0].rstrip("/")
-        r = httpx.post(f"{root}/models/{model}:generateContent", timeout=timeout, json=body,
-                       headers={"x-goog-api-key": self._key, "content-type": "application/json"})
-        if r.status_code == 404:
+        body = self._gemini_body(messages, max_tokens + GEMINI_THINKING_ROOM, gemini_thinking(model), [{"google_search": {}}])
+        r = httpx.post(f"{self._gemini_root()}/models/{model}:generateContent", timeout=timeout, json=body,
+                       headers=self._gemini_headers())
+        low = r.text.lower() if r.status_code >= 400 else ""
+        if r.status_code == 404 or (r.status_code == 429 and "limit: 0" in low):
             raise LookupError("model not found")
         r.raise_for_status()
-        cand = (r.json().get("candidates") or [{}])[0]
-        text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
-        meta = cand.get("groundingMetadata") or {}
+        text, _, meta = gemini_text(r.json())
         cites: list[dict] = []
         seen: list[dict] = []
         for chunk in meta.get("groundingChunks") or []:
@@ -450,13 +540,43 @@ class Assistant:
         self.last_error = None
         return out
 
+    def warm_up(self) -> None:
+        """At start-up: pick a model and, for Gemini, check it really answers (some listed models
+        have no free quota), moving on to the next one if it doesn't. Runs in the background."""
+        self.resolve_model()
+        if self.provider != "gemini" or self.key_ok is False:
+            return
+        for _ in range(3):
+            model = self.model or ""
+            try:
+                self._call_gemini(model, [{"role": "user", "content": "Reply with one word: ready"}], max_tokens=16, timeout=30)
+            except LookupError:
+                self._bad_models.add(model)
+                self.resolve_model(force=True)
+                continue
+            except Exception as exc:  # a refused key or a busy service: report it, keep the model
+                self.last_error = _describe(exc)
+                if _status(exc) in (400, 401, 403):
+                    self.key_ok = False
+                log.warning("Gemini check with %s failed: %s", model, self.last_error)
+                return
+            self.key_ok = True
+            self.last_error = None
+            log.info("Gemini answered with %s", model)
+            return
+
     def describe(self) -> dict[str, Any]:
-        return {"provider": self.label, "model": self.model, "last_error": self.last_error, "web_search": self.supports_web()}
+        return {"provider": self.label, "model": self.model, "last_error": self.last_error,
+                "web_search": self.supports_web(), "key_ok": self.key_ok}
+
+
+def _status(exc: Exception) -> int | None:
+    return getattr(exc, "status_code", None) or getattr(getattr(exc, "response", None), "status_code", None)
 
 
 def _describe(exc: Exception) -> str:
     """A short, safe description of a failed call (never the key or the request)."""
-    status = getattr(exc, "status_code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+    status = _status(exc)
     hint = {401: "the API key was rejected", 403: "the API key isn't allowed to use this model",
             429: "the provider's rate limit or free quota was reached"}.get(status or 0, "")
     try:
