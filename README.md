@@ -65,8 +65,8 @@ beyond_borders_v2/
 | `MODERATOR_EMAILS` | Optional, older way to name moderators. Prefer giving the Moderator role in the admin console |
 | `SEED_DEMO_DATA` | `true` adds fictional demo professors and sample applications (never in production) |
 | `AI_SERVICE_URL` / `AI_SERVICE_TOKEN` | Where the Python AI service runs, and its shared password (leave both empty on Render: the server starts the assistant itself) |
-| `ANTHROPIC_API_KEY` | Optional, recommended. Claude writes the assistant's answers, checks official websites, and runs the automatic scholarship updates |
-| `GROQ_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY` or `OPENAI_API_KEY` | Optional. That AI model writes the assistant's answers (no web checks). Without any key the assistant answers straight from the platform's records |
+| `GEMINI_API_KEY` (free), `ANTHROPIC_API_KEY` or `XAI_API_KEY` | Optional, recommended. The AI writes the assistant's answers, checks the web, and runs the automatic scholarship updates |
+| `GROQ_API_KEY` or `OPENAI_API_KEY` | Optional. The AI writes answers and reads official pages for the updates, without web search. Without any key the assistant answers straight from the platform's records |
 
 Never commit `.env` files. `.gitignore` already excludes them.
 
@@ -120,16 +120,19 @@ each student's scholarship matches, with links to the pages it used.
   nothing extra is needed. Admin -> Overview shows whether it is running.
 - **Without an AI key** it still answers: the student's matching scholarships first (for
   scholarship questions), then the matching records, laid out clearly.
-- **With `ANTHROPIC_API_KEY` (Claude, recommended)** Claude writes the answers from the student's
-  matches and the records, and checks official websites with web search for anything newer
-  (deadlines, new rounds, fees). Every web page it used is listed under the answer. The same
-  key switches on the automatic scholarship updates below. Claude API usage is billed in the
-  Claude Console (platform.claude.com), separately from a Claude Pro subscription.
-- **Other keys** also write answers, without the web checks: `GROQ_API_KEY` or `GEMINI_API_KEY`
-  (free tiers), `XAI_API_KEY` (Grok), `OPENAI_API_KEY`.
+- **With an AI key** the AI writes the answers from the student's matches and the records. Three
+  kinds of key also check the web for anything newer (deadlines, new rounds, fees) and list
+  every web page they used under the answer:
+  - `GEMINI_API_KEY` (free, from aistudio.google.com): web checks use Grounding with Google
+    Search on Gemini 2.5 Flash-Lite, free up to 500 a day; Google's search suggestions are shown
+    with those answers, as Google requires. If Google doesn't open that model to a new key, the
+    answers still work, without the web checks.
+  - `ANTHROPIC_API_KEY` (Claude, paid in the Claude Console, separate from a Claude Pro plan).
+  - `XAI_API_KEY` (Grok, paid).
+  - `GROQ_API_KEY` (free) and `OPENAI_API_KEY` write answers without web checks.
 - The assistant picks a current model automatically; set `AI_MODEL` to choose one yourself.
   `AI_WEB_SEARCH_MAX` (default 3) caps the web searches per answer, `AI_WEB_SEARCH=off` turns
-  them off.
+  them off, and `AI_WEB_MODEL` picks Gemini's web model.
 
 ## Automatic scholarship updates
 
@@ -137,18 +140,22 @@ Admin -> Scholarship updates.
 
 - **Closed scholarships leave the site by themselves**: every public list shows only
   scholarships whose deadline hasn't passed. Each check lists which ones closed.
-- **Next rounds**: for a closed scholarship, Claude reads its official page for the next
-  round's dates. When it finds them, the scholarship gets the new dates and comes back.
-- **New scholarships**: Claude searches the web for scholarships open to students from Pakistan
-  in the platform's destinations. Each finding is checked by the server before it is saved: the
-  official link must be a page Claude actually read (not a listing or news site), the deadline
-  must be real and in the future, and it must not already be listed.
+- **Next rounds** (any AI key): for a closed scholarship the server downloads its official page
+  and the AI reads the next round's dates from it. When found, the scholarship gets the new
+  dates and comes back.
+- **Official pages to watch** (any AI key): the server reads new scholarship announcements on
+  the pages listed in the settings; the Higher Education Commission's announcements page is
+  there to start with.
+- **Web search** (Gemini, Claude or Grok keys): the AI also searches the web for scholarships
+  open to students from Pakistan in the platform's destinations.
+- Every finding is checked by the server before it is saved: its official link must be a page
+  the AI actually saw (not a listing or news site) and must open, the deadline must be real and
+  in the future, and it must not already be listed. Finds from sites that aren't clearly
+  official (government, university or a known funder) wait for an admin to publish them.
 - Everything added or re-dated is marked "Needs rechecking". New finds go on the site straight
-  away, or wait for an admin to publish them (a setting).
-- Checks run every 3 days by default (1, 3, 7 or 14 days, set in the admin page), whenever the
-  server is awake and a check is due, or when an admin presses Check now. They need
-  `ANTHROPIC_API_KEY`; each check costs a few US cents of API credit. `SCHOLARSHIP_UPDATES=off`
-  stops the schedule.
+  away, or all wait for an admin to publish them (a setting).
+- Checks run every 3 days by default (1, 3, 7 or 14 days), whenever the server is awake and a
+  check is due, or when an admin presses Check now. `SCHOLARSHIP_UPDATES=off` stops the schedule.
 
 ## Starter data
 

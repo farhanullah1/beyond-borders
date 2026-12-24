@@ -151,7 +151,8 @@ adminRouter.get("/admin/scholarship-updates", requireRole("admin"), async (_req:
     settings,
     running: isRunning(),
     next_run_at: next,
-    ai: { ready: health.web_search, provider: health.provider, model: health.model, last_error: health.last_error },
+    // Any AI key reads official pages; Claude, Gemini or Grok can also search the web.
+    ai: { ready: health.ai_enabled, web: health.web_search, provider: health.provider, model: health.model, last_error: health.last_error },
     counts: { auto_total: autoTotal, waiting_review: waiting.length, live_now: liveNow, closed_hidden: closedHidden },
     waiting,
     runs,

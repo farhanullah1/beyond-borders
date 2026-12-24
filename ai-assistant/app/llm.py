@@ -6,13 +6,20 @@ Switch one on by setting its API key (optionally AI_PROVIDER and AI_MODEL too):
 Model names change often, so unless AI_MODEL is set the service asks the provider which
 models exist and picks a suitable one. Without any key the assistant still answers,
 straight from the platform's own records.
+
+Web search (current deadlines, new rounds) works with three of them: Claude (Anthropic's web
+search), Gemini (Grounding with Google Search; free on Gemini 2.5 Flash-Lite, up to 500 a day)
+and Grok (xAI's web search). Groq and OpenAI keys answer without the web.
 """
 from __future__ import annotations
 
 import logging
 import os
+import re
 import threading
+import time
 from typing import Any, Callable
+from urllib.parse import urlsplit
 
 log = logging.getLogger("beyond_borders.ai")
 
@@ -42,8 +49,9 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         "label": "Gemini (Google)",
         "keys": ("GEMINI_API_KEY", "GOOGLE_API_KEY"),
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-        "prefer": ("gemini-2.5-flash", "gemini-3-flash", "gemini-flash-latest", "gemini-2.0-flash", "flash"),
-        "default": "gemini-2.5-flash",
+        "prefer": ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite",
+                   "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash", "flash"),
+        "default": "gemini-flash-latest",
     },
     "openai": {
         "label": "OpenAI",
@@ -66,6 +74,11 @@ LLM = Callable[[list[dict]], str]
 # Claude's built-in web tools (versions that every current Claude model accepts).
 WEB_SEARCH_TOOL = os.getenv("AI_WEB_SEARCH_TOOL", "web_search_20250305").strip() or "web_search_20250305"
 WEB_FETCH_TOOL = os.getenv("AI_WEB_FETCH_TOOL", "web_fetch_20250910").strip() or "web_fetch_20250910"
+# Providers whose keys can search the web, and Gemini's model with free Google Search.
+WEB_PROVIDERS = ("anthropic", "gemini", "xai")
+GEMINI_WEB_MODEL = "gemini-2.5-flash-lite"
+_DOMAIN = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
+_GROK_MARKER = re.compile(r"\s?\(?\[\[?\d+\]?\]\(https?://[^)\s]+\)\)?")
 # Search results tuned for students in Pakistan; AI_WEB_COUNTRY="" switches this off.
 _COUNTRY = os.getenv("AI_WEB_COUNTRY", "PK").strip().upper()
 USER_LOCATION = {"type": "approximate", "country": _COUNTRY, "timezone": os.getenv("AI_WEB_TIMEZONE", "Asia/Karachi")} if len(_COUNTRY) == 2 else None
@@ -77,7 +90,10 @@ def _add_page(pages: list[dict], url: Any, title: Any = None, age: Any = None) -
         return
     if any(p["url"] == url for p in pages):
         return
-    page = {"url": url, "title": (str(title).strip() if title else url)[:200]}
+    label = str(title).strip() if title else ""
+    if not label or label.isdigit():
+        label = urlsplit(url).hostname or url
+    page = {"url": url, "title": label[:200]}
     if age:
         page["age"] = str(age)[:40]
     pages.append(page)
@@ -91,11 +107,11 @@ class LocationRejected(Exception):
     """Claude didn't accept the search location (for example, an unsupported country code)."""
 
 
-def choose_model(available: list[str], prefer: tuple[str, ...]) -> str | None:
+def choose_model(available: list[str], prefer: tuple[str, ...], exclude: set[str] | frozenset[str] = frozenset()) -> str | None:
     """The best chat model from a provider's list: exact preferred names first, then the
     shortest name containing a preferred word (the base model, not a variant)."""
     names = [a.split("/", 1)[1] if a.startswith("models/") else a for a in available]
-    chat = [n for n in names if not any(bad in n.lower() for bad in _NOT_CHAT)]
+    chat = [n for n in names if not any(bad in n.lower() for bad in _NOT_CHAT) and n not in exclude]
     for p in prefer:
         for n in chat:
             if n == p or n.endswith("/" + p):
@@ -139,6 +155,8 @@ class Assistant:
         self.last_error: str | None = None
         self.web_ok = True
         self.location_ok = True
+        self._web_paused_until = 0.0
+        self._bad_models: set[str] = set()
 
     # ---------------------------------------------------------------- models
 
@@ -161,7 +179,7 @@ class Assistant:
                 return self.model
             picked = None
             try:
-                picked = choose_model(self._list_models(), PROVIDERS[self.provider]["prefer"])
+                picked = choose_model(self._list_models(), PROVIDERS[self.provider]["prefer"], self._bad_models)
             except Exception as exc:  # listing models is optional; the default usually works
                 log.warning("could not list %s models: %s", self.provider, type(exc).__name__)
             self.model = picked or self.fixed_model or PROVIDERS[self.provider]["default"]
@@ -213,7 +231,8 @@ class Assistant:
         try:
             text = self._call(model, messages)
         except LookupError:
-            # The model was retired: pick again from the provider's current list, once.
+            # The model was retired (or isn't open to this key): pick again, once.
+            self._bad_models.add(model)
             model = self.resolve_model(force=True)
             try:
                 text = self._call(model, messages)
@@ -226,12 +245,26 @@ class Assistant:
         self.last_error = None
         return text
 
-    # ---------------------------------------------------------------- web tools (Claude only)
+    # ---------------------------------------------------------------- web search
 
     def supports_web(self) -> bool:
-        """True when answers can use Claude's web search (Claude key set, not switched off)."""
+        """True when answers can check the web: a Claude, Gemini or Grok key, not switched off,
+        and not paused after the provider refused (for example a used-up daily quota)."""
         setting = os.getenv("AI_WEB_SEARCH", "on").strip().lower()
-        return self.provider == "anthropic" and self.web_ok and setting not in ("off", "0", "false", "no")
+        return (self.provider in WEB_PROVIDERS and self.web_ok and time.time() >= self._web_paused_until
+                and setting not in ("off", "0", "false", "no"))
+
+    def _pause_web(self, exc: Exception) -> None:
+        """After a refusal, answer without the web for a while instead of failing every question."""
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+        self._web_paused_until = time.time() + (6 * 3600 if status == 429 else 1800)
+
+    def web_model(self) -> str:
+        """Gemini's free plan offers Google Search only on some models; the others use the chat model."""
+        chosen = os.getenv("AI_WEB_MODEL", "").strip()
+        if chosen:
+            return chosen
+        return GEMINI_WEB_MODEL if self.provider == "gemini" else self.resolve_model()
 
     def _claude_with_tools(self, model: str, messages: list[dict], tools: list[dict], max_tokens: int,
                            timeout: float = 120) -> dict[str, Any]:
@@ -275,49 +308,142 @@ class Assistant:
             paused = paused + blocks
         for page in cites:
             _add_page(seen, page["url"], page["title"])
-        return {"text": "".join(texts).strip(), "cites": cites, "seen": seen}
+        return {"text": "".join(texts).strip(), "cites": cites, "seen": seen, "widget": None}
 
-    def ask(self, messages: list[dict], web_uses: int = 0, max_tokens: int = 1200) -> tuple[str, list[dict]]:
-        """The answer and the web pages it cites. Searches the web when asked to and possible;
-        if that fails for any reason the question is answered without the web."""
+    def _gemini_with_search(self, model: str, messages: list[dict], max_tokens: int, timeout: float = 60) -> dict[str, Any]:
+        """Gemini with Grounding with Google Search (Gemini's own API, not the OpenAI-style one)."""
+        import httpx
+
+        system, turns = split_system(messages)
+        body: dict[str, Any] = {
+            "contents": [{"role": "model" if t["role"] == "assistant" else "user", "parts": [{"text": t["content"]}]} for t in turns],
+            "tools": [{"google_search": {}}],
+            "generationConfig": {"temperature": 0.3, "maxOutputTokens": max_tokens},
+        }
+        if system:
+            body["systemInstruction"] = {"parts": [{"text": system}]}
+        root = self.base_url.split("/openai")[0].rstrip("/")
+        r = httpx.post(f"{root}/models/{model}:generateContent", timeout=timeout, json=body,
+                       headers={"x-goog-api-key": self._key, "content-type": "application/json"})
+        if r.status_code == 404:
+            raise LookupError("model not found")
+        r.raise_for_status()
+        cand = (r.json().get("candidates") or [{}])[0]
+        text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
+        meta = cand.get("groundingMetadata") or {}
+        cites: list[dict] = []
+        seen: list[dict] = []
+        for chunk in meta.get("groundingChunks") or []:
+            web = chunk.get("web") or {}
+            site = str(web.get("domain") or web.get("title") or "").strip().lower()
+            # Google gives a short-lived redirect link; the title is usually the site's name.
+            _add_page(cites, web.get("uri"), site or None)
+            if _DOMAIN.match(site):
+                _add_page(seen, f"https://{site}/", site)
+        widget = (meta.get("searchEntryPoint") or {}).get("renderedContent")
+        return {"text": text.strip(), "cites": cites, "seen": seen, "widget": widget if isinstance(widget, str) else None}
+
+    def _grok_with_search(self, model: str, messages: list[dict], max_tokens: int, timeout: float = 90) -> dict[str, Any]:
+        """Grok with xAI's web search (the Responses API)."""
+        import httpx
+
+        system, turns = split_system(messages)
+        tool: dict[str, Any] = {"type": "web_search"}
+        if USER_LOCATION and self.location_ok:
+            tool["user_location"] = USER_LOCATION
+        body = {"model": model, "input": ([{"role": "system", "content": system}] if system else []) + turns,
+                "tools": [tool], "max_output_tokens": max_tokens}
+        r = httpx.post(f"{self.base_url.rstrip('/')}/responses", timeout=timeout, json=body,
+                       headers={"Authorization": f"Bearer {self._key}", "content-type": "application/json"})
+        low = r.text.lower() if r.status_code >= 400 else ""
+        if r.status_code == 400 and "user_location" in low:
+            raise LocationRejected(r.text[:300])
+        if r.status_code == 404:
+            raise LookupError("model not found")
+        if r.status_code == 400 and ("web_search" in low or "tool" in low):
+            raise WebSearchUnavailable(r.text[:300])
+        r.raise_for_status()
+        data = r.json()
+        texts: list[str] = []
+        cites: list[dict] = []
+        seen: list[dict] = []
+        for item in data.get("output") or []:
+            if item.get("type") != "message":
+                continue
+            for part in item.get("content") or []:
+                if part.get("type") == "output_text":
+                    texts.append(part.get("text", ""))
+                    for ann in part.get("annotations") or []:
+                        if ann.get("type") == "url_citation":
+                            _add_page(cites, ann.get("url"), ann.get("title"))
+        for c in data.get("citations") or []:
+            if isinstance(c, str):
+                _add_page(seen, c)
+            elif isinstance(c, dict):
+                _add_page(seen, c.get("url"), c.get("title"))
+        for page in cites:
+            _add_page(seen, page["url"], page["title"])
+        # Grok writes inline markers such as [[1]](https://...); the app lists the pages itself.
+        text = _GROK_MARKER.sub("", "".join(texts)).strip()
+        return {"text": text, "cites": cites or seen[:6], "seen": seen, "widget": None}
+
+    def _with_search(self, messages: list[dict], uses: int, max_tokens: int, timeout: float, research: bool = False) -> dict[str, Any]:
+        if self.provider == "anthropic":
+            tools: list[dict] = [{"type": WEB_SEARCH_TOOL, "name": "web_search", "max_uses": max(1, uses)}]
+            if USER_LOCATION and self.location_ok and not research:
+                tools[0]["user_location"] = USER_LOCATION
+            if research:
+                tools.append({"type": WEB_FETCH_TOOL, "name": "web_fetch", "max_uses": 4, "max_content_tokens": 8000})
+            model = os.getenv("AI_RESEARCH_MODEL", "").strip() if research else ""
+            return self._claude_with_tools(model or self.resolve_model(), messages, tools, max_tokens, timeout)
+        if self.provider == "gemini":
+            return self._gemini_with_search(self.web_model(), messages, max_tokens, timeout)
+        return self._grok_with_search(self.resolve_model(), messages, max_tokens, timeout)
+
+    def answer(self, messages: list[dict], web_uses: int = 0, max_tokens: int = 1200) -> dict[str, Any]:
+        """The answer, the web pages it cites and (Gemini) Google's search suggestions. Searches the
+        web when asked to and possible; if that fails for any reason it answers without the web."""
         if web_uses > 0 and self.supports_web():
-            model = self.resolve_model()
-            tool = {"type": WEB_SEARCH_TOOL, "name": "web_search", "max_uses": web_uses}
-            if USER_LOCATION and self.location_ok:
-                tool["user_location"] = USER_LOCATION
             try:
                 try:
-                    out = self._claude_with_tools(model, messages, [tool], max_tokens, timeout=60)
+                    out = self._with_search(messages, web_uses, max_tokens, 60)
                 except LocationRejected:
                     self.location_ok = False  # search without the location from now on
-                    tool.pop("user_location", None)
-                    out = self._claude_with_tools(model, messages, [tool], max_tokens, timeout=60)
+                    out = self._with_search(messages, web_uses, max_tokens, 60)
                 if out["text"]:
                     self.last_error = None
-                    return out["text"], out["cites"]
+                    return out
             except WebSearchUnavailable:
-                log.warning("web search isn't available for this Claude account; answering without it")
+                log.warning("web search isn't available for this %s key; answering without it", self.label)
                 self.web_ok = False
             except LookupError:
-                self.resolve_model(force=True)
+                if self.provider == "gemini":
+                    self.web_ok = False  # the free Google Search model isn't open to this key
+                else:
+                    self._bad_models.add(self.model or "")
+                    self.resolve_model(force=True)
             except Exception as exc:
                 self.last_error = _describe(exc)
+                self._pause_web(exc)
                 log.warning("answer with web search failed (%s); answering without it", self.last_error)
-        return self(messages), []
+        return {"text": self(messages), "cites": [], "seen": [], "widget": None}
+
+    def ask(self, messages: list[dict], web_uses: int = 0, max_tokens: int = 1200) -> tuple[str, list[dict]]:
+        out = self.answer(messages, web_uses, max_tokens)
+        return out["text"], out["cites"]
 
     def research(self, messages: list[dict], searches: int = 6, fetches: int = 4, max_tokens: int = 6000) -> dict[str, Any]:
-        """Web research for the scholarship updates (search and read official pages)."""
+        """Web research for the scholarship updates (search, and read official pages)."""
         if not self.supports_web():
-            raise RuntimeError("web research needs a Claude API key")
-        model = os.getenv("AI_RESEARCH_MODEL", "").strip() or self.resolve_model()
-        tools: list[dict] = [{"type": WEB_SEARCH_TOOL, "name": "web_search", "max_uses": max(1, searches)}]
-        if fetches > 0:
-            tools.append({"type": WEB_FETCH_TOOL, "name": "web_fetch", "max_uses": fetches, "max_content_tokens": 8000})
+            raise RuntimeError("web research needs a Claude, Gemini or Grok key")
         try:
-            out = self._claude_with_tools(model, messages, tools, max_tokens, timeout=240)
+            out = self._with_search(messages, searches, max_tokens, 240, research=True)
         except WebSearchUnavailable:
             self.web_ok = False
-            raise RuntimeError("web search is turned off for this Claude account")
+            raise RuntimeError("web search is turned off for this key")
+        except LocationRejected:
+            self.location_ok = False
+            out = self._with_search(messages, searches, max_tokens, 240, research=True)
         except Exception as exc:
             self.last_error = _describe(exc)
             raise

@@ -377,11 +377,12 @@ def test_web_search_switched_off_by_the_account_falls_back_to_a_normal_answer(mo
     assert a.supports_web() is False  # not tried again
 
 
-def test_only_claude_offers_web_search():
-    from app.llm import Assistant
+def test_claude_gemini_and_grok_offer_web_search_but_groq_does_not():
+    from app.llm import PROVIDERS, Assistant
 
-    assert Assistant("groq", "k", "m", "https://api.groq.com/openai/v1").supports_web() is False
-    assert Assistant("anthropic", "k", "m", "https://api.anthropic.com/v1").supports_web() is True
+    assert Assistant("groq", "k", "m", PROVIDERS["groq"]["base_url"]).supports_web() is False
+    for name in ("anthropic", "gemini", "xai"):
+        assert Assistant(name, "k", "m", PROVIDERS[name]["base_url"]).supports_web() is True
 
 
 def test_json_is_found_after_a_sentence():
@@ -448,3 +449,109 @@ def test_a_rejected_search_location_is_dropped_not_web_search(monkeypatch):
     a = Assistant("anthropic", "k", "claude-haiku-5-5", "https://api.anthropic.com/v1")
     assert a.ask([{"role": "user", "content": "hi"}], web_uses=1) == ("Answer.", [])
     assert a.supports_web() is True and a.location_ok is False and len(calls) == 2
+
+
+def test_gemini_answers_with_google_search_and_its_suggestions(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    sent = {}
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        sent.update(url=url, headers=headers, body=json)
+        return FakeResponse({"candidates": [{"content": {"parts": [{"text": "DAAD closes on 15 October."}]},
+            "groundingMetadata": {"webSearchQueries": ["daad epos deadline"],
+                "searchEntryPoint": {"renderedContent": "<div class='chips'>daad epos deadline</div>"},
+                "groundingChunks": [{"web": {"uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc", "title": "daad.de"}}]}}]})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("gemini", "gk", "gemini-3.8-flash", PROVIDERS["gemini"]["base_url"])
+    out = a.answer([{"role": "system", "content": "rules"}, {"role": "user", "content": "When?"}], web_uses=2)
+    assert out["text"] == "DAAD closes on 15 October."
+    assert out["cites"][0]["title"] == "daad.de" and out["seen"] == [{"url": "https://daad.de/", "title": "daad.de"}]
+    assert out["widget"].startswith("<div")
+    assert sent["url"] == "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent"
+    assert sent["body"]["tools"] == [{"google_search": {}}] and sent["headers"]["x-goog-api-key"] == "gk"
+    assert sent["body"]["systemInstruction"]["parts"][0]["text"] == "rules"
+
+
+def test_gemini_free_search_model_not_open_to_the_key_falls_back_to_a_plain_answer(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    monkeypatch.setattr(httpx, "post", lambda url, **kw: FakeResponse({"error": {"message": "no longer available to new users"}}, 404))
+    a = Assistant("gemini", "gk", "gemini-3.8-flash", PROVIDERS["gemini"]["base_url"])
+    monkeypatch.setattr(Assistant, "_call", lambda self, model, messages: "Plain answer.")
+    out = a.answer([{"role": "user", "content": "hi"}], web_uses=2)
+    assert out == {"text": "Plain answer.", "cites": [], "seen": [], "widget": None}
+    assert a.supports_web() is False
+
+
+def test_grok_answers_with_xai_web_search_without_inline_markers(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    sent = {}
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        sent.update(url=url, body=json)
+        return FakeResponse({"output": [{"type": "web_search_call"}, {"type": "message", "content": [{"type": "output_text",
+            "text": "The deadline is 1 March [[1]](https://www.chevening.org/apply).",
+            "annotations": [{"type": "url_citation", "url": "https://www.chevening.org/apply", "title": "1"}]}]}],
+            "citations": ["https://www.chevening.org/apply", "https://www.gov.uk/chevening"]})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("xai", "xk", "grok-4.3", PROVIDERS["xai"]["base_url"])
+    text, cites = a.ask([{"role": "user", "content": "When?"}], web_uses=2)
+    assert text == "The deadline is 1 March."
+    assert cites == [{"url": "https://www.chevening.org/apply", "title": "www.chevening.org"}]
+    assert sent["url"] == "https://api.x.ai/v1/responses" and sent["body"]["tools"][0]["type"] == "web_search"
+
+
+def test_next_round_reads_the_downloaded_page_with_any_model():
+    seen = {}
+
+    def plain_model(messages):
+        seen["prompt"] = messages[-1]["content"]
+        return json.dumps([{"id": 4, "found": True, "opening_date": "2027-08-01", "closing_date": "2027-11-03"}])
+
+    body = {"today": "2026-12-24", "items": [{"id": 4, "name": "Chevening", "country": "United Kingdom",
+            "official_url": "https://www.chevening.org/apply", "opening_date": "2025-08-05", "closing_date": "2025-11-04",
+            "page_text": "Applications for 2027/28 open on 1 August 2027 and close on 3 November 2027."}]}
+    r = client(llm=plain_model).post("/scholarships/next-round", json=body, headers=H).json()
+    assert r["updates"][0]["closing_date"] == "2027-11-03"
+    assert "close on 3 November 2027" in seen["prompt"]
+    assert client().post("/scholarships/next-round", json=body, headers=H).status_code == 503
+
+
+def test_extract_reads_official_announcement_pages_with_any_model():
+    page = {"url": "https://www.hec.gov.pk/english/HECAnnouncements/Pages/CW-Scholarship.aspx", "title": "CW Scholarship",
+            "text": "Commonwealth Master's Scholarships 2027/28. Apply by 15 January 2027.",
+            "links": [{"text": "Masters", "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"}]}
+    found = {"name": "Commonwealth Master's Scholarships", "country": "United Kingdom", "funding_organization": "FCDO",
+             "degree_level": "Master", "scholarship_category": "Fully funded", "financial_coverage_summary": "Tuition and stipend.",
+             "closing_date": "2027-01-15", "application_procedure": "Apply through HEC.", "official_application_url": page["url"]}
+    seen = {}
+
+    def plain_model(messages):
+        seen["prompt"] = messages[-1]["content"]
+        return "Here: " + json.dumps([found])
+
+    body = {"today": "2026-12-24", "pages": [page], "degree_levels": ["Master"], "categories": ["Fully funded"]}
+    r = client(llm=plain_model).post("/scholarships/extract", json=body, headers=H).json()
+    assert [c["name"] for c in r["candidates"]] == ["Commonwealth Master's Scholarships"]
+    assert "cscuk.fcdo.gov.uk" in seen["prompt"] and "Apply by 15 January 2027" in seen["prompt"]
+
+
+def test_chat_passes_googles_search_suggestions_with_a_gemini_answer(monkeypatch):
+    from app.llm import PROVIDERS, Assistant
+
+    a = Assistant("gemini", "gk", "gemini-3.8-flash", PROVIDERS["gemini"]["base_url"])
+    monkeypatch.setattr(a, "answer", lambda messages, web_uses=0, max_tokens=1200: {
+        "text": "Answer.", "cites": [{"url": "https://vertexaisearch.cloud.google.com/x", "title": "daad.de"}], "seen": [],
+        "widget": "<div>chips</div>"})
+    r = TestClient(create_app(SETTINGS, llm=a, retriever=lambda q: [])).post("/chat", json={"message": "When is DAAD due?"}, headers=H).json()
+    assert r["search_widget"] == "<div>chips</div>" and r["web_sources"][0]["title"] == "daad.de" and r["used_web"] is True

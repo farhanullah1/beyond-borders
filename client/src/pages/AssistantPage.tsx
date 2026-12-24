@@ -11,7 +11,21 @@ interface Message {
   webSources?: { title: string; url: string }[];
   usedAi?: boolean;
   usedWeb?: boolean;
+  searchWidget?: string | null;
   error?: boolean;
+}
+
+/** Google asks apps to show its search suggestions with answers that used Google Search.
+ * The HTML comes from Google, so it's shown in a sandbox: no scripts, links open in a new tab. */
+function SearchSuggestions({ html }: { html: string }) {
+  return (
+    <iframe
+      title="Google search suggestions"
+      sandbox="allow-popups allow-popups-to-escape-sandbox"
+      srcDoc={`<!doctype html><html><head><base target="_blank"><meta name="referrer" content="no-referrer"></head><body style="margin:0">${html}</body></html>`}
+      className="mt-2 h-[64px] w-full rounded-md border-0 bg-transparent"
+    />
+  );
 }
 
 const siteName = (url: string) => {
@@ -22,26 +36,32 @@ const siteName = (url: string) => {
   }
 };
 
-/** Official pages Claude read on the web for this answer. They open in a new tab. */
+/** Web pages the AI used for this answer. They open in a new tab. */
 function WebSources({ pages }: { pages: { title: string; url: string }[] }) {
   if (pages.length === 0) return null;
   return (
     <div className="mt-3 border-t border-slate-200 pt-2">
       <p className="text-xs font-medium text-slate-500">Checked on the web</p>
       <ul className="mt-1 space-y-1">
-        {pages.map((p) => (
-          <li key={p.url}>
-            <a
-              href={p.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex min-h-[34px] max-w-full items-center gap-2 rounded-md px-1 text-xs text-slate-700 hover:bg-sky-50"
-            >
-              <span className="shrink-0 rounded bg-sky-100 px-1.5 py-0.5 font-semibold text-sky-800 dark:bg-sky-900/40 dark:text-sky-200">{siteName(p.url)}</span>
-              <span className="truncate group-hover:underline">{p.title.length > 70 ? `${p.title.slice(0, 68)}…` : p.title}</span>
-            </a>
-          </li>
-        ))}
+        {pages.map((p) => {
+          // Gemini links go through Google's redirect; its title is the site's name.
+          const viaGoogle = siteName(p.url).endsWith("vertexaisearch.cloud.google.com");
+          const site = viaGoogle ? p.title : siteName(p.url);
+          const label = viaGoogle ? "found with Google Search" : p.title;
+          return (
+            <li key={p.url}>
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-[34px] max-w-full items-center gap-2 rounded-md px-1 text-xs text-slate-700 hover:bg-sky-50"
+              >
+                <span className="shrink-0 rounded bg-sky-100 px-1.5 py-0.5 font-semibold text-sky-800 dark:bg-sky-900/40 dark:text-sky-200">{site}</span>
+                <span className="truncate group-hover:underline">{label.length > 70 ? `${label.slice(0, 68)}…` : label}</span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -153,7 +173,15 @@ export function AssistantPage({ user }: { user: User | null }) {
       const r = await api.askAssistant(q, history);
       setMessages((m) => [
         ...m,
-        { role: "assistant", content: r.answer, sources: r.sources, webSources: r.web_sources ?? [], usedAi: r.used_ai, usedWeb: r.used_web },
+        {
+          role: "assistant",
+          content: r.answer,
+          sources: r.sources,
+          webSources: r.web_sources ?? [],
+          usedAi: r.used_ai,
+          usedWeb: r.used_web,
+          searchWidget: r.search_widget ?? null,
+        },
       ]);
     } catch (e) {
       setMessages((m) => [...m, { role: "assistant", content: (e as Error).message, error: true }]);
@@ -183,7 +211,7 @@ export function AssistantPage({ user }: { user: User | null }) {
         <h1 className="text-[1.75rem] font-bold leading-tight text-slate-900 md:text-[2.25rem]">Ask about studying abroad</h1>
         <p className="mt-2 text-[15px] text-slate-600">
           {mode === "ai" && web
-            ? "Answers start from your profile and the scholarships open on Beyond Borders. Claude also checks official websites for newer dates and rules, and lists every page it used."
+            ? "Answers start from your profile and the scholarships open on Beyond Borders. The AI also checks the web for newer dates and rules, and lists every page it used."
             : mode === "ai"
               ? "Answers are written by AI from your profile, your scholarship matches and Beyond Borders' guides, with the pages it used listed underneath."
               : "Answers come straight from your scholarship matches and Beyond Borders' guides, with the pages they come from listed underneath."}{" "}
@@ -230,7 +258,7 @@ export function AssistantPage({ user }: { user: User | null }) {
               {m.role === "assistant" && !m.error && (
                 <p className="mt-2 text-[11px] text-slate-400">
                   {m.usedWeb
-                    ? `Written by ${provider?.startsWith("Claude") ? "Claude" : "AI"} from Beyond Borders and the official pages below`
+                    ? `Written by ${provider ? provider.split(" (")[0] : "AI"} from Beyond Borders and the web pages below`
                     : m.usedAi
                       ? "Written by AI from the pages below"
                       : "Taken straight from the pages below"}
@@ -238,6 +266,7 @@ export function AssistantPage({ user }: { user: User | null }) {
               )}
               {m.role === "assistant" && m.sources && <Sources sources={m.sources} />}
               {m.role === "assistant" && m.webSources && <WebSources pages={m.webSources} />}
+              {m.role === "assistant" && m.searchWidget && <SearchSuggestions html={m.searchWidget} />}
             </div>
           </div>
         ))}
@@ -250,7 +279,7 @@ export function AssistantPage({ user }: { user: User | null }) {
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.1s]" />
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" />
               </span>
-              {web ? "Checking your matches and official websites" : "Looking that up"}
+              {web ? "Checking your matches and the web" : "Looking that up"}
             </div>
           </div>
         )}

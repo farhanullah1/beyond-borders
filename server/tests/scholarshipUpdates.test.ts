@@ -61,6 +61,8 @@ const {
   nameKey,
   isListingSite,
   isOfficialSite,
+  offerLinks,
+  pickCountry,
   runScholarshipUpdates,
   nextRunAt,
   DEFAULT_SETTINGS,
@@ -90,6 +92,38 @@ const ctx = {
   publish: true,
 };
 
+describe("web pages for the automatic updates", () => {
+  it("turns HTML into text and absolute links, and only fetches public sites", async () => {
+    const { htmlToText, extractLinks, isPublicUrl } = await import("../src/services/webPage.js");
+    expect(htmlToText("<style>x{}</style><h1>Title</h1><p>Deadline:&nbsp;15&nbsp;Jan&nbsp;2027 &amp; more</p><script>bad()</script>"))
+      .toBe("Title\nDeadline: 15 Jan 2027 & more");
+    expect(extractLinks('<a href="/a.aspx">A &amp; B</a><a href="mailto:x@y.z">mail</a><a href="#top">top</a>', "https://www.hec.gov.pk/x/y.aspx"))
+      .toEqual([{ text: "A & B", url: "https://www.hec.gov.pk/a.aspx" }]);
+    expect(isPublicUrl("https://www.hec.gov.pk/english")).toBe(true);
+    for (const bad of ["http://127.0.0.1:8001/health", "http://localhost/x", "https://ai.internal/x", "ftp://x.org/a", "https://x.org:8443/a", "https://[::1]/"]) {
+      expect(isPublicUrl(bad)).toBe(false);
+    }
+  });
+
+  it("picks scholarship offers from an announcements page, not results or other sites", () => {
+    const links = [
+      { text: "Unirazak Scholarship Opportunities for Pakistani Students (Malaysia)", url: UNIRAZAK_URL },
+      { text: "Answer Keys for HAT-MS (Five Categories) Test Held on February 01, 2026", url: "https://www.hec.gov.pk/k.aspx" },
+      { text: "Nomination Status of Bangladesh Scholarship Program", url: "https://www.hec.gov.pk/n.aspx" },
+      { text: "Scholarship news elsewhere and more", url: "https://elsewhere.example.com/x" },
+    ];
+    expect(offerLinks(links, HEC).map((l) => l.url)).toEqual([UNIRAZAK_URL]);
+  });
+
+  it("accepts any study destination's name, in its usual spelling, but not Pakistan itself", () => {
+    expect(pickCountry("Turkey", ["Türkiye"])).toBe("Türkiye");
+    expect(pickCountry("UK", [])).toBe("United Kingdom");
+    expect(pickCountry("Malaysia", [])).toBe("Malaysia");
+    expect(pickCountry("Pakistan", [])).toBeNull();
+    expect(pickCountry("Various", [])).toBeNull();
+  });
+});
+
 describe("automatic scholarship updates: checking findings", () => {
   it("accepts a finding from an official page Claude read, marked for rechecking", () => {
     const r = checkCandidate(MEXT, ctx);
@@ -108,7 +142,7 @@ describe("automatic scholarship updates: checking findings", () => {
     expect(reason({ official_application_url: "https://www.scholarshipsads.com/mext" })).toMatch(/listing or news site/);
     expect(reason({ closing_date: "2026-12-01" })).toMatch(/already passed/);
     expect(reason({ closing_date: "31 April" })).toMatch(/no clear deadline/);
-    expect(reason({ country: "Mars" })).toMatch(/isn't on Beyond Borders/);
+    expect(reason({ country: "Mars" })).toMatch(/isn't a study-abroad destination/);
     expect(reason({ opening_date: "2027-06-01" })).toMatch(/opens after it closes/);
   });
 
@@ -152,6 +186,29 @@ describe("automatic scholarship updates: checking findings", () => {
   });
 });
 
+const page = (body: string, status = 200) => ({
+  ok: status < 400,
+  status,
+  headers: { get: (k: string) => (k.toLowerCase() === "content-type" ? "text/html; charset=utf-8" : null) },
+  arrayBuffer: async () => new TextEncoder().encode(body).buffer,
+  json: async () => ({}),
+});
+const answer = (data: unknown) => ({ ok: true, status: 200, json: async () => data });
+const HEC = "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx";
+const HEC_LIST = `<html><head><title>HEC Announcements</title></head><body><ul>
+  <li><a href="/english/HECAnnouncements/Pages/Unirazak.aspx">Unirazak Scholarship Opportunities for Pakistani Students (Malaysia)</a></li>
+  <li><a href="/english/HECAnnouncements/Pages/Keys.aspx">Answer Keys for HAT-MS (Five Categories) Test Held on February 01, 2026</a></li>
+  <li><a href="https://elsewhere.example.com/x">Scholarship news elsewhere</a></li></ul></body></html>`;
+const UNIRAZAK_URL = "https://www.hec.gov.pk/english/HECAnnouncements/Pages/Unirazak.aspx";
+const UNIRAZAK = `<html><head><title>Unirazak Scholarship</title></head><body><h1>Unirazak Scholarship Opportunities</h1>
+  <p>Universiti Tun Abdul Razak offers scholarships for Master's students from Pakistan. ${"Tuition waiver and support. ".repeat(10)}</p>
+  <p>Last date to apply: 31 March 2027.</p><a href="https://www.unirazak.edu.my/scholarships">Apply here</a></body></html>`;
+const UNIRAZAK_FOUND = {
+  name: "Unirazak Scholarship for Pakistani Students", country: "Malaysia", funding_organization: "Universiti Tun Abdul Razak",
+  degree_level: "Master", scholarship_category: "University-funded", financial_coverage_summary: "Tuition waiver.",
+  closing_date: "2027-03-31", application_procedure: "Apply on the university's page.", official_application_url: "https://www.unirazak.edu.my/scholarships",
+};
+
 describe("automatic scholarship updates: a run", () => {
   beforeEach(() => {
     db.scholarships = [
@@ -165,31 +222,34 @@ describe("automatic scholarship updates: a run", () => {
     fetchMock.mockReset();
   });
 
-  it("without Claude it only reports what closed, and says what's needed", async () => {
+  it("without any AI key it only reports what closed, and says what's needed", async () => {
     fetchMock.mockImplementation(async (url: string) => ({ ok: true, json: async () => ({ llm: false, web_search: false }) }));
     const r = await runScholarshipUpdates("admin", new Date("2026-12-24T10:00:00Z"));
     expect(r.status).toBe("skipped");
-    expect(r.error).toMatch(/Claude API key/);
+    expect(r.error).toMatch(/GEMINI_API_KEY \(free\)/);
     expect(r.notes.join(" ")).toMatch(/Closed and taken off the site: DAAD Study Scholarships/);
     expect(db.runs[0].status).toBe("skipped");
   });
 
-  it("with Claude it adds checked findings and moves a closed scholarship to its next round", async () => {
+  it("with a web search key it adds checked findings and moves a closed scholarship to its next round", async () => {
+    db.settings.set("scholarship_updates", { ...DEFAULT_SETTINGS, watch_pages: [] });
     fetchMock.mockImplementation(async (url: string, init?: { body?: string }) => {
-      if (url.endsWith("/health")) return { ok: true, json: async () => ({ llm: true, web_search: true, provider: "Claude (Anthropic)" }) };
+      if (url.endsWith("/health")) return answer({ llm: true, web_search: true, provider: "Gemini (Google)" });
       if (url.endsWith("/scholarships/next-round")) {
         const body = JSON.parse(init!.body!);
         expect(body.items.map((i: Row) => i.id)).toEqual([1]); // DAAD was checked yesterday
-        return { ok: true, json: async () => ({ updates: [{ id: 1, found: true, opening_date: "2027-08-05", closing_date: "2027-11-03",
-          source_url: "https://www.chevening.org/apply" }], pages: [], model: "m" }) };
+        expect(body.items[0].page_text).toMatch(/3 November 2027/); // the server downloaded the official page
+        return answer({ updates: [{ id: 1, found: true, opening_date: "2027-08-05", closing_date: "2027-11-03" }], pages: [], model: "m" });
       }
       if (url.endsWith("/scholarships/discover")) {
         const body = JSON.parse(init!.body!);
         expect(body.countries).toEqual(["Germany", "Japan"]);
         expect(body.existing).toContain("DAAD Study Scholarships");
-        return { ok: true, json: async () => ({ candidates: [MEXT, { ...MEXT, name: "Fake award", official_application_url: "https://nowhere.example/" }],
-          pages: PAGES, rejected: 0, model: "m" }) };
+        return answer({ candidates: [MEXT, { ...MEXT, name: "Fake award", official_application_url: "https://nowhere.example/" }],
+          pages: PAGES, rejected: 0, model: "m" });
       }
+      if (url.startsWith("https://www.chevening.org/")) return page("<p>Applications open 5 August 2027 and close 3 November 2027.</p>");
+      if (url.startsWith("https://www.pk.emb-japan.go.jp/")) return page("<p>MEXT</p>");
       throw new Error(`unexpected ${url}`);
     });
     const r = await runScholarshipUpdates("admin", new Date("2026-12-24T10:00:00Z"));
@@ -199,12 +259,41 @@ describe("automatic scholarship updates: a run", () => {
     expect(r.notes.some((n) => n.startsWith("Skipped: Fake award"))).toBe(true);
   });
 
+  it("with a key that can't search the web it still reads new announcements on the watched pages, once", async () => {
+    db.settings.set("scholarship_updates", { ...DEFAULT_SETTINGS, check_next_rounds: false, watch_pages: [HEC] });
+    const extracted: Row[] = [];
+    fetchMock.mockImplementation(async (url: string, init?: { body?: string }) => {
+      if (url.endsWith("/health")) return answer({ llm: true, web_search: false, provider: "Groq" });
+      if (url.endsWith("/scholarships/extract")) {
+        extracted.push(JSON.parse(init!.body!));
+        return answer({ candidates: [UNIRAZAK_FOUND], rejected: 0, model: "m" });
+      }
+      if (url.endsWith("/scholarships/discover")) throw new Error("no web search without a web search key");
+      if (url === HEC) return page(HEC_LIST);
+      if (url === UNIRAZAK_URL) return page(UNIRAZAK);
+      throw new Error(`unexpected ${url}`);
+    });
+    const r = await runScholarshipUpdates("schedule", new Date("2026-12-24T10:00:00Z"));
+    expect(r).toMatchObject({ status: "done", added: 1 });
+    expect(extracted).toHaveLength(1);
+    expect(extracted[0].pages.map((p: Row) => p.url)).toEqual([UNIRAZAK_URL]); // not the answer keys or other sites
+    expect(extracted[0].pages[0].text).toMatch(/Last date to apply: 31 March 2027/);
+    expect(db.scholarships.find((s) => s.country === "Malaysia")).toMatchObject({ source: "auto", is_published: true });
+    expect(r.notes.join(" ")).toMatch(/Groq can't search the web/);
+
+    db.runs = [];
+    const again = await runScholarshipUpdates("schedule", new Date("2026-12-27T10:00:00Z"));
+    expect(again.added).toBe(0);
+    expect(extracted).toHaveLength(1); // the same announcement isn't read twice
+  });
+
   it("holds findings for review when the admin asks for that", async () => {
-    db.settings.set("scholarship_updates", { ...DEFAULT_SETTINGS, publish: "review" });
+    db.settings.set("scholarship_updates", { ...DEFAULT_SETTINGS, publish: "review", watch_pages: [] });
     fetchMock.mockImplementation(async (url: string) => {
-      if (url.endsWith("/health")) return { ok: true, json: async () => ({ llm: true, web_search: true }) };
-      if (url.endsWith("/scholarships/next-round")) return { ok: true, json: async () => ({ updates: [], pages: [], model: "m" }) };
-      return { ok: true, json: async () => ({ candidates: [MEXT], pages: PAGES, rejected: 0, model: "m" }) };
+      if (url.endsWith("/health")) return answer({ llm: true, web_search: true });
+      if (url.endsWith("/scholarships/next-round")) return answer({ updates: [], pages: [], model: "m" });
+      if (url.endsWith("/scholarships/discover")) return answer({ candidates: [MEXT], pages: PAGES, rejected: 0, model: "m" });
+      return page("<p>official page</p>");
     });
     const r = await runScholarshipUpdates("schedule", new Date("2026-12-24T10:00:00Z"));
     expect(r.added).toBe(1);

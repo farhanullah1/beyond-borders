@@ -4,19 +4,24 @@ import { callAiService } from "./aiClient.js";
 import { aiHealth, resetAiHealthCache } from "./aiProcess.js";
 import { audit } from "./audit.js";
 import { CATEGORIES, startOfToday } from "./scholarships.js";
+import { fetchPage, isPublicUrl, looksAlive, type PageLink } from "./webPage.js";
 
 /**
  * Automatic scholarship updates.
  *
  * - Closed scholarships leave the site by themselves: every public list only shows
  *   scholarships whose deadline hasn't passed. Each run reports which ones closed.
- * - For closed scholarships, Claude reads the official page for the next round's dates.
- *   When it finds them, the record gets the new dates and comes back on the site.
- * - Claude searches the web for newly opened scholarships. Each finding is checked here
- *   (official page Claude actually read, real dates, no duplicates) before it's added.
+ * - Next rounds: for closed scholarships the server downloads the official page and the AI
+ *   model reads the next round's dates from it. When found, the record gets the new dates
+ *   and comes back on the site. Works with any AI key.
+ * - Official announcement pages (by default the Higher Education Commission's scholarship
+ *   announcements for Pakistani students): the server downloads new announcements and the
+ *   AI model reads the scholarship details from them. Works with any AI key.
+ * - Web search (Claude, Gemini or Grok keys): the model searches for newly opened scholarships.
+ * Every finding is checked here (official page, real future deadline, no duplicate) before
+ * it's added, and everything added or changed is marked "Needs rechecking".
  *
  * Runs on a schedule (default every 3 days) or when an admin presses "Check now".
- * Everything it adds or changes is marked "Needs rechecking" for an admin to confirm.
  */
 
 const DAY = 86_400_000;
@@ -24,6 +29,35 @@ const SETTINGS_KEY = "scholarship_updates";
 
 export const STORED_LEVELS = ["Bachelor", "Master", "PhD", "Master/PhD", "Bachelor/Master", "All levels"] as const;
 const EXTRA_COUNTRIES = ["Europe (several countries)", "Any country"];
+// Other names for the same destination.
+const COUNTRY_ALIASES: Record<string, string> = {
+  uk: "United Kingdom", "great britain": "United Kingdom", britain: "United Kingdom", england: "United Kingdom",
+  scotland: "United Kingdom", wales: "United Kingdom", usa: "United States", us: "United States",
+  "united states of america": "United States", america: "United States", turkey: "Türkiye", turkiye: "Türkiye",
+  korea: "South Korea", "republic of korea": "South Korea", "korea, republic of": "South Korea", holland: "Netherlands",
+  "the netherlands": "Netherlands", prc: "China", "people's republic of china": "China", "czech republic": "Czechia",
+  uae: "United Arab Emirates", ksa: "Saudi Arabia", "russian federation": "Russia", "viet nam": "Vietnam",
+};
+// Scholarships can be for countries Beyond Borders doesn't have a guide for yet (HEC lists many).
+// Pakistan itself is left out: Beyond Borders is about studying abroad.
+const WORLD = ("Afghanistan,Albania,Algeria,Andorra,Angola,Argentina,Armenia,Australia,Austria,Azerbaijan,Bahrain,Bangladesh," +
+  "Belarus,Belgium,Bhutan,Bolivia,Bosnia and Herzegovina,Botswana,Brazil,Brunei,Bulgaria,Cambodia,Cameroon,Canada,Chile,China," +
+  "Colombia,Costa Rica,Croatia,Cuba,Cyprus,Czechia,Denmark,Ecuador,Egypt,Estonia,Ethiopia,Fiji,Finland,France,Georgia,Germany," +
+  "Ghana,Greece,Hong Kong,Hungary,Iceland,India,Indonesia,Iran,Iraq,Ireland,Israel,Italy,Japan,Jordan,Kazakhstan,Kenya,Kosovo," +
+  "Kuwait,Kyrgyzstan,Laos,Latvia,Lebanon,Libya,Liechtenstein,Lithuania,Luxembourg,Macau,Malaysia,Maldives,Malta,Mauritius,Mexico," +
+  "Moldova,Monaco,Mongolia,Montenegro,Morocco,Mozambique,Myanmar,Namibia,Nepal,Netherlands,New Zealand,Nigeria,North Macedonia," +
+  "Norway,Oman,Palestine,Panama,Peru,Philippines,Poland,Portugal,Qatar,Romania,Russia,Rwanda,Saudi Arabia,Senegal,Serbia," +
+  "Singapore,Slovakia,Slovenia,South Africa,South Korea,Spain,Sri Lanka,Sudan,Sweden,Switzerland,Syria,Taiwan,Tajikistan,Tanzania," +
+  "Thailand,Tunisia,Türkiye,Turkmenistan,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,Uzbekistan," +
+  "Venezuela,Vietnam,Yemen,Zambia,Zimbabwe").split(",");
+
+/** The destination's name as Beyond Borders writes it, or null if it isn't a country. */
+export function pickCountry(raw: unknown, platform: string[]): string | null {
+  const k = String(raw ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+  if (!k) return null;
+  const named = COUNTRY_ALIASES[k] ?? k;
+  return [...platform, ...EXTRA_COUNTRIES, ...WORLD].find((c) => c.toLowerCase() === named.toLowerCase()) ?? null;
+}
 
 // Listing sites, news and social media: useful for finding scholarships, but never the official page.
 const NOT_OFFICIAL = [
@@ -64,6 +98,8 @@ export const settingsSchema = z
     publish: z.enum(["direct", "review"]),
     max_new: z.number().int().min(1).max(8),
     check_next_rounds: z.boolean(),
+    // Official pages that announce scholarships; new announcements on them are read each check.
+    watch_pages: z.array(z.string().trim().url().max(500).refine(isPublicUrl, "Use a public https web address")).max(10),
   })
   .strict();
 export type UpdateSettings = z.infer<typeof settingsSchema>;
@@ -74,6 +110,7 @@ export const DEFAULT_SETTINGS: UpdateSettings = {
   publish: "direct",
   max_new: 5,
   check_next_rounds: true,
+  watch_pages: ["https://www.hec.gov.pk/english/HECAnnouncements/Pages/Announcements.aspx"],
 };
 
 export async function getUpdateSettings(): Promise<UpdateSettings> {
@@ -226,9 +263,8 @@ export function checkCandidate(
   if (!name || name.length < 4) return { ok: false, name: String(c.name ?? "?"), reason: "no proper name" };
   const fail = (reason: string): Checked => ({ ok: false, name, reason });
 
-  const allowed = [...ctx.countries, ...EXTRA_COUNTRIES];
-  const country = allowed.find((x) => x.toLowerCase() === String(c.country ?? "").trim().toLowerCase());
-  if (!country) return fail(`destination "${c.country}" isn't on Beyond Borders`);
+  const country = pickCountry(c.country, ctx.countries);
+  if (!country) return fail(`"${c.country}" isn't a study-abroad destination`);
   const level = pickLevel(String(c.degree_level ?? ""));
   if (!level) return fail(`unclear degree level "${c.degree_level}"`);
   const category = pickCategory(String(c.scholarship_category ?? ""));
@@ -353,6 +389,7 @@ export function checkNextRound(
 // ------------------------------------------------------------------ one run
 
 const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 interface DiscoverReply {
   candidates: Candidate[];
@@ -363,6 +400,11 @@ interface DiscoverReply {
 interface NextRoundReply {
   updates: RoundUpdate[];
   pages: Page[];
+  model: string | null;
+}
+interface ExtractReply {
+  candidates: Candidate[];
+  rejected: number;
   model: string | null;
 }
 
@@ -376,7 +418,22 @@ export interface RunResult {
   error: string | null;
 }
 
+// Announcement links worth reading: scholarship offers, not results or test notices.
+const OFFER_WORDS = /(scholarship|fellowship|award|grant|funded|study in|programme|program)/i;
+const NOT_OFFER_WORDS = /(result|answer key|merit list|interview|shortlist|selected candidates|test schedule|admit card|nomination status|archive|inactive|content weightage|roll number|tender|job|vacanc)/i;
+
+export function offerLinks(links: PageLink[], watchUrl: string): PageLink[] {
+  const watchHost = hostOf(watchUrl);
+  return links.filter((l) => {
+    const h = hostOf(l.url);
+    return Boolean(h && watchHost && sameSite(h, watchHost)) && l.url !== watchUrl && l.text.length >= 12
+      && OFFER_WORDS.test(l.text) && !NOT_OFFER_WORDS.test(l.text);
+  });
+}
+
 let busy = false;
+
+const pause = (ms: number) => (process.env.NODE_ENV === "test" ? Promise.resolve() : new Promise((r) => setTimeout(r, ms)));
 
 /** Hosts of the official links already on Beyond Borders. */
 async function officialHostsInUse(): Promise<Set<string>> {
@@ -400,6 +457,18 @@ async function officialHostsInUse(): Promise<Set<string>> {
     console.error("[scholarship updates] couldn't read known sites:", (err as Error).message);
   }
   return hosts;
+}
+
+const WATCH_SEEN_KEY = "scholarship_watch_seen";
+
+async function readSeenLinks(): Promise<string[]> {
+  const row = await prisma.appSetting.findUnique({ where: { key: WATCH_SEEN_KEY } });
+  return Array.isArray(row?.value) ? (row!.value as unknown[]).filter((x): x is string => typeof x === "string") : [];
+}
+
+async function saveSeenLinks(links: string[]): Promise<void> {
+  const value = links.slice(-1000);
+  await prisma.appSetting.upsert({ where: { key: WATCH_SEEN_KEY }, create: { key: WATCH_SEEN_KEY, value }, update: { value } });
 }
 
 export function isRunning(): boolean {
@@ -432,16 +501,11 @@ export async function runScholarshipUpdates(trigger: "schedule" | "admin", now: 
     closed = justClosed.length;
     for (const s of justClosed.slice(0, 10)) notes.push(`Closed and taken off the site: ${s.name} (deadline ${fmt(s.closing_date)})`);
 
-    // Sites Beyond Borders already links to count as official (universities, embassies, funders).
-    const knownHosts = await officialHostsInUse();
-
-    // 2. The web research needs Claude.
+    // 2. Everything else needs an AI model.
     resetAiHealthCache();
     const health = await aiHealth();
-    if (!health.web_search) {
-      const error = health.ai_enabled
-        ? `Looking for new scholarships needs Claude. The assistant now uses ${health.provider ?? "another AI"}; add ANTHROPIC_API_KEY on Render.`
-        : "Looking for new scholarships needs a Claude API key. Add ANTHROPIC_API_KEY on Render.";
+    if (!health.ai_enabled) {
+      const error = "Finding new scholarships and next rounds needs an AI key on Render: GEMINI_API_KEY (free), ANTHROPIC_API_KEY or XAI_API_KEY.";
       await prisma.scholarshipUpdateRun.update({
         where: { id: run.id },
         data: { status: "skipped", finished_at: new Date(), closed, notes, error },
@@ -449,7 +513,41 @@ export async function runScholarshipUpdates(trigger: "schedule" | "admin", now: 
       return { id: run.id, status: "skipped", added, redated, closed, notes, error };
     }
 
-    // 3. Next rounds for closed scholarships (the most recently closed first, each at most every 2 weeks).
+    // Sites Beyond Borders already links to count as official (universities, embassies, funders).
+    const knownHosts = await officialHostsInUse();
+    const [countries, existing] = await Promise.all([
+      prisma.country.findMany({ where: { is_active: true }, select: { name: true }, orderBy: { display_order: "asc" } }),
+      prisma.scholarship.findMany({ select: { name: true, official_application_url: true } }),
+    ]);
+    const platform = countries.map((c) => c.name);
+    const known: Existing = { names: existing.map((s) => s.name), urls: existing.map((s) => s.official_application_url) };
+    const publishDirect = settings.publish === "direct";
+
+    const save = async (c: Candidate, pages: Page[], checkLink: boolean) => {
+      const checked = checkCandidate(c, { today, now, countries: platform, pages, existing: known, publish: publishDirect, knownHosts });
+      if (!checked.ok) {
+        notes.push(`Skipped: ${checked.name} (${checked.reason})`);
+        return;
+      }
+      const url = String(checked.data.official_application_url);
+      if (checkLink && !(await looksAlive(url))) {
+        notes.push(`Skipped: ${checked.label} (its official link doesn't open: ${hostOf(url)})`);
+        return;
+      }
+      try {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const created = await prisma.scholarship.create({ data: checked.data as any });
+        added++;
+        known.names.push(String(checked.data.name));
+        known.urls.push(url);
+        const wait = !publishDirect ? " (waiting for your review)" : checked.held ? ` (waiting for your review: ${checked.held})` : "";
+        notes.push(`Added: ${checked.label}, closes ${fmt(checked.data.closing_date as Date)}${wait} [#${created.id}]`);
+      } catch (err) {
+        notes.push(`Skipped: ${checked.label} (couldn't save: ${(err as { code?: string }).code ?? "error"})`);
+      }
+    };
+
+    // 3. Next rounds for closed scholarships, read from their official pages (most recently closed first).
     if (settings.check_next_rounds) {
       const due = await prisma.scholarship.findMany({
         where: {
@@ -461,17 +559,19 @@ export async function runScholarshipUpdates(trigger: "schedule" | "admin", now: 
         select: { id: true, name: true, country: true, official_application_url: true, opening_date: true, closing_date: true },
       });
       if (due.length) {
+        const pagesText = await Promise.all(due.map((s) => fetchPage(s.official_application_url)));
         const reply = await callAiService<NextRoundReply>(
           "/scholarships/next-round",
           {
-            today: today.toISOString().slice(0, 10),
-            items: due.map((s) => ({
+            today: iso(today),
+            items: due.map((s, i) => ({
               id: s.id,
               name: s.name,
               country: s.country,
               official_url: s.official_application_url,
-              opening_date: s.opening_date.toISOString().slice(0, 10),
-              closing_date: s.closing_date.toISOString().slice(0, 10),
+              opening_date: iso(s.opening_date),
+              closing_date: iso(s.closing_date),
+              page_text: pagesText[i].ok ? pagesText[i].text.slice(0, 12_000) : "",
             })),
           },
           300_000
@@ -498,59 +598,91 @@ export async function runScholarshipUpdates(trigger: "schedule" | "admin", now: 
             await prisma.scholarship.update({ where: { id: s.id }, data: { next_round_checked_at: now } });
           }
         }
-        if (!reply) notes.push("Couldn't check next rounds this time (the AI research didn't answer).");
+        if (!reply) notes.push("Couldn't check next rounds this time (the AI model didn't answer).");
       }
     }
 
-    // 4. Newly opened scholarships.
-    const [countries, existing] = await Promise.all([
-      prisma.country.findMany({ where: { is_active: true }, select: { name: true }, orderBy: { display_order: "asc" } }),
-      prisma.scholarship.findMany({ select: { name: true, official_application_url: true } }),
-    ]);
-    const found = await callAiService<DiscoverReply>(
-      "/scholarships/discover",
-      {
-        today: today.toISOString().slice(0, 10),
-        countries: countries.map((c) => c.name),
-        existing: existing.map((s) => s.name),
-        degree_levels: STORED_LEVELS,
-        categories: CATEGORIES,
-        max_new: settings.max_new,
-      },
-      300_000
-    );
-    if (!found) {
-      notes.push("Couldn't look for new scholarships this time (the AI research didn't answer). It will try again next run.");
-    } else {
-      const known: Existing = { names: existing.map((s) => s.name), urls: existing.map((s) => s.official_application_url) };
-      for (const c of found.candidates) {
-        const checked = checkCandidate(c, {
-          today,
-          now,
-          countries: countries.map((x) => x.name),
-          pages: found.pages,
-          existing: known,
-          publish: settings.publish === "direct",
-          knownHosts,
-        });
-        if (!checked.ok) {
-          notes.push(`Skipped: ${checked.name} (${checked.reason})`);
+    // 4. New announcements on the official pages being watched (for example HEC's).
+    if (settings.watch_pages.length) {
+      const seenLinks = await readSeenLinks();
+      const seenSet = new Set([...seenLinks, ...known.urls]);
+      const fresh: PageLink[] = [];
+      for (const watch of settings.watch_pages.slice(0, 10)) {
+        const page = await fetchPage(watch);
+        if (!page.ok) {
+          notes.push(`Couldn't open ${hostOf(watch) ?? watch} (${page.error ?? `error ${page.status}`}); it will be tried again next time.`);
           continue;
         }
-        try {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          const created = await prisma.scholarship.create({ data: checked.data as any });
-          added++;
-          known.names.push(String(checked.data.name));
-          known.urls.push(String(checked.data.official_application_url));
-          const when = fmt(checked.data.closing_date as Date);
-          const wait = settings.publish === "review" ? " (waiting for your review)" : checked.held ? ` (waiting for your review: ${checked.held})` : "";
-          notes.push(`Added: ${checked.label}, closes ${when}${wait} [#${created.id}]`);
-        } catch (err) {
-          notes.push(`Skipped: ${checked.label} (couldn't save: ${(err as { code?: string }).code ?? "error"})`);
+        for (const link of offerLinks(page.links, page.url)) {
+          if (!seenSet.has(link.url) && !fresh.some((f) => f.url === link.url)) fresh.push(link);
         }
       }
-      if (!found.candidates.length) notes.push("No new scholarships found this time.");
+      const batch = fresh.slice(0, 6);
+      const done: string[] = [];
+      for (let i = 0; i < batch.length; i += 2) {
+        if (i > 0) await pause(10_000); // free AI plans allow only a few requests a minute
+        const group = batch.slice(i, i + 2);
+        const fetched = await Promise.all(group.map((l) => fetchPage(l.url)));
+        // Pages that opened but say almost nothing won't get better: don't read them again.
+        group.forEach((l, j) => {
+          if (fetched[j].ok && fetched[j].text.length <= 200) done.push(l.url);
+        });
+        const opened = fetched.filter((p) => p.ok && p.text.length > 200);
+        if (!opened.length) continue;
+        const reply = await callAiService<ExtractReply>(
+          "/scholarships/extract",
+          {
+            today: iso(today),
+            pages: opened.map((p) => ({
+              url: p.url,
+              title: p.title,
+              text: p.text.slice(0, 6000),
+              links: p.links.filter((l) => l.text).slice(0, 40),
+            })),
+            degree_levels: STORED_LEVELS,
+            categories: CATEGORIES,
+            existing: known.names,
+          },
+          180_000
+        );
+        if (!reply) {
+          notes.push("Couldn't read some announcements this time (the AI model didn't answer). They'll be read next time.");
+          continue;
+        }
+        group.forEach((l, j) => {
+          if (fetched[j].ok) done.push(l.url);
+        });
+        const pagesRead: Page[] = opened.flatMap((p) => [{ url: p.url, title: p.title }, ...p.links.map((l) => ({ url: l.url, title: l.text }))]);
+        for (const c of reply.candidates) await save(c, pagesRead, false);
+      }
+      if (done.length) {
+        notes.push(`Read ${done.length} new announcement${done.length === 1 ? "" : "s"} on the official pages you watch.`);
+        await saveSeenLinks([...seenLinks, ...done]);
+      }
+    }
+
+    // 5. Newly opened scholarships found with web search (Claude, Gemini or Grok).
+    if (health.web_search) {
+      const found = await callAiService<DiscoverReply>(
+        "/scholarships/discover",
+        {
+          today: iso(today),
+          countries: platform,
+          existing: known.names,
+          degree_levels: STORED_LEVELS,
+          categories: CATEGORIES,
+          max_new: settings.max_new,
+        },
+        300_000
+      );
+      if (!found) {
+        notes.push("Couldn't search the web this time (the AI model didn't answer). It will try again next run.");
+      } else {
+        for (const c of found.candidates.slice(0, settings.max_new)) await save(c, found.pages, true);
+        if (!found.candidates.length) notes.push("Web search found no new scholarships this time.");
+      }
+    } else {
+      notes.push(`${health.provider ?? "This AI model"} can't search the web, so new scholarships come only from the official pages you watch.`);
     }
 
     await prisma.scholarshipUpdateRun.update({

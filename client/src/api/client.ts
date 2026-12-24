@@ -101,13 +101,14 @@ export interface UpdateSettings {
   publish: "direct" | "review";
   max_new: number;
   check_next_rounds: boolean;
+  watch_pages: string[];
 }
 
 export interface ScholarshipUpdatesInfo {
   settings: UpdateSettings;
   running: boolean;
   next_run_at: string | null;
-  ai: { ready: boolean; provider: string | null; model: string | null; last_error: string | null };
+  ai: { ready: boolean; web: boolean; provider: string | null; model: string | null; last_error: string | null };
   counts: { auto_total: number; waiting_review: number; live_now: number; closed_hidden: number };
   waiting: { id: number; name: string; country: string; closing_date: string; official_application_url: string; found_at: string | null }[];
   runs: UpdateRun[];
@@ -549,6 +550,8 @@ export interface AssistantReply {
   used_ai: boolean;
   web_sources?: { title: string; url: string }[];
   used_web?: boolean;
+  /** Gemini only: Google's search suggestions, shown with answers that used Google Search. */
+  search_widget?: string | null;
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {

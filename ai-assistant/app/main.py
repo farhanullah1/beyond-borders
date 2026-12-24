@@ -75,6 +75,8 @@ class ChatReply(BaseModel):
     used_ai: bool
     web_sources: list[WebSource] = Field(default_factory=list)
     used_web: bool = False
+    # Gemini only: Google's "search suggestions" HTML, which Google asks apps to show with the answer.
+    search_widget: str | None = None
 
 
 # Questions where the student's own scholarship matches are the answer.
@@ -208,9 +210,11 @@ def create_app(
         web_on = isinstance(llm, Assistant) and web_uses > 0 and llm.supports_web()
         messages = chat_messages(req.message, [t.model_dump() for t in req.history], req.profile_facts, docs,
                                  matches=matches, today=req.today, web=web_on)
+        widget = None
         try:
             if isinstance(llm, Assistant):
-                answer, cites = llm.ask(messages, web_uses=web_uses if web_on else 0)
+                out = llm.answer(messages, web_uses=web_uses if web_on else 0)
+                answer, cites, widget = out["text"], out["cites"], out.get("widget")
             else:
                 answer, cites = llm(messages), []
         except Exception:
@@ -224,7 +228,8 @@ def create_app(
         picked = match_sources(named[:5])
         links = {s.link for s in picked}
         return ChatReply(answer=answer, sources=picked + [s for s in sources_for(docs) if s.link not in links], used_ai=True,
-                         web_sources=[WebSource(title=c["title"], url=c["url"]) for c in cites[:6]], used_web=bool(cites))
+                         web_sources=[WebSource(title=c["title"], url=c["url"]) for c in cites[:6]], used_web=bool(cites),
+                         search_widget=widget[:20000] if widget and cites else None)
 
     @app.post("/documents/draft", response_model=DraftReply, dependencies=[Depends(require_token)])
     def draft(req: DraftRequest) -> DraftReply:

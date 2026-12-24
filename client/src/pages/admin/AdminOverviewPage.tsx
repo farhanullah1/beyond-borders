@@ -37,7 +37,7 @@ export function AdminOverviewPage({ user }: { user: User }) {
                 <p className="mt-1 text-sm text-slate-600">
                   {data.scholarship_updates
                     ? `Last check ${timeAgo(data.scholarship_updates.started_at)}: ${data.scholarship_updates.added} added, ${data.scholarship_updates.redated} ${data.scholarship_updates.redated === 1 ? "new round" : "new rounds"}, ${data.scholarship_updates.closed} closed.`
-                    : "Closed scholarships leave the site by themselves. New ones are found once Claude is connected."}
+                    : "Closed scholarships leave the site by themselves. New ones are found once an AI key is added."}
                 </p>
               </div>
               <Link to="/admin/scholarship-updates" className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-800 hover:border-indigo-400">
@@ -115,16 +115,16 @@ function AssistantStatus({ status }: { status: NonNullable<AdminOverview["assist
       {state === "off" && <p className="mt-1 text-sm text-slate-700">The assistant isn't running. It starts with the server after a deploy; check the deploy log if it stays off.</p>}
       {state === "records" && (
         <p className="mt-1 text-sm text-slate-700">
-          Running, answering from students' scholarship matches and Beyond Borders' records. Add ANTHROPIC_API_KEY (Claude) in the web service's
-          Environment settings on Render to have answers written by Claude, checked against official websites, and to find new scholarships
-          automatically. GROQ_API_KEY or GEMINI_API_KEY (free) also write answers, without the web checks.
+          Running, answering from students' scholarship matches and Beyond Borders' records. Add an AI key in the web service's
+          Environment settings on Render so answers are written by AI, checked on the web, and new scholarships are found
+          automatically: GEMINI_API_KEY (free, from aistudio.google.com), ANTHROPIC_API_KEY (Claude) or XAI_API_KEY (Grok).
         </p>
       )}
       {state === "ai" && (
         <p className="mt-1 text-sm text-slate-700">
           Running with {status.provider}{status.model ? ` (${status.model})` : ""}.{" "}
           {status.web_search
-            ? "Answers use students' matches and the platform's records, and Claude checks official websites for anything newer."
+            ? "Answers use students' matches and the platform's records, and the AI checks the web for anything newer."
             : "Answers are written by AI from students' matches and the platform's records."}
         </p>
       )}

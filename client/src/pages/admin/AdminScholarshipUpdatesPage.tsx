@@ -13,7 +13,7 @@ const EVERY: { value: UpdateSettings["every_days"]; label: string }[] = [
 const STATUS: Record<UpdateRun["status"], { label: string; cls: string }> = {
   running: { label: "Checking", cls: "bg-sky-100 text-sky-800" },
   done: { label: "Done", cls: "bg-emerald-50 text-emerald-700" },
-  skipped: { label: "Needs Claude", cls: "bg-amber-50 text-amber-800" },
+  skipped: { label: "Needs an AI key", cls: "bg-amber-50 text-amber-800" },
   failed: { label: "Stopped", cls: "bg-red-50 text-red-700" },
 };
 
@@ -92,6 +92,8 @@ export function AdminScholarshipUpdatesPage({ user }: { user: User }) {
   }
 
   const ready = data?.ai.ready ?? false;
+  const aiName = data?.ai.provider ? data.ai.provider.split(" (")[0] : "The AI";
+  const [watchText, setWatchText] = useState<string | null>(null);
   const changed = Boolean(form && data && JSON.stringify(form) !== JSON.stringify(data.settings));
 
   return (
@@ -117,22 +119,28 @@ export function AdminScholarshipUpdatesPage({ user }: { user: User }) {
           {ready ? (
             <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-5" aria-label="Status">
               <h2 className="text-lg font-semibold text-slate-900">
-                {data.running ? "Checking official websites now" : form.enabled ? "Switched on" : "Paused"}
+                {data.running ? "Checking for updates now" : form.enabled ? "Switched on" : "Paused"}
               </h2>
               <p className="mt-1 text-sm text-slate-700">
                 {data.running
-                  ? "Claude is searching for new scholarships and next rounds. This usually takes 1 to 3 minutes; this page updates by itself."
+                  ? "Reading official pages and looking for new scholarships and next rounds. This usually takes 1 to 3 minutes; this page updates by itself."
                   : form.enabled
-                    ? `Claude${data.ai.model ? ` (${data.ai.model})` : ""} looks for new scholarships ${EVERY.find((e) => e.value === data.settings.every_days)?.label.toLowerCase()}. Next check: ${data.next_run_at ? dateTime(data.next_run_at) : "soon"}.`
+                    ? `${aiName} checks for updates ${EVERY.find((e) => e.value === data.settings.every_days)?.label.toLowerCase()}. Next check: ${data.next_run_at ? dateTime(data.next_run_at) : "soon"}.`
                     : "Automatic checks are paused. You can still press Check now."}
+              </p>
+              <p className="mt-2 text-sm text-slate-700">
+                {data.ai.web
+                  ? "It reads the official pages you watch and also searches the web for newly opened scholarships."
+                  : `It reads the official pages you watch. ${aiName} can't search the web; a GEMINI_API_KEY (free), ANTHROPIC_API_KEY or XAI_API_KEY adds web search.`}
               </p>
             </section>
           ) : (
             <section className="rounded-xl border border-amber-200 bg-amber-50 p-5" aria-label="Status">
-              <h2 className="text-lg font-semibold text-slate-900">Waiting for a Claude API key</h2>
+              <h2 className="text-lg font-semibold text-slate-900">Waiting for an AI key</h2>
               <p className="mt-1 text-sm text-slate-700">
-                Closed scholarships already leave the site the day after their deadline. To also find new scholarships and next rounds on official
-                websites, add <b>ANTHROPIC_API_KEY</b> in the Beyond Borders service's Environment settings on Render, then choose Save, rebuild, and deploy.
+                Closed scholarships already leave the site the day after their deadline. To also find new scholarships and next rounds,
+                add <b>GEMINI_API_KEY</b> (free, from aistudio.google.com), <b>ANTHROPIC_API_KEY</b> (Claude) or <b>XAI_API_KEY</b> (Grok) in
+                the Beyond Borders service's Environment settings on Render, then choose Save, rebuild, and deploy.
               </p>
             </section>
           )}
@@ -212,19 +220,36 @@ export function AdminScholarshipUpdatesPage({ user }: { user: User }) {
                 </span>
               </label>
             </div>
+            <label className="mt-5 block text-sm text-slate-800">
+              <span className="font-medium">Official pages to watch</span>
+              <span className="block text-slate-500">
+                One web address per line. New scholarship announcements on these pages are read each check. The Higher Education
+                Commission's announcements are included to start with.
+              </span>
+              <textarea
+                rows={3}
+                value={watchText ?? form.watch_pages.join("\n")}
+                onChange={(e) => {
+                  setWatchText(e.target.value);
+                  setForm({ ...form, watch_pages: e.target.value.split(/\s+/).map((x) => x.trim()).filter(Boolean).slice(0, 10) });
+                }}
+                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs"
+                spellCheck={false}
+              />
+            </label>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button type="button" onClick={save} disabled={!changed || saving} className="min-h-[44px] rounded-xl bg-ink-900 px-5 text-sm font-semibold text-white disabled:opacity-40 dark:bg-avion-600">
                 {saving ? "Saving…" : "Save settings"}
               </button>
               {saved && <p className="text-sm text-emerald-700" role="status">{saved}</p>}
-              <p className="text-xs text-slate-500">Each check uses Claude's web search: about 5 to 10 US cents of API credit.</p>
+              <p className="text-xs text-slate-500">With a paid key (Claude or Grok) each check costs a few US cents; Gemini's free plan costs nothing.</p>
             </div>
           </section>
 
           <section className="rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="h-runs">
             <h2 id="h-runs" className="text-lg font-semibold text-slate-900">Recent checks</h2>
             {data.runs.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-600">No checks yet. {ready ? "Press Check now to run the first one." : "The first one runs once Claude is connected."}</p>
+              <p className="mt-2 text-sm text-slate-600">No checks yet. {ready ? "Press Check now to run the first one." : "The first one runs once an AI key is added."}</p>
             ) : (
               <ul className="mt-3 divide-y divide-slate-100">
                 {data.runs.map((r) => (
