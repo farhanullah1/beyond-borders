@@ -592,10 +592,14 @@ def google_error(r: Any) -> str:
 
 
 def _not_open_to_key(status: int, low_body: str) -> bool:
-    """Gemini lists models a free key can't use: no free quota ("limit: 0") or paid plan only."""
+    """Gemini lists models a free key can't use: no free quota ("limit: 0") or paid plan only.
+    A refusal for the whole project ("free tier is not available for this project") is not about
+    one model, so trying other models wouldn't help: that one is reported as a key problem."""
     if status == 429:
         return "limit: 0" in low_body
-    return status == 403 and any(w in low_body for w in ("billing", "paid", "free tier", "credit", "insufficient", "not available"))
+    if status != 403 or "project" in low_body:
+        return False
+    return "model" in low_body and any(w in low_body for w in ("billing", "paid", "free tier", "not available"))
 
 
 def _status(exc: Exception) -> int | None:
@@ -611,7 +615,9 @@ def _describe(exc: Exception) -> str:
         body = str(getattr(getattr(exc, "response", None), "text", "") or "").lower()
     except Exception:  # some error objects have no readable body
         body = ""
-    if "credit balance" in body or "billing" in body or "insufficient" in body:
+    if "free tier is not available" in body:
+        hint = "Google's free tier isn't available for this key's project"
+    elif "credit balance" in body or "insufficient" in body or ("billing" in body and status != 403):
         hint = "the account has no API credit left"
     return f"{type(exc).__name__}{f' {status}' if status else ''}{f': {hint}' if hint else ''}"
 

@@ -689,7 +689,7 @@ def test_gemini_check_at_start_moves_past_a_paid_only_model(monkeypatch):
 
     listed = {"models": [{"name": "models/gemini-3.8-flash"}, {"name": "models/gemini-3.6-flash"}, {"name": "models/gemini-3.5-flash-lite"}]}
     monkeypatch.setattr(httpx, "get", lambda url, **kw: FakeResponse(listed))
-    paid_only = {"error": {"code": 403, "status": "PERMISSION_DENIED", "message": "This model is only available with billing enabled."}}
+    paid_only = {"error": {"code": 403, "status": "PERMISSION_DENIED", "message": "This model is only available on the paid tier. Set up billing."}}
 
     def fake_post(url, headers=None, json=None, timeout=None):
         if "gemini-3.8-flash" in url or "gemini-3.6-flash" in url:
@@ -700,3 +700,35 @@ def test_gemini_check_at_start_moves_past_a_paid_only_model(monkeypatch):
     a = Assistant("gemini", "AQ.k", "", PROVIDERS["gemini"]["base_url"])
     a.warm_up()
     assert a.model == "gemini-3.5-flash-lite" and a.key_ok is True and a.last_error is None
+
+
+def test_gemini_project_without_free_tier_is_reported_as_a_key_problem_not_tried_on_every_model(monkeypatch):
+    import httpx
+
+    from app.llm import PROVIDERS, Assistant
+
+    listed = {"models": [{"name": "models/gemini-3.6-flash"}, {"name": "models/gemini-3.5-flash"}]}
+    monkeypatch.setattr(httpx, "get", lambda url, **kw: FakeResponse(listed))
+    blocked = {"error": {"code": 403, "status": "PERMISSION_DENIED", "message": "The Gemini API free tier is not available for this "
+               "project. To use the Gemini API, please set up billing to upgrade to the paid tier."}}
+    tried = []
+
+    class Refused(Exception):
+        def __init__(self, response):
+            super().__init__("403")
+            self.response = response
+
+    class Blocked(FakeResponse):
+        def raise_for_status(self):
+            raise Refused(self)
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        tried.append(url)
+        return Blocked(blocked, 403)
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    a = Assistant("gemini", "AQ.k", "", PROVIDERS["gemini"]["base_url"])
+    a.warm_up()
+    assert len(tried) == 1 and a.key_ok is False
+    info = a.describe()
+    assert "free tier isn't available" in info["last_error"] and "set up billing" in info["last_error"]
