@@ -16,10 +16,11 @@ export interface StarterData {
   scholarships: Row[];
   visaGuides: Row[];
   guides: Row[];
+  professors?: Row[];
 }
 
 export interface SyncResult {
-  added: Record<"countries" | "universities" | "scholarships" | "visa_guides" | "guides", number>;
+  added: Record<"countries" | "universities" | "scholarships" | "visa_guides" | "guides" | "professors", number>;
   skipped: number;
 }
 
@@ -39,7 +40,7 @@ export async function syncContent(db: any, data: StarterData, today: Date = new 
   const fresh = { verification_status: "Needs rechecking", last_verified_at: null, next_review_date: reviewDate };
 
   const done = new Set<string>(((await db.contentSync.findMany({ select: { key: true } })) as { key: string }[]).map((r) => r.key));
-  const result: SyncResult = { added: { countries: 0, universities: 0, scholarships: 0, visa_guides: 0, guides: 0 }, skipped: 0 };
+  const result: SyncResult = { added: { countries: 0, universities: 0, scholarships: 0, visa_guides: 0, guides: 0, professors: 0 }, skipped: 0 };
   const remember = async (key: string) => {
     await db.contentSync.create({ data: { key } });
     done.add(key);
@@ -136,6 +137,28 @@ export async function syncContent(db: any, data: StarterData, today: Date = new 
         },
       });
       result.added.guides++;
+    }
+    await remember(key);
+  }
+
+  // Professors: each tied to a university by name; skipped if that university isn't there.
+  // Supervision status stays "check the faculty page": we don't claim anyone is taking students.
+  for (const raw of data.professors ?? []) {
+    const key = `professor:${raw.name}|${raw.university}`;
+    if (done.has(key)) { result.skipped++; continue; }
+    const uni = await db.university.findFirst({ where: { name: String(raw.university) } });
+    if (!uni) continue;
+    if (!(await db.professor.findFirst({ where: { name: String(raw.name), university_id: uni.id } }))) {
+      const { university: _u, research_areas = [], ...fields } = raw as Row & { research_areas?: Row[] };
+      await db.professor.create({
+        data: {
+          ...dropNulls(fields),
+          ...fresh,
+          university_id: uni.id,
+          research_areas: { create: research_areas.map((a) => dropNulls(a)) },
+        },
+      });
+      result.added.professors++;
     }
     await remember(key);
   }

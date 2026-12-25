@@ -1,0 +1,201 @@
+[
+  {
+    "name": "Daniel Cremers",
+    "university": "Technical University of Munich (TUM)",
+    "designation": "Professor of Informatics and Mathematics",
+    "department": "Chair of Computer Vision & Artificial Intelligence, School of Computation, Information and Technology",
+    "faculty_profile_url": "https://cvai.in.tum.de/members/cremers",
+    "lab_name": "Computer Vision Group",
+    "bio": "Full professor at TUM since 2009 and director of the Munich Center for Machine Learning. Works on teaching machines to analyse and interpret image data.",
+    "research_areas": [
+      {
+        "field_name": "Computer Vision",
+        "keywords": "3D reconstruction, visual SLAM, motion estimation"
+      },
+      {
+        "field_name": "Machine Learning",
+        "keywords": "deep networks, optimisation"
+      }
+    ]
+  },
+  {
+    "name": "Andrew Zisserman",
+    "university": "University of Oxford",
+    "designation": "Principal Researcher, Visual Geometry Group",
+    "department": "Department of Engineering Science",
+    "faculty_profile_url": "https://eng.ox.ac.uk/people/andrew-zisserman",
+    "lab_name": "Visual Geometry Group (VGG)",
+    "bio": "Leads Oxford's Visual Geometry Group (VGG); known for multiple-view geometry and visual recognition.",
+    "research_areas": [
+      {
+        "field_name": "Computer Vision",
+        "keywords": "visual recognition, image retrieval, multi-view geometry"
+      }
+    ]
+  },
+  {
+    "name": "Max Welling",
+    "university": "University of Amsterdam",
+    "designation": "Professor and Research Chair in Machine Learning",
+    "department": "Informatics Institute, Faculty of Science",
+    "faculty_profile_url": "https://amlab.science.uva.nl/people/MaxWelling/",
+    "lab_name": "Amsterdam Machine Learning Lab (AMLab)",
+    "bio": "Research chair in machine learning at the University of Amsterdam; directs the Amsterdam Machine Learning Lab (AMLab).",
+    "research_areas": [
+      {
+        "field_name": "Machine Learning",
+        "keywords": "probabilistic models, deep learning, generative models"
+      }
+    ]
+  },
+  {
+    "name": "Danica Kragic",
+    "university": "KTH Royal Institute of Technology",
+    "designation": "Professor of Computer Science",
+    "department": "School of Electrical Engineering and Computer Science",
+    "faculty_profile_url": "https://www.kth.se/profile/dani",
+    "lab_name": "Robotics, Perception and Learning Lab",
+    "bio": "Professor at KTH and director of the Centre for Autonomous Systems; research in robotics, machine learning, computer vision and AI.",
+    "research_areas": [
+      {
+        "field_name": "Robotics",
+        "keywords": "robot learning, manipulation, human-robot interaction"
+      },
+      {
+        "field_name": "Computer Vision",
+        "keywords": "perception for robots"
+      }
+    ]
+  },
+  {
+    "name": "Chee Seng Chan",
+    "university": "Universiti Malaya (UM)",
+    "designation": "Professor",
+    "department": "Department of Artificial Intelligence, Faculty of Computer Science and Information Technology",
+    "faculty_profile_url": "https://umexpert.um.edu.my/cs-chan",
+    "bio": "Full professor at Universiti Malaya leading a computer vision and machine learning team; former Dean of the Faculty of Computer Science and IT.",
+    "research_areas": [
+      {
+        "field_name": "Computer Vision",
+        "keywords": "scene understanding, vision and language"
+      },
+      {
+        "field_name": "Machine Learning",
+        "keywords": "privacy-preserving and trustworthy AI"
+      }
+    ]
+  },
+  {
+    "name": "Samuel Kaski",
+    "university": "Aalto University",
+    "designation": "Professor of Computer Science",
+    "department": "Department of Computer Science",
+    "faculty_profile_url": "https://www.aalto.fi/en/people/samuel-kaski",
+    "lab_name": "Probabilistic Machine Learning Group",
+    "bio": "Leads the Probabilistic Machine Learning Group at Aalto (also Professor of AI at the University of Manchester).",
+    "research_areas": [
+      {
+        "field_name": "Machine Learning",
+        "keywords": "probabilistic modelling, Bayesian inference, human-in-the-loop learning"
+      },
+      {
+        "field_name": "Computational Medicine",
+        "keywords": "machine learning for biology and health"
+      }
+    ]
+  },
+  {
+    "name": "Aykut Erdem",
+    "university": "Koç University",
+    "designation": "Associate Professor of Computer Engineering",
+    "department": "Department of Computer Engineering; KUIS AI Center",
+    "faculty_profile_url": "https://aykuterdem.github.io",
+    "bio": "Associate professor at Koç University and member of the KUIS AI Center; works on image editing and multimodal vision-and-language learning.",
+    "research_areas": [
+      {
+        "field_name": "Computer Vision",
+        "keywords": "image editing, visual saliency"
+      },
+      {
+        "field_name": "Natural Language Processing",
+        "keywords": "vision and language, multimodal learning"
+      }
+    ]
+  },
+  {
+    "name": "Toby Walsh",
+    "university": "UNSW Sydney",
+    "designation": "Laureate Fellow and Scientia Professor of Artificial Intelligence",
+    "department": "School of Computer Science and Engineering",
+    "faculty_profile_url": "https://research.unsw.edu.au/people/scientia-professor-toby-walsh",
+    "bio": "Chief Scientist of UNSW.ai. His supervision page says he looks for PhD students in fairness, explainability and privacy in optimisation and mechanism design.",
+    "research_areas": [
+      {
+        "field_name": "Artificial Intelligence",
+        "keywords": "optimisation, mechanism design, trustworthy AI"
+      }
+    ]
+  },
+  {
+    "name": "Daniela Rus",
+    "university": "Massachusetts Institute of Technology (MIT)",
+    "designation": "Andrew and Erna Viterbi Professor of EECS; Director of CSAIL",
+    "department": "Department of Electrical Engineering and Computer Science",
+    "faculty_profile_url": "https://www.csail.mit.edu/user/876",
+    "lab_name": "Distributed Robotics Laboratory",
+    "bio": "Director of MIT's Computer Science and Artificial Intelligence Laboratory (CSAIL); leads the Distributed Robotics Laboratory.",
+    "research_areas": [
+      {
+        "field_name": "Robotics",
+        "keywords": "distributed robotics, soft robots"
+      },
+      {
+        "field_name": "Artificial Intelligence",
+        "keywords": "mobile computing, data science"
+      }
+    ]
+  },
+  {
+    "name": "Yutaka Matsuo",
+    "university": "University of Tokyo",
+    "designation": "Professor",
+    "department": "Department of Technology Management for Innovation, Graduate School of Engineering",
+    "faculty_profile_url": "https://weblab.t.u-tokyo.ac.jp/en/member/yutaka-matsuo",
+    "lab_name": "Matsuo-Iwasawa Lab",
+    "bio": "Professor at the University of Tokyo since 2019 and leader of the Matsuo-Iwasawa Lab, known for AI research and startups.",
+    "research_areas": [
+      {
+        "field_name": "Artificial Intelligence",
+        "keywords": "deep learning, world models, large language models"
+      }
+    ]
+  },
+  {
+    "name": "Roger Grosse",
+    "university": "University of Toronto",
+    "designation": "Associate Professor of Computer Science",
+    "department": "Department of Computer Science",
+    "faculty_profile_url": "https://www.cs.toronto.edu/~rgrosse/",
+    "bio": "Associate professor at Toronto and founding member of the Vector Institute. His group page says he mostly accepts students from UofT's CS and Engineering Science programmes.",
+    "research_areas": [
+      {
+        "field_name": "Machine Learning",
+        "keywords": "understanding deep learning, AI alignment, optimisation"
+      }
+    ]
+  },
+  {
+    "name": "Jun Zhu",
+    "university": "Tsinghua University",
+    "designation": "Bosch AI Professor",
+    "department": "Department of Computer Science and Technology",
+    "faculty_profile_url": "https://ml.cs.tsinghua.edu.cn/~jun/biography.shtml",
+    "bio": "Bosch AI Professor at Tsinghua; works on probabilistic machine learning and its applications.",
+    "research_areas": [
+      {
+        "field_name": "Machine Learning",
+        "keywords": "Bayesian methods, deep generative models, adversarial robustness"
+      }
+    ]
+  }
+]

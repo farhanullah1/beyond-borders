@@ -43,7 +43,7 @@ describe("starter data sync", () => {
 
     const result = await syncContent(db, data(), new Date("2026-12-24T00:00:00Z"));
 
-    expect(result.added).toEqual({ countries: 1, universities: 1, scholarships: 1, visa_guides: 1, guides: 1 });
+    expect(result.added).toEqual({ countries: 1, universities: 1, scholarships: 1, visa_guides: 1, guides: 1, professors: 0 });
     expect(tables.country.find((c) => c.name === "Germany")?.tagline).toBe("edited by an admin");
     const japan = tables.country.find((c) => c.name === "Japan")!;
     expect(japan.verification_status).toBe("Needs rechecking");
