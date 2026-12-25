@@ -1,4 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { FLAGS } from "../lib/countryMeta";
+import { Flag } from "../components/ui/Flag";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type University } from "../api/client";
 import { PageHeader } from "../components/ui/Heading";
@@ -158,7 +160,7 @@ export function UniversitiesPage() {
                 <UniversityMark name={u.name} initials={u.initials} website={u.official_website} />
                 <div className="min-w-0">
                   <h2 className="font-bold leading-snug text-slate-900">{u.name}</h2>
-                  <p className="mt-1 text-sm text-slate-600">{[u.city, u.country].filter(Boolean).join(", ")}</p>
+                  <p className="mt-1 text-sm text-slate-600"><Flag emoji={FLAGS[u.country]} className="mr-1.5" />{[u.city, u.country].filter(Boolean).join(", ")}</p>
                   <span className="mt-3 inline-block text-sm font-semibold text-indigo-700">View details</span>
                 </div>
               </Link>

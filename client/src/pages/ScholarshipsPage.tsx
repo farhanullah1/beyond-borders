@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { Flag } from "../components/ui/Flag";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type Scholarship, type ScholarshipMatch, type User } from "../api/client";
 import { DeadlineBadge, MatchLabel } from "../components/ScholarshipBits";
@@ -54,7 +55,7 @@ function ScholarshipCard({ s }: { s: Row }) {
         <h2 className="mt-4 text-[17px] font-bold leading-snug text-slate-900">{s.name}</h2>
         <p className="mt-1 text-sm text-slate-600">{s.funding_organization}</p>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
-          <span aria-hidden="true">{FLAGS[s.country] ?? "🌍"}</span> {s.country}
+          <Flag emoji={FLAGS[s.country] ?? "🌍"} className="mr-1" /> {s.country}
         </p>
         <div className="flex-1" />
         <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-4">

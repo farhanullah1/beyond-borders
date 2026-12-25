@@ -29,9 +29,10 @@ const TABS: { path: string; label: string; icon: IconName; needsLogin?: boolean;
 // Laptop header links. "wide" ones only show on wider screens (they are in "More" too).
 const NAV: { path: string; label: string; needsLogin?: boolean; wide?: boolean; match?: string[] }[] = [
   { path: "/dashboard", label: "Dashboard", needsLogin: true },
-  { path: "/explore", label: "Explore", match: ["/countries", "/compare", "/professors"] },
+  { path: "/explore", label: "Explore", match: ["/countries", "/compare"] },
   { path: "/scholarships", label: "Scholarships" },
   { path: "/universities", label: "Universities" },
+  { path: "/professors", label: "Professors" },
   { path: "/visa", label: "Visa" },
   { path: "/guides", label: "Guides", wide: true },
   { path: "/community", label: "Community", wide: true },
@@ -45,6 +46,7 @@ const SECTION: Record<string, { line: string; text: string; bar: string }> = {
   "/tracker": { line: "#0B7A3B", text: "text-pine-700", bar: "bg-pine-600" },
   "/scholarships": { line: "#F5B320", text: "text-gold-700", bar: "bg-gold-500" },
   "/universities": { line: "#1764D0", text: "text-sky-700", bar: "bg-sky-700" },
+  "/professors": { line: "#1764D0", text: "text-sky-700", bar: "bg-sky-700" },
   "/guides": { line: "#0B7A3B", text: "text-pine-700", bar: "bg-pine-600" },
   "/visa": { line: "#C4321F", text: "text-stamp-700", bar: "bg-stamp-600" },
   "/community": { line: "#1F55E0", text: "text-avion-700", bar: "bg-avion-600" },
@@ -54,6 +56,7 @@ const SECTION: Record<string, { line: string; text: string; bar: string }> = {
 const MORE_LINKS: { path: string; label: string; hint: string; icon: IconName; tone: string }[] = [
   { path: "/guides", label: "Application guide", hint: "Step by step", icon: "book", tone: "bg-pine-600" },
   { path: "/universities", label: "Universities", hint: "Official sites", icon: "building", tone: "bg-sky-700" },
+  { path: "/professors", label: "Professors", hint: "Find a supervisor", icon: "cap", tone: "bg-sky-700" },
   { path: "/visa", label: "Visa and departure", hint: "Checklists", icon: "shield", tone: "bg-stamp-600" },
   { path: "/documents", label: "Documents", hint: "SOP, CV and letters", icon: "file", tone: "bg-pine-600" },
   { path: "/compare", label: "Compare countries", hint: "Costs side by side", icon: "scale", tone: "bg-ink-900" },
@@ -77,6 +80,7 @@ const APP_NAV: { title: string; links: { path: string; label: string; icon: Icon
     links: [
       { path: "/scholarships", label: "Scholarships", icon: "wallet" },
       { path: "/universities", label: "Universities", icon: "building" },
+      { path: "/professors", label: "Professors", icon: "cap" },
       { path: "/explore", label: "Countries", icon: "globe" },
       { path: "/visa", label: "Visa", icon: "shield" },
       { path: "/guides", label: "Guides", icon: "book" },
@@ -98,7 +102,7 @@ export function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
 }
 
 const FOOTER: { title: string; color: string; links: [string, string][] }[] = [
-  { title: "Explore", color: "#1764D0", links: [["Scholarships", "/scholarships"], ["Universities", "/universities"], ["Countries", "/explore"], ["Visa guides", "/visa"]] },
+  { title: "Explore", color: "#1764D0", links: [["Scholarships", "/scholarships"], ["Universities", "/universities"], ["Professors", "/professors"], ["Countries", "/explore"], ["Visa guides", "/visa"]] },
   { title: "Plan", color: "#F5B320", links: [["Application tracker", "/tracker"], ["Documents", "/documents"], ["Application guide", "/guides"], ["Compare countries", "/compare"]] },
   { title: "Get help", color: "#0B7A3B", links: [["Ask the assistant", "/assistant"], ["Community", "/community"]] },
 ];

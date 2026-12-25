@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { FLAGS } from "../lib/countryMeta";
+import { Flag } from "../components/ui/Flag";
 import { Link, useParams } from "react-router-dom";
 import { api, type Scholarship, type ScholarshipMatch, type User } from "../api/client";
 import { DeadlineBadge, MatchPanel, formatDate } from "../components/ScholarshipBits";
@@ -95,7 +97,7 @@ export function ScholarshipDetailPage({ user }: { user: User | null }) {
         </div>
         <h1 className="mt-3 text-2xl font-bold leading-tight text-slate-900 md:text-3xl">{s.name}</h1>
         <p className="mt-2 text-slate-600">
-          {s.funding_organization} · {s.country}
+          {s.funding_organization} · <Flag emoji={FLAGS[s.country] ?? "🌍"} className="mx-0.5" /> {s.country}
           {s.university_name ? ` · ${s.university_name}` : ""} · {s.degree_level}
         </p>
         <p className="mt-1 text-sm text-slate-500">
