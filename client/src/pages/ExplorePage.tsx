@@ -322,7 +322,7 @@ export function ExplorePage({ user }: { user?: User | null }) {
                   {(tab === "all" ? unis.slice(0, 6) : unis).map((u) => (
                     <StaggerItem key={u.id}>
                       <Link to={`/universities/${u.id}`} className="bb-card bb-lift flex h-full items-center gap-3 p-3.5">
-                        <UniversityMark initials={u.initials} website={u.official_website} />
+                        <UniversityMark name={u.name} initials={u.initials} website={u.official_website} />
                         <span className="min-w-0">
                           <span className="block truncate font-bold text-slate-900">{u.name}</span>
                           <span className="block truncate text-xs text-slate-500">{[u.city, u.country].filter(Boolean).join(", ")}</span>

@@ -1,0 +1,113 @@
+[
+  {
+    "name": "Daniel Cremers",
+    "university": "Technical University of Munich (TUM)",
+    "was": {
+      "bio": "Full professor at TUM since 2009 and director of the Munich Center for Machine Learning. Works on teaching machines to analyse and interpret image data.",
+      "designation": "Professor of Informatics and Mathematics",
+      "faculty_profile_url": "https://cvai.in.tum.de/members/cremers"
+    },
+    "set": {
+      "faculty_profile_url": "https://cvai.cit.tum.de/members/cremers",
+      "public_email": "cremers@tum.de"
+    }
+  },
+  {
+    "name": "Andrew Zisserman",
+    "university": "University of Oxford",
+    "was": {
+      "bio": "Leads Oxford's Visual Geometry Group (VGG); known for multiple-view geometry and visual recognition.",
+      "designation": "Principal Researcher, Visual Geometry Group",
+      "faculty_profile_url": "https://eng.ox.ac.uk/people/andrew-zisserman"
+    },
+    "set": {
+      "designation": "Professor; Royal Society Research Professor",
+      "public_email": "andrew.zisserman@eng.ox.ac.uk",
+      "bio": "Principal Researcher at Oxford's Visual Geometry Group (VGG); known for multiple-view geometry and visual recognition."
+    }
+  },
+  {
+    "name": "Max Welling",
+    "university": "University of Amsterdam",
+    "was": {
+      "bio": "Research chair in machine learning at the University of Amsterdam; directs the Amsterdam Machine Learning Lab (AMLab).",
+      "designation": "Professor and Research Chair in Machine Learning",
+      "faculty_profile_url": "https://amlab.science.uva.nl/people/MaxWelling/"
+    },
+    "set": {
+      "bio": "Research chair in machine learning at the University of Amsterdam; co-directs the Amsterdam Machine Learning Lab (AMLab). Also a Distinguished Scientist at Microsoft Research."
+    }
+  },
+  {
+    "name": "Danica Kragic",
+    "university": "KTH Royal Institute of Technology",
+    "was": {
+      "bio": "Professor at KTH and director of the Centre for Autonomous Systems; research in robotics, machine learning, computer vision and AI.",
+      "designation": "Professor of Computer Science",
+      "faculty_profile_url": "https://www.kth.se/profile/dani"
+    },
+    "set": {
+      "public_email": "dani@kth.se"
+    }
+  },
+  {
+    "name": "Chee Seng Chan",
+    "university": "Universiti Malaya (UM)",
+    "was": {
+      "bio": "Full professor at Universiti Malaya leading a computer vision and machine learning team; former Dean of the Faculty of Computer Science and IT.",
+      "designation": "Professor",
+      "faculty_profile_url": "https://umexpert.um.edu.my/cs-chan"
+    },
+    "set": {
+      "public_email": "cs.chan@um.edu.my"
+    }
+  },
+  {
+    "name": "Samuel Kaski",
+    "university": "Aalto University",
+    "was": {
+      "bio": "Leads the Probabilistic Machine Learning Group at Aalto (also Professor of AI at the University of Manchester).",
+      "designation": "Professor of Computer Science",
+      "faculty_profile_url": "https://www.aalto.fi/en/people/samuel-kaski"
+    },
+    "set": {
+      "public_email": "samuel.kaski@aalto.fi"
+    }
+  },
+  {
+    "name": "Aykut Erdem",
+    "university": "Koç University",
+    "was": {
+      "bio": "Associate professor at Koç University and member of the KUIS AI Center; works on image editing and multimodal vision-and-language learning.",
+      "designation": "Associate Professor of Computer Engineering",
+      "faculty_profile_url": "https://aykuterdem.github.io"
+    },
+    "set": {
+      "public_email": "aerdem@ku.edu.tr"
+    }
+  },
+  {
+    "name": "Toby Walsh",
+    "university": "UNSW Sydney",
+    "was": {
+      "bio": "Chief Scientist of UNSW.ai. His supervision page says he looks for PhD students in fairness, explainability and privacy in optimisation and mechanism design.",
+      "designation": "Laureate Fellow and Scientia Professor of Artificial Intelligence",
+      "faculty_profile_url": "https://research.unsw.edu.au/people/scientia-professor-toby-walsh"
+    },
+    "set": {
+      "supervision_status": "Open to PhD students, per his UNSW profile: confirm by email"
+    }
+  },
+  {
+    "name": "Roger Grosse",
+    "university": "University of Toronto",
+    "was": {
+      "bio": "Associate professor at Toronto and founding member of the Vector Institute. His group page says he mostly accepts students from UofT's CS and Engineering Science programmes.",
+      "designation": "Associate Professor of Computer Science",
+      "faculty_profile_url": "https://www.cs.toronto.edu/~rgrosse/"
+    },
+    "set": {
+      "bio": "Associate professor at Toronto and founding member of the Vector Institute; works on how neural networks learn and on AI alignment."
+    }
+  }
+]

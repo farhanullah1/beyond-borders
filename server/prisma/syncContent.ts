@@ -20,6 +20,7 @@ try {
     visaGuides: read("visa_guides.json"),
     guides: read("guides.json"),
     professors: read("professors.json"),
+    professorFixes: read("professor_fixes.json"),
   });
   const total = Object.values(result.added).reduce((a, b) => a + b, 0);
   console.log(total ? `Starter data: added ${JSON.stringify(result.added)}.` : "Starter data: nothing new to add.");

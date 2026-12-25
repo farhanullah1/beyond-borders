@@ -33,11 +33,12 @@ export function createApp(options: AppOptions = {}): Express {
 
   app.set("trust proxy", 1);
   // Helmet's defaults, plus university logos: the browser loads each university's site icon
-  // from Google's icon service (www.google.com, which redirects to *.gstatic.com).
+  // from Google's icon service (www.google.com, which redirects to *.gstatic.com),
+  // or a hand-picked one from Wikipedia or the university (client/src/lib/universityLogos.ts).
   app.use(
     helmet({
       contentSecurityPolicy: {
-        directives: { "img-src": ["'self'", "data:", "https://www.google.com", "https://*.gstatic.com"] },
+        directives: { "img-src": ["'self'", "data:", "https://www.google.com", "https://*.gstatic.com", "https://upload.wikimedia.org", "https://www.um.edu.my"] },
       },
     })
   );

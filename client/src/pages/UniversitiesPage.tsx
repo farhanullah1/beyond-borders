@@ -2,12 +2,14 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type University } from "../api/client";
 import { PageHeader } from "../components/ui/Heading";
+import { UNIVERSITY_LOGOS } from "../lib/universityLogos";
 
 /** The university's own logo (the icon its official website publishes, fetched by the browser
  *  from Google's site-icon service), on a white tile. Falls back to the initials when the site
- *  has no usable icon. */
-export function UniversityMark({ initials, website, large = false }: { initials: string; website?: string | null; large?: boolean }) {
+ *  has no usable icon. A hand-picked logo (lib/universityLogos.ts) is used first when there is one. */
+export function UniversityMark({ name, initials, website, large = false }: { name: string; initials: string; website?: string | null; large?: boolean }) {
   const [failed, setFailed] = useState(false);
+  const picked = UNIVERSITY_LOGOS[name];
   let domain = "";
   try {
     domain = website ? new URL(website).hostname : "";
@@ -15,16 +17,17 @@ export function UniversityMark({ initials, website, large = false }: { initials:
     domain = "";
   }
   const box = large ? "h-16 w-16" : "h-12 w-12";
-  if (domain && !failed) {
+  if ((picked || domain) && !failed) {
     return (
-      <div aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-2 ${box}`}>
+      <div aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white ${picked ? "p-1" : "p-2"} ${box}`}>
         <img
-          src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`}
+          src={picked ?? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`}
           alt=""
           loading="lazy"
-          className="h-full w-full object-contain"
+          // Universiti Malaya's file is crest + name in one wide strip: show the crest on the left.
+          className={`h-full w-full ${picked?.includes("img-logo-UM") ? "object-cover object-left" : "object-contain"}`}
           // Google answers unknown sites with a tiny generic globe: treat that as "no logo".
-          onLoad={(e) => e.currentTarget.naturalWidth < 32 && setFailed(true)}
+          onLoad={(e) => !picked && e.currentTarget.naturalWidth < 32 && setFailed(true)}
           onError={() => setFailed(true)}
         />
       </div>
@@ -152,7 +155,7 @@ export function UniversitiesPage() {
                 to={`/universities/${u.id}`}
                 className="flex h-full items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
               >
-                <UniversityMark initials={u.initials} website={u.official_website} />
+                <UniversityMark name={u.name} initials={u.initials} website={u.official_website} />
                 <div className="min-w-0">
                   <h2 className="font-bold leading-snug text-slate-900">{u.name}</h2>
                   <p className="mt-1 text-sm text-slate-600">{[u.city, u.country].filter(Boolean).join(", ")}</p>

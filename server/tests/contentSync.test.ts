@@ -74,4 +74,27 @@ describe("starter data sync", () => {
     expect(tables.applicationGuide.map((g) => g.slug)).toEqual(["japan"]);
     expect(tables.contentSync.map((r) => r.key)).not.toContain("guide:peru");
   });
+
+  it("corrects an untouched starter professor once, and leaves an edited one alone", async () => {
+    const seen: { key: string }[] = [];
+    const profs = [
+      { id: 1, name: "A", bio: "old", verification_status: "Needs rechecking" },
+      { id: 2, name: "B", bio: "edited by an admin", verification_status: "Needs rechecking" },
+    ];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db: any = {
+      contentSync: { findMany: async () => [...seen], create: async ({ data }: { data: { key: string } }) => seen.push(data) },
+      professor: {
+        findFirst: async ({ where }: { where: { name: string } }) => profs.find((p) => p.name === where.name) ?? null,
+        update: async ({ where, data }: { where: { id: number }; data: object }) => Object.assign(profs.find((p) => p.id === where.id)!, data),
+      },
+    };
+    const none = { countries: [], universities: [], scholarships: [], visaGuides: [], guides: [] };
+    const professorFixes = ["A", "B"].map((name) => ({ name, university: "U", was: { bio: "old" }, set: { bio: "new" } }));
+    await syncContent(db, { ...none, professorFixes });
+    expect(profs.map((p) => p.bio)).toEqual(["new", "edited by an admin"]);
+    profs[0].bio = "old";
+    await syncContent(db, { ...none, professorFixes });
+    expect(profs[0].bio).toBe("old");
+  });
 });

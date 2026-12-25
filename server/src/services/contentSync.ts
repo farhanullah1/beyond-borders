@@ -17,6 +17,8 @@ export interface StarterData {
   visaGuides: Row[];
   guides: Row[];
   professors?: Row[];
+  /** One-time corrections to starter professors that no admin has edited or verified. */
+  professorFixes?: { name: string; university: string; was: Row; set: Row }[];
 }
 
 export interface SyncResult {
@@ -160,6 +162,15 @@ export async function syncContent(db: any, data: StarterData, today: Date = new 
       });
       result.added.professors++;
     }
+    await remember(key);
+  }
+
+  for (const fix of data.professorFixes ?? []) {
+    const key = `professor-fix-1:${fix.name}|${fix.university}`;
+    if (done.has(key)) continue;
+    const prof = await db.professor.findFirst({ where: { name: fix.name, university: { name: fix.university } } });
+    const untouched = prof && prof.verification_status === "Needs rechecking" && Object.entries(fix.was).every(([k, v]) => prof[k] === v);
+    if (untouched) await db.professor.update({ where: { id: prof.id }, data: fix.set });
     await remember(key);
   }
 

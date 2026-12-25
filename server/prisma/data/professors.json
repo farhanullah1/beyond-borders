@@ -4,7 +4,7 @@
     "university": "Technical University of Munich (TUM)",
     "designation": "Professor of Informatics and Mathematics",
     "department": "Chair of Computer Vision & Artificial Intelligence, School of Computation, Information and Technology",
-    "faculty_profile_url": "https://cvai.in.tum.de/members/cremers",
+    "faculty_profile_url": "https://cvai.cit.tum.de/members/cremers",
     "lab_name": "Computer Vision Group",
     "bio": "Full professor at TUM since 2009 and director of the Munich Center for Machine Learning. Works on teaching machines to analyse and interpret image data.",
     "research_areas": [
@@ -16,22 +16,24 @@
         "field_name": "Machine Learning",
         "keywords": "deep networks, optimisation"
       }
-    ]
+    ],
+    "public_email": "cremers@tum.de"
   },
   {
     "name": "Andrew Zisserman",
     "university": "University of Oxford",
-    "designation": "Principal Researcher, Visual Geometry Group",
+    "designation": "Professor; Royal Society Research Professor",
     "department": "Department of Engineering Science",
     "faculty_profile_url": "https://eng.ox.ac.uk/people/andrew-zisserman",
     "lab_name": "Visual Geometry Group (VGG)",
-    "bio": "Leads Oxford's Visual Geometry Group (VGG); known for multiple-view geometry and visual recognition.",
+    "bio": "Principal Researcher at Oxford's Visual Geometry Group (VGG); known for multiple-view geometry and visual recognition.",
     "research_areas": [
       {
         "field_name": "Computer Vision",
         "keywords": "visual recognition, image retrieval, multi-view geometry"
       }
-    ]
+    ],
+    "public_email": "andrew.zisserman@eng.ox.ac.uk"
   },
   {
     "name": "Max Welling",
@@ -40,7 +42,7 @@
     "department": "Informatics Institute, Faculty of Science",
     "faculty_profile_url": "https://amlab.science.uva.nl/people/MaxWelling/",
     "lab_name": "Amsterdam Machine Learning Lab (AMLab)",
-    "bio": "Research chair in machine learning at the University of Amsterdam; directs the Amsterdam Machine Learning Lab (AMLab).",
+    "bio": "Research chair in machine learning at the University of Amsterdam; co-directs the Amsterdam Machine Learning Lab (AMLab). Also a Distinguished Scientist at Microsoft Research.",
     "research_areas": [
       {
         "field_name": "Machine Learning",
@@ -65,7 +67,8 @@
         "field_name": "Computer Vision",
         "keywords": "perception for robots"
       }
-    ]
+    ],
+    "public_email": "dani@kth.se"
   },
   {
     "name": "Chee Seng Chan",
@@ -83,7 +86,8 @@
         "field_name": "Machine Learning",
         "keywords": "privacy-preserving and trustworthy AI"
       }
-    ]
+    ],
+    "public_email": "cs.chan@um.edu.my"
   },
   {
     "name": "Samuel Kaski",
@@ -102,7 +106,8 @@
         "field_name": "Computational Medicine",
         "keywords": "machine learning for biology and health"
       }
-    ]
+    ],
+    "public_email": "samuel.kaski@aalto.fi"
   },
   {
     "name": "Aykut Erdem",
@@ -120,7 +125,8 @@
         "field_name": "Natural Language Processing",
         "keywords": "vision and language, multimodal learning"
       }
-    ]
+    ],
+    "public_email": "aerdem@ku.edu.tr"
   },
   {
     "name": "Toby Walsh",
@@ -134,7 +140,8 @@
         "field_name": "Artificial Intelligence",
         "keywords": "optimisation, mechanism design, trustworthy AI"
       }
-    ]
+    ],
+    "supervision_status": "Open to PhD students, per his UNSW profile: confirm by email"
   },
   {
     "name": "Daniela Rus",
@@ -176,7 +183,7 @@
     "designation": "Associate Professor of Computer Science",
     "department": "Department of Computer Science",
     "faculty_profile_url": "https://www.cs.toronto.edu/~rgrosse/",
-    "bio": "Associate professor at Toronto and founding member of the Vector Institute. His group page says he mostly accepts students from UofT's CS and Engineering Science programmes.",
+    "bio": "Associate professor at Toronto and founding member of the Vector Institute; works on how neural networks learn and on AI alignment.",
     "research_areas": [
       {
         "field_name": "Machine Learning",
