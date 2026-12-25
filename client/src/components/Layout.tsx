@@ -440,7 +440,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
                   key={t.path}
                   to={t.path}
                   aria-current={isActive(t.path, t.match) ? "page" : undefined}
-                  className={`relative h-16 items-center whitespace-nowrap px-2.5 text-[14.5px] font-semibold transition-colors ${t.wide ? "hidden xl:flex" : "flex"} ${
+                  className={`relative h-16 items-center whitespace-nowrap px-2 text-[14.5px] font-semibold transition-colors ${t.wide ? "hidden xl:flex" : "flex"} ${
                     isActive(t.path, t.match) ? "text-ink-900 dark:text-white" : "text-ink-600 hover:text-ink-900 dark:text-white/70 dark:hover:text-white"
                   }`}
                 >
@@ -459,7 +459,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
             )}
           </nav>
 
-          <div className="ml-auto flex items-center gap-1.5">
+          <div className="ml-auto flex items-center gap-0.5">
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
@@ -485,7 +485,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
             </button>
             {!user && (
               <>
-                <Link to="/login" className="hidden h-10 items-center rounded-xl px-3 text-[14.5px] font-bold text-ink-800 hover:bg-ink-100 dark:text-white dark:hover:bg-white/10 sm:flex">
+                <Link to="/login" className="whitespace-nowrap hidden h-10 items-center rounded-xl px-3 text-[14.5px] font-bold text-ink-800 hover:bg-ink-100 dark:text-white dark:hover:bg-white/10 sm:flex">
                   Sign in
                 </Link>
                 <Link to="/register" className="bb-btn bb-btn-primary hidden !min-h-0 h-10 !px-4 !text-[14.5px] sm:inline-flex">
