@@ -3,6 +3,7 @@
 export const UNIVERSITY_LOGOS: Record<string, string> = {
   "Boğaziçi University": "https://upload.wikimedia.org/wikipedia/en/7/76/Bo%C4%9Fazi%C3%A7i_University_logo.svg",
   "Budapest University of Technology and Economics (BME)": "https://upload.wikimedia.org/wikipedia/en/d/d3/BME1782.svg",
+  "Chalmers University of Technology": "https://upload.wikimedia.org/wikipedia/en/3/3f/Formal_Seal_of_Chalmers_tekniska_h%C3%B6gskola%2C_G%C3%B6teborg%2C_V%C3%A4stra_G%C3%B6talands_l%C3%A4n%2C_Sverige.svg",
   "Korea University": "https://upload.wikimedia.org/wikipedia/en/f/f6/Korea_University_Global_Symbol.svg",
   "Lund University": "https://upload.wikimedia.org/wikipedia/en/3/3a/Lunds_universitet.svg",
   "McGill University": "https://upload.wikimedia.org/wikipedia/en/2/29/McGill_University_CoA.svg",

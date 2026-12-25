@@ -25,7 +25,7 @@ export function UniversityMark({ name, initials, website, large = false }: { nam
           alt=""
           loading="lazy"
           // Universiti Malaya's file is crest + name in one wide strip: show the crest on the left.
-          className={`h-full w-full ${picked?.includes("img-logo-UM") ? "object-cover object-left" : "object-contain"}`}
+          className={`h-full ${picked?.includes("img-logo-UM") ? "w-[80%] object-cover object-left" : "w-full object-contain"}`}
           // Google answers unknown sites with a tiny generic globe: treat that as "no logo".
           onLoad={(e) => !picked && e.currentTarget.naturalWidth < 32 && setFailed(true)}
           onError={() => setFailed(true)}
