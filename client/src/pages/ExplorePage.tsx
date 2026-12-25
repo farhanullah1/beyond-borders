@@ -351,7 +351,7 @@ export function ExplorePage({ user }: { user?: User | null }) {
                     <StaggerItem key={p.id}>
                       <Link to={`/professors/${p.id}`} className="bb-card bb-lift block h-full p-4">
                         <p className="font-bold text-slate-900">{p.name}</p>
-                        <p className="text-xs text-slate-500">{[p.designation, p.department, p.university?.name].filter(Boolean).join(", ")}</p>
+                        <p className="text-xs text-slate-500">{p.university && <Flag emoji={flagOf(p.university.country)} className="mr-1.5" />}{[p.designation, p.department, p.university?.name].filter(Boolean).join(", ")}</p>
                         <div className="mt-2 flex flex-wrap gap-1">
                           {p.research_areas.slice(0, 3).map((r) => (
                             <span key={r.id} className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-800">{r.field_name}</span>

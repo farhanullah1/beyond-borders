@@ -1,4 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { FLAGS } from "../lib/countryMeta";
+import { Flag } from "../components/ui/Flag";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type Professor } from "../api/client";
 import { VerificationBadge } from "../components/VerificationBadge";
@@ -167,7 +169,10 @@ export function ProfessorsPage() {
                 </div>
                 <h2 className="mt-3 font-bold leading-snug text-slate-900">{p.name}</h2>
                 <p className="mt-1 text-sm text-slate-600">{p.designation}</p>
-                <p className="text-sm text-slate-600">{p.university?.name}</p>
+                <p className="mt-1 text-sm font-semibold text-slate-700">
+                  <Flag emoji={p.university ? FLAGS[p.university.country] : null} className="mr-1.5" />
+                  {[p.university?.name, p.university?.country].filter(Boolean).join(", ")}
+                </p>
                 <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Research areas">
                   {p.research_areas.map((a) => (
                     <li key={a.id} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">{a.field_name}</li>

@@ -1,4 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { FLAGS } from "../lib/countryMeta";
+import { Flag } from "../components/ui/Flag";
 import { Link, useParams } from "react-router-dom";
 import { api, type EmailDraft, type Professor, type User } from "../api/client";
 import { VerificationBadge } from "../components/VerificationBadge";
@@ -203,6 +205,7 @@ export function ProfessorDetailPage({ user }: { user: User | null }) {
         <p className="mt-1 text-slate-600">{prof.designation} · {prof.department}</p>
         {prof.university && (
           <Link to={`/universities/${prof.university.id}`} className="mt-1 inline-flex min-h-[44px] items-center text-sm font-semibold text-indigo-700 hover:underline">
+            <Flag emoji={FLAGS[prof.university.country]} className="mr-2" />
             {prof.university.name}, {prof.university.country}
           </Link>
         )}
