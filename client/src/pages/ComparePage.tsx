@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Flag } from "../components/ui/Flag";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type Country } from "../api/client";
@@ -73,7 +74,7 @@ export function ComparePage() {
                 className={`flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-sm font-semibold transition ${i >= 0 ? "border-transparent bg-slate-900 text-white dark:bg-indigo-600" : "border-slate-300 bg-white text-slate-700 hover:border-indigo-400"}`}
               >
                 {i >= 0 && <span className={`h-2.5 w-2.5 rounded-full ${DOT[i]}`} />}
-                {c.flag_emoji} {c.name}
+                <Flag emoji={c.flag_emoji} /> {c.name}
               </button>
             );
           })}
@@ -106,7 +107,7 @@ export function ComparePage() {
                 return (
                   <div key={c.id}>
                     <div className="mb-2 flex items-baseline justify-between gap-3">
-                      <p className="font-bold text-slate-900">{c.flag_emoji} {c.name}</p>
+                      <p className="font-bold text-slate-900"><Flag emoji={c.flag_emoji} /> {c.name}</p>
                       <p className="text-right">
                         <span className="text-lg font-extrabold text-slate-900">{fmtUsd(total)}</span>
                         <span className="ml-2 text-sm text-slate-500">≈ {fmtPkr(total)}</span>
@@ -134,7 +135,7 @@ export function ComparePage() {
                   <th className="p-4 text-xs font-semibold text-slate-500">&nbsp;</th>
                   {picked.map((c, i) => (
                     <th key={c.id} className="p-4">
-                      <span className="flex items-center gap-2 font-bold text-slate-900"><span className={`h-2.5 w-2.5 rounded-full ${DOT[i]}`} />{c.flag_emoji} {c.name}</span>
+                      <span className="flex items-center gap-2 font-bold text-slate-900"><span className={`h-2.5 w-2.5 rounded-full ${DOT[i]}`} /><Flag emoji={c.flag_emoji} /> {c.name}</span>
                     </th>
                   ))}
                 </tr>

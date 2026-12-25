@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Flag } from "../components/ui/Flag";
 import { Link } from "react-router-dom";
 import { api, type GuideSummary, type User } from "../api/client";
 import { VerificationBadge } from "../components/VerificationBadge";
@@ -83,7 +84,7 @@ export function GuidesPage({ user }: { user: User | null }) {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-bold leading-snug text-slate-900">
-                      <span className="mr-1.5" aria-hidden="true">{g.country?.flag_emoji}</span>
+                      <Flag emoji={g.country?.flag_emoji} className="mr-1.5" />
                       {g.title}
                     </h3>
                     <VerificationBadge compact status={g.verification_status} needsReview={g.needs_review} lastVerifiedAt={g.last_verified_at} />

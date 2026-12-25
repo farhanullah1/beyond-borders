@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { Flag } from "../components/ui/Flag";
 import { Link, useParams } from "react-router-dom";
 import { api, type Country } from "../api/client";
 import { Icon } from "../components/ui/Icon";
@@ -114,7 +115,7 @@ export function CountryDetailPage() {
             className="pointer-events-none absolute -right-10 top-4 h-44 w-44 opacity-25 md:right-8 md:top-1/2 md:h-56 md:w-56 md:-translate-y-1/2 md:opacity-80"
           />
           <div className="relative max-w-[36rem]">
-            <span className="text-4xl leading-none" aria-hidden="true">{c.flag_emoji}</span>
+            <Flag emoji={c.flag_emoji} className="text-4xl leading-none" />
             <h1 className="mt-3 text-[2.6rem] font-semibold leading-[1.02] text-slate-900 md:text-[3.6rem]">{c.name}</h1>
             {c.tagline && <p className="mt-3 text-[16px] leading-relaxed text-slate-700 md:text-lg">{c.tagline}</p>}
           </div>

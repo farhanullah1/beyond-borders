@@ -170,6 +170,33 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
   }
 
   // Day: white and blue (the default). Night: dark navy. Remembered on this device.
+  // A title for each main page (browser tab and search results). Detail pages set their own
+  // title (the scholarship's or university's name) once they have loaded.
+  useEffect(() => {
+    const titles: [string, string][] = [
+      ["/scholarships", "Scholarships for Pakistani students"], ["/universities", "Universities abroad"],
+      ["/visa", "Student visa guides"], ["/guides", "Step-by-step study abroad guides"], ["/community", "Community"],
+      ["/assistant", "Study abroad assistant"], ["/compare", "Compare countries"], ["/professors", "Find a supervisor"],
+      ["/dashboard", "Dashboard"], ["/tracker", "Applications"], ["/documents", "Documents"], ["/profile", "Profile"],
+      ["/login", "Sign in"], ["/register", "Create your account"],
+    ];
+    const hit = titles.find(([path]) => location.pathname === path);
+    document.title = hit ? `${hit[1]} | Beyond Borders` : location.pathname === "/" || location.pathname === "/explore"
+      ? "Beyond Borders: scholarships, universities and visas for students from Pakistan" : document.title;
+  }, [location.pathname]);
+
+  // On the homepage the floating "Ask the assistant" button waits until the search bar has
+  // scrolled away, so it never covers the Search button or the globe.
+  const onHome = location.pathname === "/" || location.pathname === "/explore";
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    if (!onHome) return;
+    const check = () => setPastHero(window.scrollY > 760);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, [onHome]);
+
   function chooseTheme(next: Theme) {
     applyTheme(next);
     setTheme(next);
@@ -467,7 +494,7 @@ export function Layout({ user, onLogout, children }: LayoutProps) {
         </div>
       </header>
 
-      {!isActive("/assistant") && !location.pathname.startsWith("/admin") && (
+      {!isActive("/assistant") && !location.pathname.startsWith("/admin") && !(onHome && !pastHero) && (
         <Link
           to="/assistant"
           aria-label="Ask the study-abroad assistant"

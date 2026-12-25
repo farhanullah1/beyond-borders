@@ -1,4 +1,5 @@
 import { geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath } from "d3-geo";
+import { Flag } from "./ui/Flag";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Country } from "../api/client";
@@ -228,7 +229,7 @@ export function Globe({
           role="status"
         >
           <p className="font-display text-base font-semibold text-slate-900">
-            {tip.spot.country.flag_emoji} {tip.spot.country.name}
+            <Flag emoji={tip.spot.country.flag_emoji} /> {tip.spot.country.name}
           </p>
           <p className="mt-0.5 text-xs text-slate-600">
             Tuition from {tip.spot.country.tuition_min_usd === 0 ? "free" : `${kusd(tip.spot.country.tuition_min_usd)} a year`}

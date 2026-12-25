@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { Flag } from "../components/ui/Flag";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, type User, type VisaGuide, type VisaItem, type VisaSummary } from "../api/client";
 import { VerificationBadge } from "../components/VerificationBadge";
@@ -171,7 +172,7 @@ export function VisaPage({ user }: { user: User | null }) {
                 active ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-300 bg-white text-slate-700 hover:border-indigo-400"
               }`}
             >
-              <span aria-hidden="true">{g.flag_emoji}</span>
+              <Flag emoji={g.flag_emoji} />
               {g.country}
             </Link>
           );
@@ -185,7 +186,7 @@ export function VisaPage({ user }: { user: User | null }) {
         <div className={`space-y-5 transition-opacity ${loading ? "opacity-60" : ""}`}>
           <section className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
             <h2 className="text-xl font-bold text-slate-900 md:text-2xl">
-              <span className="mr-2" aria-hidden="true">{guide.flag_emoji}</span>
+              <Flag emoji={guide.flag_emoji} className="mr-2" />
               {guide.visa_title}
             </h2>
             <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">

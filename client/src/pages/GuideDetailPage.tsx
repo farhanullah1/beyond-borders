@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Flag } from "../components/ui/Flag";
 import { Link, useParams } from "react-router-dom";
 import { api, type GuideDetail, type GuideStep, type User } from "../api/client";
 import { VerificationBadge } from "../components/VerificationBadge";
@@ -204,7 +205,7 @@ export function GuideDetailPage({ user }: { user: User | null }) {
 
       <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <h1 className="text-2xl font-bold leading-tight text-slate-900 md:text-3xl">
-          {guide.country?.flag_emoji && <span className="mr-2" aria-hidden="true">{guide.country.flag_emoji}</span>}
+          <Flag emoji={guide.country?.flag_emoji} className="mr-2" />
           {guide.title}
         </h1>
         {guide.summary && <p className="mt-2 text-slate-600">{guide.summary}</p>}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Flag } from "../components/ui/Flag";
 import { Link, useParams } from "react-router-dom";
 import { api, type University } from "../api/client";
 import { UniversityMark } from "./UniversitiesPage";
@@ -63,7 +64,7 @@ export function UniversityDetailPage() {
           <div className="min-w-0">
             <h1 className="text-2xl font-bold leading-tight text-slate-900 md:text-3xl">{uni.name}</h1>
             <p className="mt-1 text-slate-600">
-              {ci?.flag_emoji && <span className="mr-1" aria-hidden="true">{ci.flag_emoji}</span>}
+              <Flag emoji={ci?.flag_emoji} className="mr-1" />
               {[uni.city, uni.country].filter(Boolean).join(", ")}
             </p>
           </div>

@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { Flag } from "../components/ui/Flag";
 import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, type Country, type Professor, type Scholarship, type University, type User } from "../api/client";
@@ -115,8 +116,14 @@ export function ExplorePage({ user }: { user?: User | null }) {
     applied.sort !== "name" && SORT_OPTIONS.find((s) => s.value === applied.sort)?.label,
   ].filter(Boolean) as string[];
 
-  const show = (t: Tab) => tab === "all" || tab === t;
-  const counts = useMemo(() => ({ countries: countries?.length ?? 0, universities: unis?.length ?? 0, professors: profs?.length ?? 0 }), [countries, unis, profs]);
+  // Professors stay hidden until some have been added, so nobody lands on an empty list.
+  const [anyProfs, setAnyProfs] = useState(false);
+  useEffect(() => {
+    api.listProfessors({}).then((r) => setAnyProfs(r.data.length > 0)).catch(() => setAnyProfs(false));
+  }, []);
+  const show = (t: Tab) => (t !== "professors" || anyProfs) && (tab === "all" || tab === t);
+  // Blank (not 0) while a list is still loading.
+  const counts = useMemo(() => ({ countries: countries?.length ?? "", universities: unis?.length ?? "", professors: profs?.length ?? "" }), [countries, unis, profs]);
   const selectClass = "min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:border-avion-500 focus:outline-none focus:ring-4 focus:ring-avion-100";
 
   return (
@@ -147,13 +154,13 @@ export function ExplorePage({ user }: { user?: User | null }) {
             <form onSubmit={onSearch} className="flex items-center gap-2" role="search">
               <div className="group relative flex-1">
                 <Icon name="search" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 group-focus-within:text-avion-600" />
-                <label htmlFor="explore-q" className="sr-only">Search countries, universities and professors</label>
+                <label htmlFor="explore-q" className="sr-only">Search countries and universities</label>
                 <input
                   id="explore-q"
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search countries, universities, professors"
+                  placeholder="Search countries and universities"
                   className="h-14 w-full rounded-2xl border border-slate-300 bg-white pl-12 pr-12 text-base text-slate-900 focus:border-avion-500 focus:outline-none focus:ring-4 focus:ring-avion-100"
                 />
                 {search && (
@@ -249,7 +256,7 @@ export function ExplorePage({ user }: { user?: User | null }) {
             )}
 
             <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Show">
-              {TABS.map((t) => (
+              {TABS.filter((t) => t.key !== "professors" || anyProfs).map((t) => (
                 <button
                   key={t.key}
                   type="button"
@@ -421,7 +428,7 @@ function Hero({ next, counts, filterCountries, countries }: { next: Scholarship 
             {/* On phones the next deadline is the first thing in "What closes next", just below. */}
             {next && <div className="mt-7 hidden lg:block"><NextCard s={next} /></div>}
           </div>
-          <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[440px]">
+          <div className="relative mx-auto w-full max-w-[230px] sm:max-w-[340px] lg:max-w-[440px]">
             <div className="bb-globe-glow pointer-events-none absolute -inset-[10%] rounded-full" aria-hidden="true" />
             <Suspense fallback={<div className="aspect-square w-full rounded-full bg-avion-50 dark:bg-white/5" />}>
               <Globe countries={countries} size={440} className="relative mx-auto" />
@@ -489,7 +496,7 @@ function NextCard({ s }: { s: Scholarship }) {
         )}
       </span>
       <span className="flex items-center gap-3.5">
-        <span className="text-[34px] leading-none" aria-hidden="true">{flagOf(s.country)}</span>
+        <Flag emoji={flagOf(s.country)} className="text-[30px] leading-none" />
         <span className="min-w-0">
           <span className="block text-lg font-extrabold leading-tight text-ink-900 dark:text-white">{shortName(s.name)}</span>
           <span className="block text-sm text-ink-600 dark:text-[#9DB0D1]">{s.country}, {degreeText(s.degree_level)}</span>
@@ -564,7 +571,7 @@ function Deadlines({ items, total }: { items: Scholarship[] | null; total: numbe
         tone="red"
         icon="clock"
         title="What closes next"
-        sub={last ? `Scholarship rounds between now and the end of ${end.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}.` : "Loading the next deadlines."}
+        sub={last ? `Scholarship rounds between now and the end of ${end.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}.` : "Scholarship rounds coming up in the next few months."}
         action={<HeadingButton to="/scholarships" tone="red">All {total || ""} scholarships</HeadingButton>}
       />
 
@@ -687,7 +694,7 @@ function CompareScholarships({ items }: { items: Scholarship[] | null }) {
                   {cols.map((s, i) => (
                     <th key={i} scope="col" className="w-[26%] border-b border-ink-200 bg-[#FAFBFE] px-5 py-4 text-left align-top dark:border-white/10 dark:bg-white/5">
                       <div className="flex items-start gap-3">
-                        <span className="pt-0.5 text-[26px] leading-none" aria-hidden="true">{flagOf(s.country)}</span>
+                        <Flag emoji={flagOf(s.country)} className="mt-1 text-[22px] leading-none" />
                         <div className="min-w-0 flex-1">
                           <span className="block text-base font-extrabold leading-snug text-ink-900 dark:text-white">{shortName(s.name)}</span>
                           <span className="block text-[13px] font-semibold text-ink-600 dark:text-[#9DB0D1]">{s.country}</span>
@@ -751,7 +758,7 @@ function CountryTile({ c, scholarships, picked, onCompare }: { c: Country; schol
   return (
     <article className="flex h-full flex-col gap-3.5 rounded-2xl border border-ink-200 bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-avion-300 hover:shadow-card">
       <Link to={`/countries/${c.slug}`} className="flex items-center gap-3">
-        <span className="text-[30px] leading-none" aria-hidden="true">{c.flag_emoji ?? flagOf(c.name)}</span>
+        <Flag emoji={c.flag_emoji ?? flagOf(c.name)} className="text-[26px] leading-none" />
         <span className="text-lg font-extrabold text-ink-900">{c.name}</span>
       </Link>
       <dl className="space-y-1 text-sm text-ink-600">

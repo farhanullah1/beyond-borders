@@ -35,7 +35,7 @@ async function loadIndex(): Promise<Item[]> {
     api.listUniversities({}),
   ]);
   const items: Item[] = [];
-  if (c.status === "fulfilled") for (const x of c.value.data) items.push({ label: `${x.flag_emoji ?? ""} ${x.name}`.trim(), hint: x.tagline ?? "Country", to: `/countries/${x.slug}`, icon: "globe", group: "Countries" });
+  if (c.status === "fulfilled") for (const x of c.value.data) items.push({ label: x.name, hint: x.tagline ?? "Country", to: `/countries/${x.slug}`, icon: "globe", group: "Countries" });
   if (s.status === "fulfilled") for (const x of s.value.data) items.push({ label: x.name, hint: `${x.country} · ${x.degree_level}`, to: `/scholarships/${x.id}`, icon: "wallet", group: "Scholarships" });
   if (u.status === "fulfilled") for (const x of u.value.data) items.push({ label: x.name, hint: [x.city, x.country].filter(Boolean).join(", "), to: `/universities/${x.id}`, icon: "building", group: "Universities" });
   if (p.status === "fulfilled") for (const x of (p.value as { data: { id: number; name: string; department: string | null }[] }).data) items.push({ label: x.name, hint: x.department ?? "Professor", to: `/professors/${x.id}`, icon: "cap", group: "Professors" });
