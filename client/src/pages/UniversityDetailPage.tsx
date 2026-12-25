@@ -60,7 +60,7 @@ export function UniversityDetailPage() {
 
       <header className="rounded-xl border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex items-start gap-4">
-          <UniversityMark initials={uni.initials} large />
+          <UniversityMark initials={uni.initials} website={uni.official_website} large />
           <div className="min-w-0">
             <h1 className="text-2xl font-bold leading-tight text-slate-900 md:text-3xl">{uni.name}</h1>
             <p className="mt-1 text-slate-600">

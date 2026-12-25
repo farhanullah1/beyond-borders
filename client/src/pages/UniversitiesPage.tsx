@@ -3,14 +3,35 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, type University } from "../api/client";
 import { PageHeader } from "../components/ui/Heading";
 
-export function UniversityMark({ initials, large = false }: { initials: string; large?: boolean }) {
+/** The university's own logo (the icon its official website publishes, fetched by the browser
+ *  from Google's site-icon service), on a white tile. Falls back to the initials when the site
+ *  has no usable icon. */
+export function UniversityMark({ initials, website, large = false }: { initials: string; website?: string | null; large?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  let domain = "";
+  try {
+    domain = website ? new URL(website).hostname : "";
+  } catch {
+    domain = "";
+  }
+  const box = large ? "h-16 w-16" : "h-12 w-12";
+  if (domain && !failed) {
+    return (
+      <div aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-2 ${box}`}>
+        <img
+          src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-contain"
+          // Google answers unknown sites with a tiny generic globe: treat that as "no logo".
+          onLoad={(e) => e.currentTarget.naturalWidth < 32 && setFailed(true)}
+          onError={() => setFailed(true)}
+        />
+      </div>
+    );
+  }
   return (
-    <div
-      aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-xl bg-indigo-600 font-bold text-white ${
-        large ? "h-16 w-16 text-lg" : "h-12 w-12 text-sm"
-      }`}
-    >
+    <div aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-xl bg-avion-600 font-bold text-white ${box} ${large ? "text-lg" : "text-sm"}`}>
       {initials}
     </div>
   );
@@ -131,7 +152,7 @@ export function UniversitiesPage() {
                 to={`/universities/${u.id}`}
                 className="flex h-full items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300"
               >
-                <UniversityMark initials={u.initials} />
+                <UniversityMark initials={u.initials} website={u.official_website} />
                 <div className="min-w-0">
                   <h2 className="font-bold leading-snug text-slate-900">{u.name}</h2>
                   <p className="mt-1 text-sm text-slate-600">{[u.city, u.country].filter(Boolean).join(", ")}</p>

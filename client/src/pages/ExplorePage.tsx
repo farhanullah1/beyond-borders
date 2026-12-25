@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Flag } from "../components/ui/Flag";
+import { UniversityMark } from "./UniversitiesPage";
 import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, type Country, type Professor, type Scholarship, type University, type User } from "../api/client";
@@ -321,7 +322,7 @@ export function ExplorePage({ user }: { user?: User | null }) {
                   {(tab === "all" ? unis.slice(0, 6) : unis).map((u) => (
                     <StaggerItem key={u.id}>
                       <Link to={`/universities/${u.id}`} className="bb-card bb-lift flex h-full items-center gap-3 p-3.5">
-                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-avion-600 text-sm font-extrabold text-white">{u.initials}</span>
+                        <UniversityMark initials={u.initials} website={u.official_website} />
                         <span className="min-w-0">
                           <span className="block truncate font-bold text-slate-900">{u.name}</span>
                           <span className="block truncate text-xs text-slate-500">{[u.city, u.country].filter(Boolean).join(", ")}</span>

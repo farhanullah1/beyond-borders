@@ -32,7 +32,15 @@ export function createApp(options: AppOptions = {}): Express {
   const app = express();
 
   app.set("trust proxy", 1);
-  app.use(helmet());
+  // Helmet's defaults, plus university logos: the browser loads each university's site icon
+  // from Google's icon service (www.google.com, which redirects to *.gstatic.com).
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: { "img-src": ["'self'", "data:", "https://www.google.com", "https://*.gstatic.com"] },
+      },
+    })
+  );
   app.use(
     cors({
       origin: env.clientOrigin,
